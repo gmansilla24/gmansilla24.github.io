@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alquileres - Componentes (prototipo en código)</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/alquileres.css">
+  <style>
+    .demo > h2 { margin: 3rem 0 1rem; } .demo > h3, #raiz > h3 { margin: 2rem 0 .5rem; } #raiz > h2 { margin: 3rem 0 1rem; }
+    .fila { display: flex; flex-wrap: wrap; gap: 24px 32px; align-items: flex-start; margin-bottom: 8px; }
+    .fila--ancho { flex-direction: column; align-items: stretch; }
+    .fila--ancho > .celda { align-items: stretch; max-width: 920px; }
+    .celda { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+    .celda > small { color: var(--color-texto-secundario); font-size: .75rem; }
+    /* Opciones de foco para elegir (solo en esta página) */
+    .foco-b { outline: 2px solid var(--color-foco-anillo) !important; outline-offset: 0 !important; }
+    .foco-c { outline: 2px solid var(--color-foco-anillo) !important; outline-offset: -4px !important; }
+    .foco-c.btn-primario { outline-color: #fff !important; }
+    .foco-d { outline: 0 !important; box-shadow: 0 0 0 2px var(--color-foco-anillo) !important; }
+    .fondo-claro-nav { background: var(--color-encabezado-fondo-claro, #fff); padding: 8px; border-radius: 8px; }
+    .fondo-violeta { background: var(--color-encabezado-fondo); padding: 16px; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <script src="js/iconos.js"></script>
+  <main class="pagina py-4 demo">
+    <h1 class="t-titulo-pantalla">Componentes base</h1>
+    <p class="t-cuerpo">Página de trabajo para comparar contra la biblioteca de Figma. Los estados hover, presionado y foco están forzados con clases (.is-hover, .is-pressed, .is-focus).</p>
+    <div id="raiz"></div>
+  </main>
+  <script>
+    var raiz = document.getElementById("raiz");
+    function ico(n, extra) { return '<svg class="icono ' + (extra || '') + '" aria-hidden="true"><use href="#i-' + n + '"/></svg>'; }
+    function celda(rotulo, html) { return '<div class="celda"><small>' + rotulo + '</small>' + html + '</div>'; }
+    var h = "";
+    // Botones
+    var tipos = [["primario", "btn-primario"], ["secundario", "btn-secundario"], ["texto", "btn-texto"], ["texto neutro", "btn-texto-neutro"]];
+    var estados = [["predeterminado", ""], ["hover", " is-hover"], ["presionado", " is-pressed"], ["foco", " is-focus"], ["deshabilitado", "x"], ["cargando", "c"]];
+    h += "<h2 class='t-titulo'>Botón</h2>";
+    tipos.forEach(function (t) {
+      h += "<h3 class='t-subtitulo'>" + t[0] + "</h3><div class='fila'>";
+      estados.forEach(function (e) {
+        var attr = e[1] === "x" ? " disabled" : e[1] === "c" ? ' aria-busy="true"' : "";
+        var cls = (e[1] === "x" || e[1] === "c") ? "" : e[1];
+        h += celda(e[0], '<button type="button" class="btn ' + t[1] + cls + '"' + attr + '>Botón</button>');
+      });
+      h += celda("grande", '<button type="button" class="btn btn-grande ' + t[1] + '">Botón</button>');
+      if (t[0] === "secundario") h += celda("abierto", '<button type="button" class="btn btn-secundario" aria-expanded="true">Ordenar ' + ico("chevron-abajo") + '</button>');
+      h += celda("con íconos", '<button type="button" class="btn ' + t[1] + '">' + ico("mas", "btn__icono-izq") + 'Agregar' + ico("chevron-derecha") + '</button>');
+      h += "</div>";
+    });
+    h += "<h3 class='t-subtitulo'>sobre violeta (data-modo)</h3><div class='fondo-violeta' data-modo='sobre-violeta'><div class='fila'>";
+    estados.forEach(function (e) {
+      var attr = e[1] === "x" ? " disabled" : e[1] === "c" ? ' aria-busy="true"' : "";
+      var cls = (e[1] === "x" || e[1] === "c") ? "" : e[1];
+      h += celda(e[0], '<button type="button" class="btn btn-texto' + cls + '"' + attr + '>Mis condiciones</button>');
+    });
+    h += "</div></div>";
+    // Chips
+    h += "<h2 class='t-titulo'>Chip de opción</h2><div class='fila'>";
+    [["no, predeterminado", "", ""], ["no, hover", " is-hover", ""], ["no, presionado", " is-pressed", ""], ["no, foco", " is-focus", ""], ["no, deshabilitado", "", " disabled"], ["sí", "", " checked"], ["sí, deshabilitado", "", " checked disabled"]].forEach(function (c, i) {
+      h += celda(c[0], '<input type="checkbox" class="btn-check" id="chip' + i + '"' + c[2] + '><label class="chip' + c[1] + '" for="chip' + i + '">' + ico("mas", "chip__mas") + ico("check", "chip__check") + 'Balcón</label>');
+    });
+    h += "</div>";
+    // Segmentado
+    h += "<h2 class='t-titulo'>Selector segmentado</h2><div class='fila'>";
+    h += celda("Lista / Mapa (358)", '<div class="segmentado" role="radiogroup" aria-label="Vista" style="width:358px"><input type="radio" class="btn-check" name="vista" id="v1" checked><label class="segmento" for="v1">' + ico("check", "segmento__check") + 'Lista</label><input type="radio" class="btn-check" name="vista" id="v2"><label class="segmento" for="v2">' + ico("check", "segmento__check") + 'Mapa</label></div>');
+    h += celda("Pesos / Dólares (358)", '<div class="segmentado" role="radiogroup" aria-label="Moneda" style="width:358px"><input type="radio" class="btn-check" name="mon" id="m1"><label class="segmento" for="m1">' + ico("check", "segmento__check") + 'Pesos</label><input type="radio" class="btn-check" name="mon" id="m2" checked><label class="segmento" for="m2">' + ico("check", "segmento__check") + 'Dólares</label></div>');
+    h += celda("foco forzado", '<div class="segmentado" style="width:358px"><input type="radio" class="btn-check" name="f" id="f1"><label class="segmento is-focus" for="f1">' + ico("check", "segmento__check") + 'Lista</label><input type="radio" class="btn-check" name="f" id="f2" disabled><label class="segmento" for="f2">Mapa</label></div>');
+    h += "</div>";
+    // Campos
+    h += "<h2 class='t-titulo'>Campo de texto</h2><div class='fila'>";
+    function campo(rot, cls, caja, extra, valor, pref) {
+      return celda(rot, '<div class="campo ' + cls + '" style="width:358px"><label class="campo__etiqueta" for="c' + rot + '">Alquiler máximo <span class="campo__opcional">Opcional</span></label><div class="campo__caja' + caja + '">' + (pref ? '<span class="campo__prefijo">' + pref + '</span>' : '') + '<input class="campo__input" id="c' + rot + '" placeholder="Ej.: 450000" value="' + (valor || "") + '" inputmode="numeric"></div>' + (extra || "") + '</div>');
+    }
+    var err = '<div class="campo__error">' + ico("error", "icono--16") + 'Ingresá un valor válido</div>';
+    h += campo("vacío", "", "", "", "");
+    h += campo("hover", "", " is-hover", "", "");
+    h += campo("foco", "", " is-focus", "", "");
+    h += campo("escrito", "", "", "", "450000");
+    h += campo("error", "campo--error", "", err, "");
+    h += campo("error y foco", "campo--error", " is-focus", err, "");
+    h += campo("con prefijo $", "", "", "", "450000", "$");
+    h += campo("con prefijo USD", "", "", "", "800", "USD");
+    h += "</div>";
+    h += "<h2 class='t-titulo'>Foco de botones: opciones</h2><p class='t-cuerpo'>A es lo que hay hoy (anillo separado 2 px). B pega el anillo al borde. C lo dibuja adentro (blanco en el primario). D es un anillo pegado como sombra, sin separación.</p>";
+    [["A: hoy, separado 2 px", " is-focus"], ["B: pegado al borde", " foco-b"], ["C: hacia adentro", " foco-c"], ["D: sombra pegada", " foco-d"]].forEach(function (o) {
+      h += "<div class='fila'>";
+      tipos.slice(0, 3).forEach(function (t) { h += celda(o[0] + " - " + t[0], '<button type="button" class="btn ' + t[1] + o[1] + '">Botón</button>'); });
+      h += celda("chip", '<input type="checkbox" class="btn-check" id="cf' + o[1].length + '" checked><label class="chip' + o[1] + '" for="cf' + o[1].length + '">' + ico("mas", "chip__mas") + ico("check", "chip__check") + 'Balcón</label>');
+      h += "</div>";
+    });
+    // Piezas de dominio
+    h += "<h2 class='t-titulo'>Etiqueta y chip de letra</h2><div class='fila'>";
+    h += celda("relleno", '<span class="etiqueta etiqueta--relleno">' + ico("check") + 'Etiqueta</span>');
+    h += celda("borde", '<span class="etiqueta etiqueta--borde">Etiqueta</span>');
+    h += celda("punteado", '<span class="etiqueta etiqueta--punteado">Etiqueta</span>');
+    h += celda("no cumple", '<span class="etiqueta etiqueta--no-cumple">' + ico("cerrar") + 'Etiqueta</span>');
+    h += celda("chip de letra", '<span class="chip-letra">A</span> <span class="chip-letra">B</span> <span class="chip-letra">C</span>');
+    h += "</div>";
+    function indicador(n) { var segs = ""; for (var i = 0; i < 10; i++) segs += '<span class="indicador__seg' + (i < n ? ' is-lleno' : '') + '"></span>'; return '<div class="indicador"><div class="indicador__segmentos" aria-hidden="true">' + segs + '</div><span class="indicador__texto">' + n + ' de 10 datos informados</span></div>'; }
+    h += "<h2 class='t-titulo'>Indicador de datos informados</h2><div class='fila'>" + [0, 3, 7, 10].map(function (n) { return celda(n + " de 10", indicador(n)); }).join("") + "</div>";
+    h += "<h2 class='t-titulo'>Compatibilidad</h2><div class='fila'>";
+    h += celda("compatible", '<div class="compat compat--compatible" style="width:360px">' + ico("check") + 'Cumple 4 de 5 de tus condiciones</div>');
+    h += celda("podría no encajar", '<div class="compat compat--podria" style="width:360px">' + ico("aviso") + 'Cumple 4 de 5 de tus condiciones</div>');
+    h += celda("no se puede saber", '<div class="compat compat--incierto" style="width:360px">Cumple 4 de 5 de tus condiciones</div>');
+    h += "</div>";
+    h += "<h2 class='t-titulo'>Avisos</h2><div class='fila'>";
+    h += celda("en línea", '<div class="aviso-linea" style="width:358px">' + ico("info", "icono--16") + '<span>Ya elegiste 3, que es el máximo. Quitá una para elegir otra.</span></div>');
+    h += celda("publicación no disponible", '<div class="aviso-no-disponible" style="width:358px"><h3 class="aviso-no-disponible__titulo">' + ico("error") + 'Esta publicación ya no está disponible</h3><p>Mostramos solo el título y tu nota: ya no podemos asegurar que los datos sigan vigentes.</p><div class="aviso-no-disponible__acciones"><button class="btn btn-secundario" type="button">Ver mi nota</button><button class="btn btn-texto" type="button">Quitar de Mi lista</button></div></div>');
+    h += "</div>";
+    h += "<h2 class='t-titulo'>Botón ícono</h2><div class='fila'>";
+    [["chico", " btn-icono--chico"], ["estándar", ""], ["grande", " btn-icono--grande"]].forEach(function (z) {
+      h += celda("secundario " + z[0], '<button class="btn btn-secundario btn-icono' + z[1] + '" type="button" aria-label="Guardar">' + ico("estrella") + '</button>');
+      h += celda("activo " + z[0], '<button class="btn btn-secundario btn-icono' + z[1] + '" type="button" aria-pressed="true" aria-label="Guardada">' + ico("estrella-llena") + '</button>');
+      h += celda("texto " + z[0], '<button class="btn btn-texto btn-icono' + z[1] + '" type="button" aria-label="Guardar">' + ico("estrella") + '</button>');
+    });
+    h += "</div>";
+    h += "<h2 class='t-titulo'>Tarjeta de resultado</h2><div class='fila'>";
+    function tarjeta(rot, cls, guardada) {
+      var falta = ["Expensas", "Superficie", "Garantía"].map(function (t) { return '<span class="etiqueta etiqueta--punteado">' + t + '</span>'; }).join("");
+      return celda(rot, '<article class="tarjeta-res ' + cls + '" style="width:420px"><div class="tarjeta-res__foto" role="img" aria-label="Foto de la publicación"></div><div class="tarjeta-res__guardar"><button type="button" class="btn btn-texto btn-icono" aria-pressed="' + guardada + '" aria-label="' + (guardada ? "Quitar de Mi lista" : "Guardar en Mi lista") + '">' + ico(guardada ? "estrella-llena" : "estrella") + '</button></div><div class="tarjeta-res__contenido"><h3 class="tarjeta-res__titulo"><a href="#" class="stretched-link">Depto. luminoso en pleno centro</a></h3><p class="tarjeta-res__direccion">Calle 12 e/ 60 y 61</p><p class="tarjeta-res__espec">2 amb - 45 m\u00b2 - 1 baño</p><p class="tarjeta-res__antiguedad">Publicada hace 3 días</p><div class="tarjeta-res__precio"><div class="tarjeta-res__precio-fila"><span class="tarjeta-res__precio-valor">$\u00a0480.000 / mes</span><span class="tarjeta-res__expensas">Expensas $\u00a090.000</span></div><span class="tarjeta-res__total">Total $\u00a0570.000 / mes</span></div>' + indicador(7) + '<div class="tarjeta-res__falta">' + falta + '<span class="mas">+2 más</span></div><div class="compat compat--compatible">' + ico("check") + 'Cumple 4 de 5 de tus condiciones</div></div></article>');
+    }
+    h += tarjeta("predeterminado", "", false) + tarjeta("hover", "is-hover", false) + tarjeta("foco", "is-focus", false) + tarjeta("guardada", "", true);
+    h += "</div>";
+
+    // Tanda 3: encabezado y navegación
+    h += "<h2 class='t-titulo'>Avatar</h2><div class='fila'>";
+    [["predeterminado", ""], ["hover", " is-hover"], ["presionado", " is-pressed"], ["foco", " is-focus"], ["abierto", " is-abierto"], ["chico 32", " avatar--chico"]].forEach(function (e) {
+      h += celda(e[0], '<button type="button" class="avatar' + e[1] + '" aria-label="Menú de tu cuenta">G</button>');
+    });
+    h += "</div>";
+    h += "<h2 class='t-titulo'>Enlace de navegación y de logo</h2><div class='fondo-claro-nav'>";
+    h += "<div class='fila'>";
+    [["inactivo", ""], ["hover", " is-hover"], ["presionado", " is-pressed"], ["foco", " is-focus"], ["activo", " is-activo"], ["activo hover", " is-activo is-hover"], ["activo presionado", " is-activo is-pressed"], ["activo foco", " is-activo is-focus"]].forEach(function (e) {
+      h += celda(e[0], '<div style="display:flex;height:72px;padding:0 8px"><a href="#" class="enlace-nav' + e[1] + '"><span class="enlace-nav__texto">Mi lista</span></a></div>');
+    });
+    h += "</div><div class='fila' style='margin-top:12px'>";
+    [["logo", ""], ["hover", " is-hover"], ["presionado", " is-pressed"], ["foco", " is-focus"]].forEach(function (e) {
+      h += celda(e[0], '<div style="padding:8px 16px"><a href="#" class="enlace-logo' + e[1] + '">Alquileres</a></div>');
+    });
+    h += "</div></div>";
+    function encab(activa) {
+      return '<header class="encabezado" data-modo="sobre-violeta"><div class="encabezado__fila"><a href="#" class="enlace-logo">Alquileres</a><nav class="encabezado__nav" aria-label="Principal"><a href="#" class="enlace-nav' + (activa === 0 ? '" aria-current="page' : '') + '"><span class="enlace-nav__texto">Buscar</span></a><a href="#" class="enlace-nav' + (activa === 1 ? '" aria-current="page' : '') + '"><span class="enlace-nav__texto">Mi lista</span></a></nav><button type="button" class="btn btn-texto">Mis condiciones</button><button type="button" class="avatar" aria-label="Menú de tu cuenta">G</button></div></header>';
+    }
+    h += "<h2 class='t-titulo'>Encabezado desktop</h2>" + celda("activa: buscar", encab(0)) + celda("activa: mi lista", encab(1));
+    h += "<h2 class='t-titulo'>Barra superior mobile</h2><div class='fila'>";
+    h += celda("con acción", '<div style="width:390px"><div class="barra-superior" data-modo="sobre-violeta"><button type="button" class="btn btn-texto btn-icono" aria-label="Volver">' + ico("volver") + '</button><h2 class="barra-superior__titulo">Resultados</h2><button type="button" class="btn btn-texto">Mis condiciones</button></div></div>');
+    h += celda("con avatar", '<div style="width:390px"><div class="barra-superior" data-modo="sobre-violeta"><h2 class="barra-superior__titulo">Alquileres</h2><button type="button" class="avatar" aria-label="Menú de tu cuenta">G</button></div></div>');
+    h += "</div>";
+    h += "<h2 class='t-titulo'>Pestañas fijas (mobile)</h2><div class='fila'>";
+    h += celda("activa: buscar", '<nav class="pestanas-fijas" style="width:390px" aria-label="Secciones"><a href="#" class="pestana" aria-current="page">Buscar</a><a href="#" class="pestana">Mi lista (3)</a></nav>');
+    h += celda("activa: mi lista", '<nav class="pestanas-fijas" style="width:390px" aria-label="Secciones"><a href="#" class="pestana">Buscar</a><a href="#" class="pestana" aria-current="page">Mi lista (3)</a></nav>');
+    h += celda("presionada / foco", '<nav class="pestanas-fijas" style="width:390px" aria-label="Secciones"><a href="#" class="pestana is-pressed">Buscar</a><a href="#" class="pestana is-focus">Mi lista (3)</a></nav>');
+    h += "</div>";
+    h += "<h2 class='t-titulo'>Menú del avatar e ítem de lista</h2><div class='fila'>";
+    h += celda("menú", '<div class="menu-avatar" role="menu"><div class="menu-avatar__encabezado"><span class="menu-avatar__nombre">Gastón</span><span class="menu-avatar__correo">gaston@correo.com</span></div><hr class="menu-avatar__sep"><a href="#" class="item-lista" role="menuitem">Mis condiciones</a><a href="#" class="item-lista" role="menuitem">Mi lista</a><a href="#" class="item-lista" role="menuitem">Cerrar sesión</a></div>');
+    h += celda("ítems", '<div style="width:358px">' + [["predeterminado", ""], ["hover", " is-hover"], ["presionado", " is-pressed"], ["activo por teclado", " is-teclado"], ["elegido", " is-elegido"]].map(function (e) { return '<div class="item-lista' + e[1] + '"><span class="item-lista__texto">Opción (' + e[0] + ')</span>' + (e[1] === " is-elegido" ? ico("check") : "") + '</div>'; }).join("") + '</div>');
+    h += "</div>";
+    h += "<h2 class='t-titulo'>Casilla</h2><div class='fila'>";
+    [["no", ""], ["no, hover", " is-hover"], ["no, presionado", " is-pressed"], ["no, foco", " is-focus"], ["no, deshabilitada", "", " disabled"], ["sí", "", " checked"], ["sí, foco", " is-focus", " checked"], ["sí, deshabilitada", "", " checked disabled"]].forEach(function (e) {
+      h += celda(e[0], '<label class="casilla' + e[1] + '"><input type="checkbox" class="casilla__input" aria-label="Elegir para comparar"' + (e[2] || "") + '><span class="casilla__caja">' + ico("check") + '</span></label>');
+    });
+    h += "</div>";
+    function tarjetaLista(rot, estado) {
+      var falta = ["Expensas", "Superficie", "Garantía"].map(function (t) { return '<span class="etiqueta etiqueta--punteado">' + t + '</span>'; }).join("");
+      var nd = estado === "nodisp", max = estado === "max", el = estado === "elegida";
+      var aviso = max ? '<div class="aviso-tarjeta">' + ico("info", "icono--16") + '<span>Ya elegiste 3, que es el máximo. Quitá una para elegir esta.</span></div>' : nd ? '<div class="aviso-tarjeta aviso-tarjeta--error">' + ico("error", "icono--16") + '<span>Esta publicación ya no está disponible.</span></div>' : "";
+      var sel = nd ? "" : '<div class="tarjeta-lista__seleccion"><label class="casilla"><input type="checkbox" class="casilla__input" aria-label="Elegir para comparar"' + (el ? " checked" : "") + (max ? " disabled" : "") + '><span class="casilla__caja">' + ico("check") + '</span></label></div>';
+      var info = nd ? '<h3 class="tarjeta-res__titulo">Depto. luminoso en pleno centro</h3><p class="tarjeta-res__antiguedad">Publicada hace 3 días</p>' + aviso + '<p class="tarjeta-lista__nota">Nota: preguntar por la humedad del balcón</p>'
+        : '<h3 class="tarjeta-res__titulo">Depto. luminoso en pleno centro</h3><p class="tarjeta-res__direccion">Calle 12 e/ 60 y 61</p><p class="tarjeta-res__espec">2 amb - 45 m² - 1 baño</p><p class="tarjeta-res__antiguedad">Publicada hace 3 días</p>' + aviso + '<div class="tarjeta-res__precio"><div class="tarjeta-res__precio-fila"><span class="tarjeta-res__precio-valor">$ 480.000 / mes</span><span class="tarjeta-res__expensas">Expensas $ 90.000</span></div><span class="tarjeta-res__total">Total $ 570.000 / mes</span></div>' + indicador(7) + '<div class="tarjeta-res__falta">' + falta + '<span class="mas">+2 más</span></div><div class="compat compat--compatible">' + ico("check") + 'Cumple 4 de 5 de tus condiciones</div><p class="tarjeta-lista__nota">Nota: preguntar por la humedad del balcón</p>';
+      var acc = nd ? '<button type="button" class="btn btn-texto-neutro">Quitar</button>' : '<button type="button" class="btn btn-secundario">Ver ficha</button><button type="button" class="btn btn-texto">Descartar</button><button type="button" class="btn btn-texto-neutro">Quitar</button>';
+      return celda(rot, '<article class="tarjeta-lista' + (el ? " is-elegida" : "") + '" style="width:420px">' + (nd ? "" : '<div class="tarjeta-res__foto" role="img" aria-label="Foto de la publicación"></div>') + (nd ? '<div class="tarjeta-res__foto" role="img" aria-label="Foto de la publicación"></div>' : "") + sel + '<div class="tarjeta-res__contenido" style="gap:16px"><div class="tarjeta-lista__info">' + info + '</div><div class="tarjeta-lista__acciones">' + acc + '</div></div></article>');
+    }
+    h += "<h2 class='t-titulo'>Tarjeta de Mi lista</h2><div class='fila'>" + tarjetaLista("sin elegir", "sin") + tarjetaLista("elegida", "elegida") + tarjetaLista("deshabilitada por máximo", "max") + tarjetaLista("no disponible", "nodisp") + "</div>";
+
+    // Tanda 3b: tarjeta compacta, pin, ventana de pin, Qué falta, aviso temporal
+    function etq(t) { return '<span class="etiqueta etiqueta--punteado">' + t + '</span>'; }
+    function compacta(rot, cls) {
+      return celda(rot, '<article class="tarjeta-compacta ' + cls + '" style="width:432px"><div class="tarjeta-res__foto" role="img" aria-label="Foto de la publicación"></div><div class="tarjeta-res__guardar"><button type="button" class="btn btn-texto btn-icono" aria-pressed="false" aria-label="Guardar en Mi lista">' + ico("estrella") + '</button></div><div class="tarjeta-res__contenido"><h3 class="tarjeta-res__titulo"><a href="#" class="stretched-link">Depto 2 amb. con balcón</a></h3><p class="tarjeta-res__direccion">Calle 12 e/ 60 y 61</p><div class="tarjeta-compacta__precio"><strong>$ 520.000</strong><span>- Exp. $ 85.000</span></div>' + indicador(7) + '<div class="tarjeta-res__falta">' + etq("Expensas") + '</div></div></article>');
+    }
+    h += "<h2 class='t-titulo'>Tarjeta compacta (lista del mapa)</h2><div class='fila'>" + compacta("predeterminado", "") + compacta("hover", "is-hover") + compacta("foco", "is-focus") + compacta("resaltada", "is-resaltada") + "</div>";
+    h += "<h2 class='t-titulo'>Pin del mapa</h2><div class='fila'>";
+    [["normal", "", false], ["hover", " is-hover", false], ["seleccionado", "", true, true], ["guardado", "", false, false, true], ["foco", " is-focus", false]].forEach(function (e) {
+      h += celda(e[0], '<button type="button" class="pin' + e[1] + '"' + (e[3] ? ' aria-pressed="true"' : ' aria-pressed="false"') + '>' + (e[4] ? ico("estrella-llena") : "") + '$ 480.000</button>');
+    });
+    h += "</div>";
+    h += "<h2 class='t-titulo'>Ventana de pin</h2><div class='fila'>";
+    h += celda("predeterminada", '<article class="ventana-pin"><div class="tarjeta-res__foto" role="img" aria-label="Foto de la publicación"></div><div class="tarjeta-res__guardar"><button type="button" class="btn btn-texto btn-icono" aria-pressed="false" aria-label="Guardar en Mi lista">' + ico("estrella") + '</button></div><div class="ventana-pin__contenido"><h3 class="ventana-pin__titulo">Depto. luminoso en pleno centro</h3><div class="ventana-pin__precio"><span class="ventana-pin__precio-valor">$ 480.000 / mes</span><span class="ventana-pin__expensas">Expensas $ 90.000</span></div>' + indicador(7) + '<div class="tarjeta-res__falta">' + etq("Expensas") + etq("Superficie") + '<span class="mas">+2 más</span></div><p class="ventana-pin__compat">Cumple 4 de 5</p><a href="#" class="btn btn-primario w-100">Ver ficha</a></div></article>');
+    h += "</div>";
+    h += "<h2 class='t-titulo'>Qué falta</h2><div class='fila fila--ancho'>";
+    h += celda("pocos", '<section class="que-falta" ><div class="que-falta__encabezado"><h3 class="que-falta__titulo">Qué falta</h3><span class="que-falta__contador">1 dato clave</span></div><div class="que-falta__grupo"><h4 class="que-falta__grupo-titulo">Inmueble</h4><div class="que-falta__etiquetas">' + etq("Orientación") + '</div></div></section>');
+    function grupo(t, a) { return '<div class="que-falta__grupo"><h4 class="que-falta__grupo-titulo">' + t + '</h4><div class="que-falta__etiquetas">' + a.map(etq).join("") + '</div></div>'; }
+    h += celda("muchos", '<section class="que-falta que-falta--muchos" ><div class="que-falta__encabezado"><h3 class="que-falta__titulo">Qué falta</h3><span class="que-falta__contador">6 datos clave</span></div>' + grupo("Costos", ["Expensas"]) + grupo("Inmueble", ["Antigüedad", "Orientación"]) + grupo("Ubicación", ["Ruido"]) + grupo("Requisitos de ingreso", ["Garantía", "Depósito"]) + '</section>');
+    h += "</div>";
+    h += "<h2 class='t-titulo'>Aviso temporal</h2><div class='fila' style='flex-direction:column;align-items:flex-start'>";
+    h += celda("sin acción", '<div class="aviso-temporal" role="status"><span class="aviso-temporal__texto">Condiciones guardadas</span></div>');
+    h += celda("con acción", '<div class="aviso-temporal aviso-temporal--accion" role="status"><span class="aviso-temporal__texto">Descartaste esta publicación.</span><button type="button" class="btn btn-sobre-oscuro">Deshacer</button></div>');
+    h += "</div>";
+    h += "<h3 class='t-subtitulo'>Botón sobre oscuro</h3><div class='fondo-oscuro' style='background:var(--color-superficie-oscura-fondo);padding:16px;border-radius:8px'><div class='fila'>";
+    [["predeterminado", ""], ["hover", " is-hover"], ["presionado", " is-pressed"], ["foco", " is-focus"], ["deshabilitado", "x"], ["cargando", "c"]].forEach(function (e) {
+      var attr = e[1] === "x" ? " disabled" : e[1] === "c" ? ' aria-busy="true"' : "";
+      var cls = (e[1] === "x" || e[1] === "c") ? "" : e[1];
+      h += celda(e[0], '<button type="button" class="btn btn-sobre-oscuro' + cls + '"' + attr + '>Deshacer</button>');
+    });
+    h += "</div></div>";
+
+    // Tanda 4: selector de orden, zoom, panel de lista, barras, aviso con acción, encabezado de publicación
+    h += "<h2 class='t-titulo'>Selector de orden</h2><div class='fila'>";
+    [["predeterminado", ""], ["hover", " is-hover"], ["foco", " is-focus"], ["abierto", " is-abierto"]].forEach(function (e) {
+      h += celda(e[0], '<button type="button" class="selector-orden' + e[1] + '" aria-haspopup="listbox" aria-expanded="' + (e[1] === " is-abierto") + '"><span>Ordenar: más recientes</span>' + ico("chevron-abajo") + '</button>');
+    });
+    h += "</div>";
+    h += "<h2 class='t-titulo'>Zoom del mapa</h2><div class='fila'>";
+    [["predeterminado", "", ""], ["hover (arriba)", " is-hover", ""], ["presionado (abajo)", "", " is-pressed"], ["foco (arriba)", " is-focus", ""]].forEach(function (e) {
+      h += celda(e[0], '<div class="zoom" role="group" aria-label="Zoom del mapa"><button type="button" class="zoom__btn' + e[1] + '" aria-label="Acercar">' + ico("mas") + '</button><button type="button" class="zoom__btn' + e[2] + '" aria-label="Alejar">' + ico("menos") + '</button></div>');
+    });
+    h += "</div>";
+    h += "<h2 class='t-titulo'>Panel de lista</h2><div class='fila'>";
+    h += celda("con elegido", '<div class="panel-lista" role="listbox" style="width:358px"><div class="item-lista is-elegido" role="option" aria-selected="true"><span class="item-lista__texto">Más recientes</span>' + ico("check") + '</div><div class="item-lista" role="option"><span class="item-lista__texto">Menor precio</span></div><div class="item-lista" role="option"><span class="item-lista__texto">Mayor precio</span></div></div>');
+    h += celda("con pie", '<div class="panel-lista" role="listbox" style="width:358px"><div class="item-lista" role="option"><span class="item-lista__texto">Calle 12 y 50, La Plata</span></div><div class="item-lista is-teclado" role="option"><span class="item-lista__texto">Calle 12 y 51, La Plata</span></div><div class="panel-lista__pie">Podés escribir otra dirección.</div></div>');
+    h += "</div>";
+    function comparar(rot, n, ancho) {
+      var tit = ["0 elegidas", "1 elegida", "2 de 3 elegidas", "3 de 3 elegidas"][n];
+      var msj = ["Elegí 2 o 3 publicaciones para compararlas.", "Elegí al menos una más.", "Podés elegir una más.", ""][n];
+      var dis = n < 2 ? " disabled" : "";
+      return celda(rot, '<div class="barra-comparar" style="width:' + ancho + 'px"><div class="barra-comparar__info"><span class="barra-comparar__contador">' + tit + '</span>' + (msj ? '<span class="barra-comparar__mensaje">' + msj + '</span>' : "") + '</div><div class="barra-comparar__acciones"><button type="button" class="btn btn-texto"' + (n === 0 ? " disabled" : "") + '>Limpiar</button><button type="button" class="btn btn-primario"' + dis + '>Comparar' + (n >= 2 ? " (" + (n === 2 ? 2 : 3) + ")" : "") + '</button></div></div>');
+    }
+    h += "<h2 class='t-titulo'>Barra de comparar</h2><div class='fila'>" + [0, 1, 2, 3].map(function (n) { return comparar("desktop, " + n, n, 720); }).join("") + "</div>";
+    h += "<p class='t-cuerpo'>En mobile (menos de 768 px de ancho) las acciones bajan a su propia fila: se ve abriendo esta página en un celular o reduciendo la ventana.</p>";
+    h += "<h2 class='t-titulo'>Barra fija de la ficha (mobile)</h2><div class='fila'>";
+    [["no guardada", false], ["guardada", true]].forEach(function (e) {
+      h += celda(e[0], '<div class="barra-ficha" style="width:390px"><div class="barra-ficha__precio"><span class="barra-ficha__valor">$ 480.000 / mes</span><span class="barra-ficha__total">Total $ 570.000</span></div><button type="button" class="btn btn-texto btn-icono" aria-pressed="' + e[1] + '" aria-label="' + (e[1] ? "Quitar de Mi lista" : "Guardar en Mi lista") + '">' + ico(e[1] ? "estrella-llena" : "estrella") + '</button><button type="button" class="btn btn-primario">Contactar</button></div>');
+    });
+    h += "</div>";
+    h += "<h2 class='t-titulo'>Aviso en línea con acción</h2><div class='fila fila--ancho'>";
+    h += celda("desktop (desde 768 px)", '<div class="aviso-con-accion"><div class="aviso-linea">' + ico("info", "icono--16") + '<span>Guardá otra publicación para poder comparar. Podés buscarla desde Resultados.</span></div><button type="button" class="btn btn-texto">Buscar publicaciones</button></div>');
+    h += "</div>";
+    h += "<h2 class='t-titulo'>Encabezado de publicación (tabla de comparar)</h2><div class='fila'>";
+    h += celda("encabezado", '<div class="encabezado-pub" style="width:373px"><div class="encabezado-pub__foto" role="img" aria-label="Foto de la publicación"></div><h3 class="encabezado-pub__titulo">Depto. luminoso en pleno centro</h3><p class="encabezado-pub__fecha">Publicada hace 3 días</p><div class="encabezado-pub__acciones"><button type="button" class="btn btn-secundario">Ver ficha</button><button type="button" class="btn btn-texto">Descartar</button></div></div>');
+    h += "</div>";
+
+    // Tanda 5 (25/11): Búsqueda y estados de Resultados y de la Ficha
+    h += "<h2 class='t-titulo'>Selector múltiple (Ambientes)</h2><div class='fila fila--ancho'>";
+    h += celda("cerrado, vacío", '<div class="campo" style="width:358px"><span class="campo__etiqueta">Ambientes <span class="campo__opcional">Opcional</span></span><div class="cond-selector"><button type="button" class="selector-orden cond-selector__btn" aria-haspopup="listbox" aria-expanded="false"><span class="cond-selector__txt is-vacio">Cualquiera</span>' + ico("chevron-abajo") + '</button></div></div>');
+    h += celda("abierto, 2 y 3 marcados (chevron hacia arriba)", '<div class="campo" style="width:358px;padding-bottom:180px"><span class="campo__etiqueta">Ambientes <span class="campo__opcional">Opcional</span></span><div class="cond-selector"><button type="button" class="selector-orden cond-selector__btn" aria-haspopup="listbox" aria-expanded="true"><span class="cond-selector__txt">2 o 3 ambientes</span>' + ico("chevron-abajo") + '</button><div class="panel-lista cond-menu" role="listbox" aria-multiselectable="true">' +
+      [["Monoambiente", 0], ["2 ambientes", 1], ["3 ambientes", 1], ["4 o más", 0]].map(function (o) { return '<div class="item-lista' + (o[1] ? " is-elegido" : "") + '" role="option" aria-selected="' + !!o[1] + '"><span class="item-lista__texto">' + o[0] + "</span>" + (o[1] ? ico("check") : "") + "</div>"; }).join("") + "</div></div></div>");
+    h += "</div>";
+    h += "<h2 class='t-titulo'>Selector segmentado de moneda (ancho fijo, 320)</h2><div class='fila'>";
+    [["Pesos elegido", "ARS"], ["Dólares elegido", "USD"]].forEach(function (e, i) {
+      h += celda(e[0], '<div class="segmentado bus-moneda" role="radiogroup" aria-label="Moneda" style="width:320px"><input type="radio" class="btn-check" name="mon' + i + '" id="mon' + i + 'a"' + (e[1] === "ARS" ? " checked" : "") + '><label class="segmento" for="mon' + i + 'a">' + ico("check", "segmento__check") + 'Pesos ($)</label><input type="radio" class="btn-check" name="mon' + i + '" id="mon' + i + 'b"' + (e[1] === "USD" ? " checked" : "") + '><label class="segmento" for="mon' + i + 'b">' + ico("check", "segmento__check") + 'Dólares (USD)</label></div>');
+    });
+    h += "</div>";
+    h += "<h2 class='t-titulo'>Esqueleto de tarjeta</h2><div class='fila'>";
+    h += celda("tarjeta (358)", '<div class="esqueleto" style="width:358px"><div class="esqueleto__foto"></div><div class="esqueleto__texto"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>');
+    h += celda("ficha (mobile, 358)", '<div class="esqueleto esqueleto--ficha" style="width:358px"><div class="esqueleto__foto"></div><div class="esqueleto__texto"><i></i><i></i><i></i><i></i><i></i></div></div>');
+    h += "</div>";
+    h += "<h2 class='t-titulo'>Estado de resultados</h2><div class='fila fila--ancho'>";
+    [["sin resultados (búsqueda)", "vacio", "No encontramos publicaciones con esta búsqueda", "Probá con un alquiler máximo más alto, otra zona, otro tipo de inmueble u otra cantidad de ambientes.", "Editar búsqueda"],
+     ["sin resultados (filtro)", "vacio", "Ninguna publicación tiene 8 o más datos informados", "Hay 24 publicaciones en esta búsqueda. Si sacás el filtro, las ves con lo que no informan.", "Quitar el filtro"],
+     ["error al cargar", "error", "No pudimos cargar los resultados", "Revisá tu conexión y volvé a intentar. La búsqueda y los filtros siguen como los dejaste.", "Reintentar"]].forEach(function (e) {
+      h += celda(e[0], '<section class="estado-vacio estado-res" style="width:358px">' + (e[1] === "error" ? '<span class="estado-vacio__icono estado-vacio__icono--error" aria-hidden="true">' + ico("error") + '</span>' : "") + '<h3 class="estado-vacio__titulo">' + e[2] + '</h3><p class="estado-vacio__texto">' + e[3] + '</p><button type="button" class="btn btn-primario">' + e[4] + '</button></section>');
+    });
+    h += celda("error al cargar la ficha", '<section class="estado-vacio estado-vacio--ficha" style="width:358px"><span class="estado-vacio__icono estado-vacio__icono--error estado-vacio__icono--solo" aria-hidden="true">' + ico("error") + '</span><h3 class="estado-vacio__titulo">No pudimos cargar esta publicación</h3><p class="estado-vacio__texto">Revisá tu conexión y volvé a intentar. Tus publicaciones guardadas y tus notas siguen como estaban.</p><button type="button" class="btn btn-primario">Reintentar</button></section>');
+    h += "</div>";
+    raiz.innerHTML = h;
+  </script>
+</body>
+</html>

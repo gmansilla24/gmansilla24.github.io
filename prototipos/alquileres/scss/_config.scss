@@ -1,0 +1,78 @@
+// Configuración de Bootstrap 5.3 (se importa ANTES de las variables de Bootstrap).
+// Bootstrap trae la grilla, el reboot y los componentes base; acá se ajusta a los tokens de Figma.
+// Valores estáticos del modo Claro: el modo "Sobre violeta oscuro" se resuelve en los componentes
+// propios con las variables CSS de _tokens.scss.
+
+$enable-dark-mode: false;       // el modo oscuro de Bootstrap no se usa: tenemos el propio
+$enable-shadows: false;
+$enable-gradients: false;
+$enable-negative-margins: false;
+$enable-important-utilities: true;
+
+// Color
+$violeta-500: #7f50b4;
+$violeta-600: #6d439d;
+$violeta-700: #5e3a88;
+$neutro-900: #1b1f23;
+$neutro-600: #5b616a;
+$rojo-600: #b42318;
+
+// Sin verde ni amarillo: el sistema no usa semáforos.
+$theme-colors: (
+  "primary": $violeta-500,
+  "secondary": $neutro-600,
+  "danger": $rojo-600,
+  "light": #f5f6f7,
+  "dark": $neutro-900
+);
+// Bootstrap define verde, amarillo y celeste por defecto: se pasan a la paleta propia para que ningún
+// estado de formulario o utilidad vuelva a traerlos (la confirmación va en color de acción).
+$success: $violeta-500;
+$info: $violeta-500;
+$warning: $neutro-600;
+$primary: $violeta-500;
+$secondary: $neutro-600;
+$danger: $rojo-600;
+$body-bg: #f1f2f4;
+$body-color: $neutro-900;
+$body-secondary-color: $neutro-600;
+$border-color: #dadde1;
+$link-color: $violeta-500;
+$link-hover-color: $violeta-600;
+$min-contrast-ratio: 4.5;
+
+// Tipografía (escala de Figma: 12/16, 14/20, 16/24, 20/28, 24/32)
+$font-family-sans-serif: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$font-size-base: .875rem;
+$line-height-base: 1.428571;    // 20 / 14
+$font-weight-normal: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$headings-font-weight: 600;
+$headings-color: inherit;
+
+// Espaciado (base 4): 1=4, 2=8, 3=12, 4=16, 5=24, 6=32, 7=48, 8=64
+$spacer: 1rem;
+$spacers: (
+  0: 0,
+  1: .25rem,
+  2: .5rem,
+  3: .75rem,
+  4: 1rem,
+  5: 1.5rem,
+  6: 2rem,
+  7: 3rem,
+  8: 4rem
+);
+
+// Radios: 4 chico, 8 control, 12 contenedor, 16 superposición
+$border-radius-sm: .25rem;
+$border-radius: .5rem;
+$border-radius-lg: .75rem;
+$border-radius-xl: 1rem;
+$border-radius-xxl: 1rem;
+$border-radius-pill: 9999px;
+
+// Grilla: 12 columnas, separación de 24 (cortes de Bootstrap 5.3 sin cambios)
+$grid-gutter-width: 1.5rem;
+$container-padding-x: 1rem;

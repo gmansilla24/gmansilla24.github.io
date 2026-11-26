@@ -1,0 +1,117 @@
+// Pantallas del prototipo: Resultados (lista y mapa), avisos temporales, menú de cuenta y estructura general.
+
+body { min-height: 100vh; padding-bottom: 3.5rem; }   // lugar para las pestañas fijas en mobile
+@include media-breakpoint-up(md) { body { padding-bottom: 0; } }
+.pestanas-fijas--pie { position: fixed; left: 0; right: 0; bottom: 0; z-index: 1030; }
+html { scroll-padding-bottom: 8rem; }
+
+.fila-pagina { width: 100%; max-width: 1440px; margin-inline: auto; padding-inline: var(--espaciado-16); }
+@include media-breakpoint-up(xl) { .fila-pagina { padding-inline: var(--espaciado-64); } }
+
+// Barra de búsqueda (resumen + Editar + Lista | Mapa). En desktop es una banda blanca con borde abajo.
+.barra-busqueda { padding-block: var(--espaciado-16) 0; }
+.barra-busqueda__fila { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--espaciado-16); }
+.barra-busqueda__resumen { display: flex; flex-direction: column; align-items: flex-start; gap: var(--espaciado-4); flex: 1 1 100%; min-width: 0; }
+.barra-busqueda__resumen .btn { margin-left: calc(-1 * var(--espaciado-16)); }   // el texto del botón queda alineado con el margen
+.resumen-busqueda { margin: 0; font-size: 1rem; line-height: 1.5rem; font-weight: 600; }
+.barra-busqueda .segmentado { flex: 1 1 100%; }
+@include media-breakpoint-up(md) {
+  .barra-busqueda { background: var(--color-fondo); border-bottom: 1px solid var(--color-borde-suave); padding-block: var(--espaciado-16); }
+  .barra-busqueda__resumen { flex-direction: row; align-items: center; gap: var(--espaciado-16); flex: 0 1 auto; }
+  .barra-busqueda__resumen .btn { margin-left: 0; }
+  .barra-busqueda .segmentado { flex: 0 0 12.5rem; width: 12.5rem; }
+}
+
+// Filtros: casilla de completitud con su aclaración y Ordenar.
+.filtros { padding-block: var(--espaciado-16) 0; }
+.filtros__fila { display: flex; flex-direction: column; gap: var(--espaciado-16); }
+.filtro-completitud { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--espaciado-8); row-gap: var(--espaciado-4); }
+.filtro-completitud__etiqueta { display: flex; align-items: center; gap: var(--espaciado-8); margin: 0; font-size: .875rem; line-height: 1.25rem; cursor: pointer; }
+.filtro-completitud__aclaracion { flex: 1 1 100%; margin: 0; font-size: .75rem; line-height: 1rem; color: var(--color-texto-secundario); }
+.ordenar { position: relative; }
+.ordenar .selector-orden { width: 100%; }
+.ordenar .panel-lista { position: absolute; z-index: 1040; left: 0; right: 0; top: calc(100% + 4px); }
+@include media-breakpoint-up(md) {
+  .filtros__fila { flex-direction: row; align-items: center; justify-content: space-between; }
+  .filtro-completitud__aclaracion { flex: 0 1 auto; }
+  .ordenar { flex: none; }
+  .ordenar .selector-orden { width: auto; }
+  .ordenar .panel-lista { left: auto; right: 0; width: 16.25rem; }
+}
+
+.cantidad { margin: 0; padding-block: var(--espaciado-16) var(--espaciado-8); font-size: .875rem; line-height: 1.25rem; font-weight: 500; }
+.grilla-res { display: grid; grid-template-columns: 1fr; gap: var(--espaciado-16); padding-bottom: var(--espaciado-16); }
+@include media-breakpoint-up(md) { .grilla-res { grid-template-columns: repeat(2, 1fr); gap: var(--espaciado-24); } }
+@include media-breakpoint-up(xl) { .grilla-res { grid-template-columns: repeat(3, 1fr); } }
+.mostrar-mas { display: flex; flex-direction: column; align-items: stretch; gap: var(--espaciado-16); padding-block: var(--espaciado-8) var(--espaciado-32); text-align: center; }
+.mostrar-mas__texto { font-size: .875rem; line-height: 1.25rem; color: var(--color-texto-secundario); }
+@include media-breakpoint-up(md) { .mostrar-mas { align-items: center; padding-block: var(--espaciado-32) var(--espaciado-48); } }
+
+// Mapa: placeholder liso con pins en posiciones fijas (el mapa no se mueve en el prototipo; nivel C del plan).
+.cuerpo-mapa { display: flex; flex-direction: column; }
+.mapa { touch-action: none; position: relative; height: calc(100vh - 3.5rem - 4.8125rem - 3.25rem - 3.5rem); min-height: 26rem; background: url("../img/privado/mapa-google.webp") center / cover no-repeat, var(--color-superficie) url("../img/mapa-la-plata.svg") center / cover no-repeat; overflow: hidden; }   // capa 1: captura privada (solo sesiones, fuera de git); capa 2: mapa esquemático propio (SVG) de respaldo
+.mapa__etiqueta { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: .875rem; color: var(--color-texto-secundario); pointer-events: none; }
+.mapa__zoom { position: absolute; top: var(--espaciado-16); right: var(--espaciado-16); z-index: 2; }
+.mapa__pin { position: absolute; z-index: 1; left: calc(var(--mx) / 390 * 100%); top: calc(var(--my) / 602 * 100%); }
+.mapa .ventana-pin { position: absolute; z-index: 3; left: var(--espaciado-16); right: var(--espaciado-16); bottom: 2.25rem; width: auto; }   // bottom 36 px: deja libre el logo/atribución del mapa de Google
+.mapa-lista { background: var(--color-fondo); }
+.mapa-lista__cantidad { margin: 0; font-size: .875rem; line-height: 1.25rem; font-weight: 500; }
+.mapa-lista__aclaracion { margin: 0; font-size: .75rem; line-height: 1rem; color: var(--color-texto-secundario); }
+.filtro-mapa-movil { padding: 0 var(--espaciado-16) var(--espaciado-8); background: var(--color-fondo); }
+@include media-breakpoint-up(md) {
+  .cuerpo-mapa { flex-direction: row; height: calc(100vh - 4.5rem - 4.8125rem); min-height: 37.5rem; }
+  .mapa-lista { display: flex; flex-direction: column; gap: var(--espaciado-12); flex: 0 0 41%; max-width: 41%; min-width: 22rem; padding: var(--espaciado-24); border-right: 1px solid var(--color-borde-suave); overflow-y: auto; }
+  .mapa-lista__filtros { display: flex; align-items: center; justify-content: space-between; gap: var(--espaciado-8); flex-wrap: wrap; }
+  .mapa-lista__tarjetas { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--espaciado-16); }
+  .mapa { flex: 1; height: auto; min-height: 0; }
+  .mapa__pin { left: calc(var(--dx) / 850 * 100%); top: calc(var(--dy) / 751 * 100%); }
+  .mapa .ventana-pin { right: auto; bottom: auto; width: 20rem; }
+}
+
+// Avisos temporales (abajo y al centro en desktop; sobre las pestañas en mobile).
+.avisos { position: fixed; z-index: 1060; left: var(--espaciado-16); right: var(--espaciado-16);   // Figma: los avisos mobile miden 358 (16 de margen) en todas las pantallas
+  bottom: 4.3125rem; display: flex; justify-content: center; pointer-events: none; .aviso-temporal { pointer-events: auto; } }
+@include media-breakpoint-up(md) { .avisos { bottom: var(--espaciado-24); } }
+
+// Menú de cuenta: desplegable en desktop, hoja inferior en mobile (con velo).
+.velo { position: fixed; inset: 0; z-index: 1050; background: var(--color-velo-fondo); }
+.cuenta { position: fixed; z-index: 1055; left: 0; right: 0; bottom: 0; .menu-avatar { width: 100%; border-radius: var(--radio-superposicion) var(--radio-superposicion) 0 0; } }
+@include media-breakpoint-up(md) {
+  .velo--cuenta { background: transparent; }
+  .cuenta { left: auto; right: var(--espaciado-16); bottom: auto; top: 4rem; .menu-avatar { width: 16.25rem; border-radius: var(--radio-superposicion); } }
+}
+@media (min-width: 1200px) { .cuenta { right: var(--espaciado-64); } }
+.encabezado__acciones { display: flex; align-items: center; gap: var(--espaciado-16); }
+.pantalla-provisoria { padding-block: var(--espaciado-32); }
+[tabindex="-1"]:focus { outline: 0; }   // destino de foco por programa (título de pantalla): no lleva anillo
+// Mapa en mobile: la barra solo lleva el selector Lista | Mapa (banda blanca de 77 px); el resumen sigue en el árbol de accesibilidad (es el h1) pero no se ve.
+@include media-breakpoint-down(md) {
+  .barra-busqueda--mapa { background: var(--color-fondo); border-bottom: 0; padding-block: var(--espaciado-16); }
+  .barra-busqueda--mapa .barra-busqueda__resumen { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+}
+
+// Encabezado fijo arriba siempre (decidido por Gastón, 24/11): no se va con el scroll.
+// scroll-padding-top evita que el foco por teclado deje un elemento tapado por el encabezado (WCAG 2.4.11).
+#encabezado { position: sticky; top: 0; z-index: 1045; }
+html { scroll-padding-top: 4.5rem; }
+@include media-breakpoint-down(md) { html { scroll-padding-top: 3.75rem; } }
+
+// Estados de Resultados (RES-07 a RES-10): cargando con esqueletos, sin resultados (búsqueda y filtro) y error al cargar.
+// Esqueleto de tarjeta: foto de 240 arriba y seis barras (medidas de Figma: componente "Esqueleto", 421 x 520 en desktop, 358 x 532 en mobile).
+.esqueleto { display: flex; flex-direction: column; gap: var(--espaciado-16); min-height: 33.25rem; }
+.esqueleto__foto { height: 15rem; border-radius: var(--radio-control); background: var(--color-esqueleto-base); }
+.esqueleto__texto { display: flex; flex-direction: column; gap: var(--espaciado-8); }
+.esqueleto__texto i { display: block; border-radius: .25rem; background: var(--color-esqueleto-base); }
+.esqueleto__texto i:nth-child(1) { width: 70.5%; height: 1.25rem; }
+.esqueleto__texto i:nth-child(2) { width: 50.4%; height: 1rem; }
+.esqueleto__texto i:nth-child(3) { width: 40.4%; height: 1.75rem; }
+.esqueleto__texto i:nth-child(4) { width: 60.3%; height: 1rem; }
+.esqueleto__texto i:nth-child(5) { width: 69.8%; height: 1.5rem; }
+.esqueleto__texto i:nth-child(6) { width: 39.9%; height: 2.75rem; }
+.grilla-res--cargando .esqueleto:nth-child(n+3) { display: none; }       // mobile: dos; 2 columnas: cuatro; 3 columnas: seis (como en Figma)
+@include media-breakpoint-up(md) { .esqueleto { min-height: 32.5rem; } .grilla-res--cargando .esqueleto:nth-child(n+3) { display: flex; } .grilla-res--cargando .esqueleto:nth-child(n+5) { display: none; } }
+@include media-breakpoint-up(xl) { .grilla-res--cargando .esqueleto:nth-child(n+5) { display: flex; } }
+@keyframes esqueleto-pulso { 50% { opacity: .55; } }
+.grilla-res--cargando { animation: esqueleto-pulso 1.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .grilla-res--cargando { animation: none; } }
+.estado-res { padding-bottom: var(--espaciado-16); }

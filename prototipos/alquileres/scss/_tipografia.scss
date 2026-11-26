@@ -1,0 +1,14 @@
+// Estilos de texto de Figma. El título de pantalla pasa de 24/32 a 28/36 desde 1200 px
+// (corte propuesto, sin confirmar: ver Sistema-de-diseno/01-escala-tipografica.md).
+.t-titulo-pantalla { font-size: 1.5rem; line-height: 2rem; font-weight: 600; }
+.t-titulo { font-size: 1.25rem; line-height: 1.75rem; font-weight: 600; }
+.t-subtitulo { font-size: 1rem; line-height: 1.5rem; font-weight: 600; }
+.t-campo { font-size: 1rem; line-height: 1.5rem; font-weight: 400; }
+.t-cuerpo { font-size: .875rem; line-height: 1.25rem; font-weight: 400; }
+.t-cuerpo-enfasis { font-size: .875rem; line-height: 1.25rem; font-weight: 500; }
+.t-chico { font-size: .75rem; line-height: 1rem; font-weight: 400; }
+.t-etiqueta { font-size: .75rem; line-height: 1rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+
+@include media-breakpoint-up(xl) {
+  .t-titulo-pantalla { font-size: 1.75rem; line-height: 2.25rem; }
+}

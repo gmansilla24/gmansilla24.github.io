@@ -1,0 +1,76 @@
+// Mi lista: pantalla, grilla de tarjetas, grupo "Descartadas", barra de comparar fija y estado vacío.
+// Medidas de Figma (LIS-01 a LIS-05): grilla de 3 columnas de 416 con 32 de separación en 1440; cuerpo con 24 arriba; grupo colapsable de 58 / 163;
+// barra fija de 93 (desktop) y 153 (mobile) con borde solo arriba; estado vacío de 346 (desktop) y 302 (mobile).
+
+.lista { display: flex; flex-direction: column; gap: var(--espaciado-16); padding-block: var(--espaciado-16) var(--espaciado-24); }
+.lista__titulo { display: flex; flex-direction: column; gap: var(--espaciado-4); padding-top: 0; }
+.lista__h1 { margin: 0; }
+.lista__resumen { margin: 0; font-size: .875rem; line-height: 1.25rem; color: var(--color-texto-secundario); }
+// Mobile: el título de la pantalla es el de la barra superior; el h1 queda para los lectores de pantalla.
+@include media-breakpoint-down(md) { .lista__h1 { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; } }
+@include media-breakpoint-up(md) { .lista { padding-top: var(--espaciado-24); } }
+
+.grilla-lista { display: grid; grid-template-columns: 1fr; gap: var(--espaciado-16); }
+@include media-breakpoint-up(md) { .grilla-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--espaciado-24); } }
+@include media-breakpoint-up(xl) { .grilla-lista { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--espaciado-32); } }
+
+// Tarjeta de Mi lista: las acciones quedan pegadas abajo y las tarjetas de una misma fila miden igual (la grilla las estira).
+.tarjeta-lista .tarjeta-res__contenido { flex: 1; gap: var(--espaciado-16); }
+.tarjeta-lista__acciones { margin-top: auto; .btn-texto, .btn-texto-neutro { padding-inline: 0; } }
+.tarjeta-lista__nota { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tarjeta-lista .tarjeta-res__titulo a { color: inherit; text-decoration: none; &:hover { text-decoration: underline; } &:focus-visible { @include foco-anillo; } }
+.tarjeta-lista.is-tope .tarjeta-res__foto, .tarjeta-lista.is-baja .tarjeta-res__foto { opacity: .6; }   // la diferencia de estado no se apoya en el color de fondo (decisión 23/11)
+
+// Grupo colapsable "Descartadas": cerrado muestra los títulos como vista previa; abierto, una fila por publicación con su nota.
+.grupo-desc { border: 1px solid var(--color-borde-suave); border-radius: var(--radio-control); background: var(--color-fondo); overflow: hidden; }
+.grupo-desc__encabezado { margin: 0; font-size: inherit; }
+.grupo-desc__boton {
+  display: flex; align-items: center; gap: var(--espaciado-12); width: 100%; min-height: 3rem; padding: var(--espaciado-8) var(--espaciado-16);
+  border: 0; background: transparent; color: var(--color-texto-principal); text-align: left;
+  &:hover { background: var(--color-tarjeta-fondo-hover); }
+  &:focus-visible { outline: 0; @include foco-anillo; outline-offset: -2px; }
+  .icono { flex: none; width: 1.25rem; height: 1.25rem; }
+}
+.grupo-desc__texto { display: flex; flex-direction: column; gap: var(--espaciado-4); min-width: 0; flex: 1; }
+.grupo-desc__titulo { font-size: .875rem; line-height: 1.25rem; font-weight: 500; }
+.grupo-desc__vista { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .75rem; line-height: 1rem; color: var(--color-texto-secundario); }
+.descartada {
+  display: flex; flex-direction: column; gap: var(--espaciado-4); padding: var(--espaciado-12) var(--espaciado-16);
+  & + & { border-top: 1px solid var(--color-borde-suave); }
+}
+.descartada__titulo { margin: 0; font-size: .875rem; line-height: 1.25rem; }
+.descartada__nota { margin: 0; font-size: .75rem; line-height: 1rem; color: var(--color-texto-secundario); }
+.descartada__acciones { display: flex; align-items: center; gap: var(--espaciado-16); .btn-texto, .btn-texto-neutro { padding-inline: 0; } }
+
+// Barra de comparar fija: en desktop al pie de la ventana; en mobile sobre las pestañas fijas (57 con el borde). El borde va en la barra fija, no en la interior.
+.barra-comparar-fija {
+  position: fixed; left: 0; right: 0; bottom: 3.5625rem; z-index: 1030;
+  padding: var(--espaciado-16); border-top: 1px solid var(--color-borde-suave); background: var(--color-fondo);
+  .barra-comparar { padding: var(--espaciado-12) var(--espaciado-16); border-top: 0; }
+  .barra-comparar__acciones .btn-texto:disabled { color: var(--color-texto-deshabilitado); }
+}
+@include media-breakpoint-up(md) { .barra-comparar-fija { bottom: 0; padding: var(--espaciado-12) var(--espaciado-16); } }
+@include media-breakpoint-up(xl) { .barra-comparar-fija { padding-inline: var(--espaciado-64); } }
+
+// Lugar para la barra y para el aviso de Quitar: --reserva la calcula el código (alto de la barra más el del aviso, si lo hay).
+body[data-pantalla="lista"] { padding-bottom: calc(3.5625rem + var(--reserva, 0px) + var(--espaciado-24)); }
+@include media-breakpoint-up(md) { body[data-pantalla="lista"] { padding-bottom: calc(var(--reserva, 0px) + var(--espaciado-24)); } }
+body[data-pantalla="lista"] .avisos { bottom: calc(3.5625rem + var(--alto-barra, 0px) + var(--espaciado-12)); }
+@include media-breakpoint-up(md) { body[data-pantalla="lista"] .avisos { bottom: calc(var(--alto-barra, 0px) + var(--espaciado-24)); } }
+html { scroll-padding-bottom: max(8rem, calc(var(--reserva, 0px) + 6rem)); }   // 2.4.11: el foco no queda tapado por las barras fijas ni por el aviso
+
+// Estado vacío: ícono en círculo, título, texto y una acción. 346 de alto en desktop, 302 en mobile.
+.estado-vacio {
+  display: flex; flex-direction: column; align-items: center; gap: var(--espaciado-16); padding: var(--espaciado-32) var(--espaciado-24); text-align: center;
+  border: 1px solid var(--color-borde-suave); border-radius: var(--radio-contenedor); background: var(--color-fondo);
+}
+@include media-breakpoint-up(md) { .estado-vacio { padding-block: var(--espaciado-64); } }
+.estado-vacio__icono { display: flex; align-items: center; justify-content: center; width: 3.5rem; height: 3.5rem; border: 1px solid var(--color-borde-suave); border-radius: var(--radio-completo); background: var(--color-superficie); .icono { width: 1.5rem; height: 1.5rem; } }
+.estado-vacio__titulo { margin: 0; font-size: 1.25rem; line-height: 1.75rem; font-weight: 600; }
+.estado-vacio__texto { margin: 0; max-width: 30rem; font-size: .875rem; line-height: 1.25rem; color: var(--color-texto-secundario); }
+
+// Variantes del estado vacío (van después de la base): error con ícono rojo, ícono suelto de 32 (error de la Ficha) y relleno de 48 de la Ficha.
+.estado-vacio__icono--error { color: var(--color-estado-error-texto); }
+.estado-vacio__icono--solo { width: 2rem; height: 2rem; border: 0; background: none; .icono { width: 2rem; height: 2rem; } }
+.estado-vacio--ficha { padding: var(--espaciado-32) var(--espaciado-16); }
+@include media-breakpoint-up(md) { .estado-vacio--ficha { padding: var(--espaciado-48) var(--espaciado-32); } }

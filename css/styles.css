@@ -545,6 +545,26 @@ button { font: inherit; color: inherit; }
 .case-card__cta img { width: 20px; height: 20px; transition: transform 0.2s ease; }
 .case-card:hover .case-card__cta img { transform: translateX(3px); }
 @media (prefers-reduced-motion: reduce) { .case-card__cta img { transition: none; } .case-card:hover .case-card__cta img { transform: none; } }
+/* Tarjeta ancha: ocupa toda la fila (con cuatro casos, tres columnas dejarían una tarjeta sola en la segunda fila). */
+@media (min-width: 1024px) {
+  .case-card--wide { grid-column: 1 / -1; flex-direction: row; }
+  .case-card--wide .case-card__media {
+    flex: 0 0 368px;
+    height: auto;
+    min-height: 300px;
+    border-bottom: 1px solid var(--secondary-100);
+    border-right: 0;
+    border-radius: var(--radius-12) 0 0 var(--radius-12);
+  }
+  .case-card--wide .case-card__body {
+    justify-content: center;
+    border-top: 1px solid var(--secondary-100);
+    border-left: 0;
+    border-radius: 0 var(--radius-12) var(--radius-12) 0;
+  }
+  .case-card--wide .case-card__body > p { max-width: 68ch; }
+  .case-card--wide .case-card__foot { margin-top: 12px; }
+}
 .case-card__title { color: var(--gray-900); }
 .case-card__link { text-decoration: none; }
 .case-card__link::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius-12); }

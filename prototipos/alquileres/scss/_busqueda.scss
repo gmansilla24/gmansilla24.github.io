@@ -1,0 +1,44 @@
+// Búsqueda (BUS-01 a BUS-06). Medidas de Figma: desktop con columna de 640, formulario de 640 con relleno 24 y separación 24, atajo de 70 (relleno 12/24);
+// mobile con contenido de relleno 16 y separación 16, formulario con relleno 16; campo de 68, chips de 44, segmentos de 246 de ancho, botón de 44.
+.bus { display: flex; flex-direction: column; gap: var(--espaciado-16); width: 100%; max-width: 40rem; margin-inline: auto; padding-block: var(--espaciado-16) var(--espaciado-24); }
+.bus__titulo { display: flex; flex-direction: column; gap: var(--espaciado-8); }
+.bus__h1 { margin: 0; font-size: 1.5rem; line-height: 2rem; &:focus { outline: 0; } }   // Figma: 24 / 32 también en 1440
+.bus .campo > div:empty { display: none; }
+.bus__intro { margin: 0; font-size: .875rem; line-height: 1.25rem; color: var(--color-texto-secundario); }
+.bus__form { display: flex; flex-direction: column; gap: var(--espaciado-24); padding: var(--espaciado-16); border: 1px solid var(--color-borde-suave); border-radius: var(--radio-contenedor); background: var(--color-fondo); }
+.bus legend.campo__etiqueta { float: none; width: auto; margin: 0 0 var(--espaciado-8); padding: 0; }
+.bus-grupo { min-width: 0; margin: 0; padding: 0; border: 0; }
+.bus-chips { display: flex; flex-wrap: wrap; gap: var(--espaciado-8); }
+.bus-max { display: flex; flex-direction: column; gap: var(--espaciado-16); }
+.bus-moneda { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); width: min(20rem, 100%); }   // dos segmentos iguales y de ancho fijo: si el ancho dependiera del texto, el grupo cambiaría al marcar (el tilde se muestra solo en el elegido); 160 px alcanza para "Dólares (USD)" con tilde
+.bus-moneda .segmento { white-space: nowrap; }
+.campo__ayuda { margin: 0; font-size: .75rem; line-height: 1rem; color: var(--color-texto-secundario); }
+.bus .campo__error .icono { flex: none; width: 1rem; height: 1rem; }
+.bus-ubi__wrap { position: relative; }
+.bus-lista { position: absolute; z-index: 5; left: 0; right: 0; top: calc(100% + 4px); }
+.bus-lista .item-lista { cursor: pointer; }
+.bus-acciones { display: flex; flex-direction: column; align-items: stretch; gap: var(--espaciado-8); }
+.bus-motivo { margin: 0; font-size: .875rem; line-height: 1.25rem; color: var(--color-texto-secundario); &:empty { display: none; } }
+.bus-atajo { display: none; }
+
+// Un h1 visible solo desde desktop: en mobile el título está en la barra superior y el h1 queda para lectores de pantalla.
+@include media-breakpoint-down(md) {
+  .bus__h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+@include media-breakpoint-up(md) {
+  .bus { gap: var(--espaciado-24); padding-top: var(--espaciado-48); padding-bottom: var(--espaciado-64); }
+  .bus__form { padding: var(--espaciado-24); }
+  .bus-acciones { flex-direction: row; flex-wrap: wrap; align-items: center; gap: var(--espaciado-16); }
+  .bus-acciones .btn-texto { --bs-btn-padding-x: 0; }
+  .bus-atajo { display: flex; align-items: center; gap: var(--espaciado-16); padding: var(--espaciado-12) var(--espaciado-24); border: 1px solid var(--color-borde-suave); border-radius: var(--radio-contenedor); background: var(--color-fondo); }
+  .bus-atajo__texto { flex: 1; margin: 0; font-size: .875rem; line-height: 1.25rem; }
+}
+
+// Herramienta "Probar estados" (#/probar): lista simple de botones, solo para quien modera.
+.probar { display: flex; flex-direction: column; gap: var(--espaciado-24); padding-block: var(--espaciado-24) var(--espaciado-64); max-width: 48rem; }
+.probar__intro { margin: 0; color: var(--color-texto-secundario); font-size: .875rem; line-height: 1.25rem; }
+.probar__normal { display: flex; flex-wrap: wrap; gap: var(--espaciado-8); }
+.probar__grupo { display: flex; flex-direction: column; gap: var(--espaciado-8); }
+.probar__h2 { margin: 0; font-size: 1.125rem; line-height: 1.75rem; font-weight: 600; }
+.probar__lista { display: flex; flex-direction: column; gap: var(--espaciado-8); margin: 0; padding: 0; list-style: none; li { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espaciado-12); } }
+.probar__ayuda { font-size: .875rem; line-height: 1.25rem; color: var(--color-texto-secundario); }

@@ -1,0 +1,154 @@
+// Encabezado y navegación (tanda 3, 24/11). Medidas leídas de Figma: encabezado 72 desktop / 56 mobile.
+// El encabezado y la barra mobile llevan data-modo="sobre-violeta"; el menú del avatar NO (se dibuja fuera, en modo claro).
+
+// Avatar: círculo de 44 (o 32) con la inicial en color de acción. Abierto = aria-expanded="true".
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-seleccion-fondo);
+  color: var(--color-accion-base);
+  font-size: .875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+  transition: background-color .15s ease;
+  &--chico { width: 2rem; height: 2rem; }
+  &:hover, &.is-hover { background: var(--color-seleccion-fondo-hover); }
+  &:active, &.is-pressed, &[aria-expanded="true"], &.is-abierto {
+    background: var(--color-seleccion-fondo-hover);
+    box-shadow: inset 0 0 0 2px var(--color-seleccion-borde);
+  }
+  &:focus-visible, &.is-focus { @include foco-anillo; }
+}
+
+// Enlace de navegación del encabezado desktop. Subrayado de 3 px (activo), 2 px gris (hover), 3 px gris oscuro (presionado).
+// El anillo de foco rodea solo la etiqueta (texto + 8 a cada lado, 6 arriba y abajo), no toda la altura del encabezado.
+.enlace-nav {
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  padding: 0 var(--espaciado-4);
+  color: var(--color-navegacion-inactiva);
+  font-size: 1rem;
+  line-height: 1.5rem;
+  text-decoration: none;
+  &:hover, &.is-hover { color: var(--color-navegacion-inactiva); box-shadow: inset 0 -2px 0 var(--color-navegacion-subrayado-hover); }
+  &:active, &.is-pressed { box-shadow: inset 0 -3px 0 var(--color-texto-secundario); }
+  &[aria-current="page"], &.is-activo { color: var(--color-accion-base); font-weight: 600; box-shadow: inset 0 -3px 0 var(--color-accion-base); }
+  &[aria-current="page"]:hover, &.is-activo.is-hover { color: var(--color-accion-hover); box-shadow: inset 0 -3px 0 var(--color-accion-hover); }
+  &[aria-current="page"]:active, &.is-activo.is-pressed { color: var(--color-accion-presionado); box-shadow: inset 0 -3px 0 var(--color-accion-presionado); }
+  &:focus-visible, &.is-focus { outline: 0; }
+  &:focus-visible .enlace-nav__texto, &.is-focus .enlace-nav__texto { @include foco-anillo; }
+}
+.enlace-nav__texto { padding: 6px var(--espaciado-8); margin-inline: calc(-1 * var(--espaciado-4)); border-radius: var(--radio-chico); }
+
+// Enlace de logo: texto 20/28 semibold; el relleno de presionado y el anillo salen 8 px a cada lado para que el texto quede alineado al margen.
+.enlace-logo {
+  display: inline-block;
+  padding: var(--espaciado-4) var(--espaciado-8);
+  margin-inline: calc(-1 * var(--espaciado-8));
+  border-radius: 4px;
+  color: var(--color-accion-base);
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  font-weight: 600;
+  text-decoration: none;
+  &:hover, &.is-hover { color: var(--color-accion-hover); }
+  &:active, &.is-pressed { color: var(--color-accion-presionado); background: var(--color-seleccion-fondo); }
+  &:focus-visible, &.is-focus { @include foco-anillo; }
+}
+
+// Encabezado desktop: 72 de alto, fondo violeta oscuro, navegación a la izquierda y "Mis condiciones" + avatar a la derecha.
+.encabezado {
+  background: var(--color-encabezado-fondo);
+  color: var(--color-texto-principal);
+}
+.encabezado__fila {
+  display: flex;
+  align-items: center;
+  gap: var(--espaciado-32);
+  max-width: 1440px;
+  height: 4.5rem;
+  margin-inline: auto;
+  padding-inline: var(--espaciado-16);
+}
+@include media-breakpoint-up(xl) { .encabezado__fila { padding-inline: var(--espaciado-64); } }
+.encabezado__nav { display: flex; align-items: stretch; align-self: stretch; flex: 1; gap: var(--espaciado-24); }
+
+// Barra superior mobile: 56 de alto, volver a la izquierda, título que ocupa el centro y acción o avatar a la derecha.
+.barra-superior {
+  display: flex;
+  align-items: center;
+  gap: var(--espaciado-4);
+  height: 3.5rem;
+  padding: var(--espaciado-4) var(--espaciado-8);
+  background: var(--color-encabezado-fondo);
+  color: var(--color-texto-principal);
+}
+.barra-superior__titulo { flex: 1; min-width: 0; margin: 0; font-size: 1rem; line-height: 1.5rem; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+// Pestañas fijas (mobile, zona del pulgar): dos pestañas de 56 de alto; la activa lleva 3 px arriba. Foco hacia adentro (la pestaña llega al borde de pantalla).
+.pestanas-fijas {
+  display: flex;
+  border-top: 1px solid var(--color-borde-suave);
+  background: var(--color-fondo);
+}
+.pestana {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 3.5rem;
+  background: var(--color-fondo);
+  color: var(--color-texto-principal);
+  font-size: 1rem;
+  line-height: 1.5rem;
+  text-decoration: none;
+  &:hover { color: var(--color-texto-principal); }
+  &:active, &.is-pressed { background: var(--color-control-fondo-presionado); }
+  &[aria-current="page"], &.is-activo { color: var(--color-accion-base); font-weight: 600; box-shadow: inset 0 3px 0 var(--color-accion-base); }
+  &:focus-visible, &.is-focus { outline: 2px solid var(--color-foco-anillo); outline-offset: -2px; }
+}
+
+// Menú del avatar (desplegable): 260 de ancho, borde de control, radio 16. Se dibuja en modo claro.
+.menu-avatar {
+  width: 16.25rem;
+  padding: var(--espaciado-8) 0;
+  border: 1px solid var(--color-control-borde);
+  border-radius: var(--radio-superposicion);
+  background: var(--color-superficie);
+  color: var(--color-texto-principal);
+}
+.menu-avatar__encabezado { display: flex; flex-direction: column; gap: var(--espaciado-4); padding: var(--espaciado-8) var(--espaciado-16); }
+.menu-avatar__nombre { font-size: .875rem; line-height: 1.25rem; font-weight: 500; }
+.menu-avatar__correo { font-size: .75rem; line-height: 1rem; color: var(--color-texto-secundario); }
+.menu-avatar__sep { height: 1px; margin: 0; border: 0; background: var(--color-borde-suave); opacity: 1; }
+
+// Ítem de lista (menús y selectores). Estados: hover, presionado, activo por teclado (barra de 4 px a la izquierda) y elegido (check).
+.item-lista {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--espaciado-12);
+  width: 100%;
+  min-height: 2.75rem;
+  padding: var(--espaciado-8) var(--espaciado-16);
+  border: 0;
+  background: transparent;
+  color: var(--color-control-texto);
+  font-size: 1rem;
+  line-height: 1.5rem;
+  text-align: left;
+  text-decoration: none;
+  &:hover, &.is-hover { background: var(--color-control-fondo-hover); color: var(--color-control-texto); }
+  &:active, &.is-pressed { background: var(--color-control-fondo-presionado); }
+  &.is-teclado, &:focus-visible { outline: 0; background: var(--color-control-fondo-hover); &::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--color-accion-base); } }
+  &[aria-selected="true"], &.is-elegido { background: var(--color-seleccion-fondo); }
+  &__texto { flex: 1; min-width: 0; }
+  .icono { color: var(--color-accion-base); }
+}

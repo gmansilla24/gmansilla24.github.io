@@ -1,0 +1,145 @@
+// Tokens del sistema Alquileres. Fuente: variables del archivo de Figma (lectura del 24/11).
+// Dos modos de color: Claro (por defecto) y "Sobre violeta oscuro" ([data-modo="sobre-violeta"]),
+// que solo se aplica dentro del encabezado. Las referencias var() se resuelven en el elemento donde
+// se declaran, así que los tokens derivados se vuelven a declarar dentro del modo (mixin derivados).
+
+// Tokens que dependen de los anteriores: se repiten en cada modo.
+@mixin derivados {
+  --color-estado-confirmacion-texto: var(--color-accion-base);
+  --color-estado-confirmacion-fondo: var(--color-accion-suave);
+  --color-estado-aviso-texto: var(--color-texto-principal);
+  --color-seleccion-borde: var(--color-accion-base);
+  --color-seleccion-texto: var(--color-texto-principal);
+  --color-enlace-base: var(--color-accion-base);
+  --color-enlace-hover: var(--color-accion-hover);
+  --color-control-texto: var(--color-texto-principal);
+  --color-control-texto-deshabilitado: var(--color-texto-deshabilitado);
+  --color-superficie-oscura-fondo: var(--color-texto-principal);
+  --color-pin-seleccionado-fondo: var(--color-accion-base);
+  --color-pin-seleccionado-fondo-hover: var(--color-accion-hover);
+  --color-pin-seleccionado-borde: var(--color-accion-presionado);
+}
+
+:root {
+  // Primitivas
+  --neutro-0: #ffffff;
+  --neutro-50: #f5f6f7;
+  --neutro-75: #f1f2f4;
+  --neutro-100: #eceef1;
+  --neutro-200: #dadde1;
+  --neutro-400: #9aa0a6;
+  --neutro-500: #6b7078;
+  --neutro-600: #5b616a;
+  --neutro-900: #1b1f23;
+  --neutro-900-alfa50: #1b1f2380;
+  --neutro-0-alfa12: #ffffff1f;
+  --neutro-0-alfa20: #ffffff33;
+  --neutro-0-alfa30: #ffffff4d;
+  --violeta-25: #f8f6fb;
+  --violeta-50: #f2edf7;
+  --violeta-100: #e5dbf0;
+  --violeta-500: #7f50b4;
+  --violeta-600: #6d439d;
+  --violeta-700: #5e3a88;
+  --rojo-50: #fdecea;
+  --rojo-600: #b42318;
+
+  // Espaciado (base 4) y radios
+  --espaciado-4: 4px;
+  --espaciado-8: 8px;
+  --espaciado-12: 12px;
+  --espaciado-16: 16px;
+  --espaciado-24: 24px;
+  --espaciado-32: 32px;
+  --espaciado-48: 48px;
+  --espaciado-64: 64px;
+  --radio-0: 0;
+  --radio-4: 4px;
+  --radio-8: 8px;
+  --radio-12: 12px;
+  --radio-16: 16px;
+  --radio-completo: 9999px;
+  --radio-chico: var(--radio-4);
+  --radio-control: var(--radio-8);
+  --radio-contenedor: var(--radio-12);
+  --radio-superposicion: var(--radio-16);
+  --trazo-icono: 1.5px;
+
+  // Color: tokens que no cambian entre modos
+  --color-fondo: var(--neutro-0);
+  --color-superficie: var(--neutro-50);
+  --color-pagina-fondo: var(--neutro-75);
+  --color-borde-suave: var(--neutro-200);
+  --color-borde-control: var(--neutro-500);
+  --color-texto-sobre-accion: var(--neutro-0);
+  --color-estado-error-texto: var(--rojo-600);
+  --color-estado-error-fondo: var(--rojo-50);
+  --color-estado-aviso-fondo: var(--color-superficie);
+  --color-estado-aviso-borde: var(--color-borde-suave);
+  --color-estado-compatible-fondo: var(--neutro-100);
+  --color-estado-compatible-texto: var(--neutro-900);
+  --color-foco-anillo-sobre-oscuro: var(--neutro-0);
+  --color-foco-anillo-sobre-accion: var(--neutro-900);
+  --color-foco-halo: var(--neutro-0);
+  --color-foco-halo-campo: #7f50b459;
+  --color-foco-halo-campo-error: #b4231859;
+  --color-indicador-lleno: var(--neutro-600);
+  --color-indicador-vacio: var(--color-borde-suave);
+  --color-control-fondo: var(--color-fondo);
+  --color-control-fondo-deshabilitado: var(--color-superficie);
+  --color-control-borde: var(--color-borde-control);
+  --color-control-borde-deshabilitado: var(--color-borde-suave);
+  --color-accion-fondo-deshabilitado: var(--color-borde-suave);
+  --color-campo-borde-error: var(--color-estado-error-texto);
+  --color-superficie-oscura-texto: var(--color-fondo);
+  --color-superficie-oscura-fondo-hover: var(--neutro-0-alfa12);
+  --color-superficie-oscura-fondo-presionado: var(--neutro-0-alfa20);
+  --color-superficie-oscura-texto-deshabilitado: var(--neutro-0-alfa30);
+  --color-velo-fondo: var(--neutro-900-alfa50);
+  --color-esqueleto-base: var(--violeta-100);
+  --color-pin-fondo: var(--neutro-0);
+  --color-pin-fondo-hover: var(--neutro-100);
+  --color-pin-borde: var(--neutro-900);
+  --color-pin-texto: var(--neutro-900);
+  --color-pin-seleccionado-texto: var(--color-texto-sobre-accion);
+  --color-tarjeta-fondo-hover: var(--neutro-50);
+
+  // Color: tokens con valor propio en el modo Claro
+  --color-texto-principal: var(--neutro-900);
+  --color-texto-secundario: var(--neutro-600);
+  --color-texto-deshabilitado: var(--neutro-400);
+  --color-accion-base: var(--violeta-500);
+  --color-accion-hover: var(--violeta-600);
+  --color-accion-presionado: var(--violeta-700);
+  --color-accion-suave: var(--violeta-50);
+  --color-foco-anillo: var(--violeta-500);
+  --color-seleccion-fondo: var(--color-accion-suave);
+  --color-seleccion-fondo-hover: var(--violeta-100);
+  --color-control-fondo-hover: var(--neutro-100);
+  --color-control-fondo-presionado: var(--color-borde-suave);
+  --color-encabezado-fondo: var(--neutro-0);
+  --color-navegacion-inactiva: var(--color-texto-principal);
+  --color-navegacion-subrayado-hover: var(--color-control-borde);
+  @include derivados;
+}
+
+// Modo "Sobre violeta oscuro": solo dentro del encabezado desktop y de la barra superior mobile.
+// El menú del avatar NO va dentro de este contenedor (se renderiza fuera o con el modo claro).
+[data-modo="sobre-violeta"] {
+  --color-texto-principal: var(--neutro-0);
+  --color-texto-secundario: var(--neutro-0);
+  --color-texto-deshabilitado: var(--neutro-0-alfa30);
+  --color-accion-base: var(--neutro-0);
+  --color-accion-hover: var(--violeta-100);
+  --color-accion-presionado: var(--neutro-0);
+  --color-accion-suave: var(--neutro-0-alfa12);
+  --color-foco-anillo: var(--neutro-0);
+  --color-seleccion-fondo: var(--neutro-0-alfa20);
+  --color-seleccion-fondo-hover: var(--neutro-0-alfa30);
+  --color-control-fondo-hover: var(--neutro-0-alfa12);
+  --color-control-fondo-presionado: var(--neutro-0-alfa20);
+  --color-encabezado-fondo: var(--violeta-700);
+  --color-navegacion-inactiva: var(--violeta-100);
+  --color-navegacion-subrayado-hover: var(--violeta-100);
+  @include derivados;
+}

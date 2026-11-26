@@ -1,0 +1,67 @@
+// Mis condiciones: panel de 520 en desktop y hoja inferior en mobile (CON-01 a CON-05).
+// Medidas de Figma: encabezado de 60 (con la X de 44), introducción 72, bandas de sección de 40 con fondo de superficie, cuerpo con relleno 16/24/24 (16 en mobile),
+// criterio de 68 (etiqueta 20 + 4 + caja 44) con "Quitar" a la derecha de la etiqueta, grupo de chips de 128, filas de checklist de 52, pie fijo de 77 (44 + relleno 16 + borde 1).
+// Mobile: la hoja deja 80 px de la pantalla de origen arriba, con un asa de 12.
+
+html.cond-abierto { overflow: hidden; }
+.velo--cond { z-index: 1050; }
+
+.panel-cond {
+  position: fixed; z-index: 1055; left: 0; right: 0; bottom: 0; top: 5rem;
+  display: flex; flex-direction: column; overflow: hidden;
+  border-radius: var(--radio-superposicion) var(--radio-superposicion) 0 0; background: var(--color-fondo);
+}
+.panel-cond__asa { flex: none; display: flex; justify-content: center; padding-top: var(--espaciado-8); height: .75rem; &::before { content: ""; width: 2.5rem; height: .25rem; border-radius: 9999px; background: var(--color-borde-suave); } }
+.panel-cond__enc { flex: none; display: flex; align-items: center; gap: var(--espaciado-8); padding: var(--espaciado-8) var(--espaciado-16); }
+.panel-cond__titulo { flex: 1; margin: 0; font-size: 1.25rem; line-height: 1.75rem; font-weight: 600; &:focus { outline: 0; } }
+.panel-cond__cuerpo { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.panel-cond__intro { margin: 0; padding: var(--espaciado-16); font-size: .875rem; line-height: 1.25rem; color: var(--color-texto-secundario); }
+.panel-cond__seccion { margin: 0; padding: var(--espaciado-12) var(--espaciado-16); background: var(--color-superficie); color: var(--color-texto-secundario); }
+.panel-cond__bloque { display: flex; flex-direction: column; gap: var(--espaciado-24); padding: var(--espaciado-16) var(--espaciado-16) var(--espaciado-24); }
+.panel-cond__bloque--req { gap: var(--espaciado-16); }
+.panel-cond__ayuda { margin: 0; font-size: .75rem; line-height: 1rem; color: var(--color-texto-secundario); }
+@include media-breakpoint-up(md) {
+  .panel-cond { left: auto; top: 0; width: 32.5rem; border-radius: 0; border-inline: 1px solid var(--color-borde-suave); }
+  .panel-cond__asa { display: none; }
+  .panel-cond__intro { padding-inline: var(--espaciado-24); }
+  .panel-cond__seccion { padding-inline: var(--espaciado-24); }
+  .panel-cond__bloque { padding-inline: var(--espaciado-24); }
+}
+
+// Criterio: campo o selector con "Quitar" alineado a la derecha de la etiqueta (44 de alto, centrado en la línea de 20 de la etiqueta).
+.cond-crit { position: relative; }
+.cond-crit__quitar { --bs-btn-padding-x: 0; position: absolute; top: -.75rem; right: 0; min-width: 2.5rem; }
+.cond-crit__fijo { display: flex; align-items: center; min-height: 2.75rem; margin: 0; font-size: 1rem; line-height: 1.5rem; }
+.cond-crit .campo__etiqueta { padding-right: 3.5rem; }
+.cond-crit .campo__error .icono { flex: none; width: 1rem; height: 1rem; }
+.cond-selector { position: relative; }
+.cond-selector__btn { width: 100%; }
+.cond-selector__txt.is-vacio { color: var(--color-texto-secundario); }
+.cond-menu { position: absolute; z-index: 5; left: 0; right: 0; top: calc(100% + 4px); }
+
+// Agregar otro criterio / estado vacío
+.cond-agregar { display: flex; flex-direction: column; gap: var(--espaciado-12); }
+.cond-sub { margin: 0; font-size: .875rem; line-height: 1.25rem; font-weight: 500; &:focus { outline: 0; } }
+.cond-vacio { margin: 0; font-size: .875rem; line-height: 1.25rem; color: var(--color-texto-secundario); &:focus { outline: 0; } }
+.cond-chips { display: flex; flex-wrap: wrap; gap: var(--espaciado-8); }
+.cond-chips .chip { font-family: inherit; .chip__mas { width: 1.25rem; height: 1.25rem; } }
+
+// Lo que puedo presentar
+.cond-grupo { display: flex; flex-direction: column; gap: var(--espaciado-4); .campo__etiqueta { margin: 0; } }
+
+// Pie fijo: guardar / reintentar, borrar todo, confirmación de cierre y aviso de error de red
+.cond-pie { flex: none; display: flex; flex-direction: column; gap: var(--espaciado-12); padding: var(--espaciado-16); border-top: 1px solid var(--color-borde-suave); background: var(--color-fondo); }
+@include media-breakpoint-up(md) { .cond-pie { padding-inline: var(--espaciado-24); .btn-texto { --bs-btn-padding-x: 0; } } }
+.cond-pie__acciones { display: flex; align-items: center; gap: var(--espaciado-16); }
+.cond-pie__motivo { margin: 0; font-size: .875rem; line-height: 1.25rem; color: var(--color-texto-secundario); }
+.cond-pie__msg { display: flex; align-items: flex-start; gap: var(--espaciado-8); margin: 0; font-size: .875rem; line-height: 1.25rem; .icono { flex: none; width: 1.5rem; height: 1.5rem; } span { padding-block: 0; } }
+.cond-pie__error {
+  display: flex; align-items: flex-start; gap: var(--espaciado-8); padding: var(--espaciado-12) var(--espaciado-16);
+  border: 1px solid var(--color-campo-borde-error); border-radius: var(--radio-control); background: var(--color-fondo); font-size: .875rem; line-height: 1.25rem;
+  .icono { flex: none; width: 1rem; height: 1rem; margin-top: 2px; }
+}
+.cond-pie--confirmar .cond-pie__acciones--confirmar { flex-direction: column; align-items: stretch; gap: var(--espaciado-8); }
+@include media-breakpoint-up(md) {
+  .cond-pie--confirmar .cond-pie__msg { align-items: center; }
+  .cond-pie--confirmar .cond-pie__acciones--confirmar { flex-direction: row; align-items: center; gap: var(--espaciado-16); }
+}

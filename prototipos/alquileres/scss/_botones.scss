@@ -1,0 +1,159 @@
+// Botón: Figma "Botón" (91:308). Sobre el .btn de Bootstrap, con sus variables --bs-btn-*.
+// Lee los tokens --color-* en el propio elemento, así respeta el modo "sobre-violeta" del encabezado.
+// Para comparar con Figma, los estados se pueden forzar con .is-hover, .is-pressed y .is-focus.
+
+.icono { width: 1.25rem; height: 1.25rem; flex: none; fill: none; vertical-align: middle; }
+.icono--16 { width: 1rem; height: 1rem; }
+.icono--24 { width: 1.5rem; height: 1.5rem; }
+
+// Foco pegado al borde del control (decisión 24/11, opción D). Se dibuja con outline y offset 0:
+// se ve igual que una sombra de 2 px, no pisa las sombras internas de los bordes y sobrevive al modo de alto contraste.
+@mixin foco-anillo($color: var(--color-foco-anillo)) {
+  outline: 2px solid $color;
+  outline-offset: 0;
+}
+
+.btn {
+  --bs-btn-padding-x: var(--espaciado-16);
+  --bs-btn-padding-y: 0;
+  --bs-btn-font-size: .875rem;
+  --bs-btn-font-weight: 500;
+  --bs-btn-line-height: 1.25rem;
+  --bs-btn-border-width: 1px;
+  --bs-btn-border-radius: var(--radio-control);
+  --bs-btn-focus-box-shadow: none;
+  --bs-btn-disabled-opacity: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espaciado-8);
+  min-height: 2.75rem;                // 44 px, en rem (decidido 24/11)
+  text-decoration: none;
+  white-space: normal;
+
+  &:focus-visible, &.is-focus { @include foco-anillo; box-shadow: none; }
+
+  // Cargando: conserva el texto y el ancho, suma el spinner a la izquierda, ignora clics y mantiene el foco.
+  &[aria-busy="true"] {
+    pointer-events: none;
+    .btn__icono-izq { display: none; }
+    &::before {
+      content: "";
+      width: 1.25rem;
+      height: 1.25rem;
+      flex: none;
+      box-sizing: border-box;
+      border: 2px solid color-mix(in srgb, currentColor 25%, transparent);
+      border-top-color: currentColor;
+      border-radius: 50%;
+      animation: giro .8s linear infinite;
+    }
+  }
+}
+@keyframes giro { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .btn[aria-busy="true"]::before { animation: none; } }
+
+.btn-grande { --bs-btn-padding-x: var(--espaciado-24); min-height: 3.5rem; }   // 56 px
+
+.btn-primario {
+  &:focus-visible, &.is-focus { outline-color: var(--color-foco-anillo-sobre-accion); }   // el violeta pegado al relleno violeta no se ve
+  --bs-btn-border-width: 0;   // sin borde: mide lo mismo que en Figma (sin trazo)
+  --bs-btn-color: var(--color-texto-sobre-accion);
+  --bs-btn-bg: var(--color-accion-base);
+  --bs-btn-border-color: transparent;
+  --bs-btn-hover-color: var(--color-texto-sobre-accion);
+  --bs-btn-hover-bg: var(--color-accion-hover);
+  --bs-btn-hover-border-color: transparent;
+  --bs-btn-active-color: var(--color-texto-sobre-accion);
+  --bs-btn-active-bg: var(--color-accion-presionado);
+  --bs-btn-active-border-color: transparent;
+  --bs-btn-disabled-color: var(--color-texto-deshabilitado);
+  --bs-btn-disabled-bg: var(--color-accion-fondo-deshabilitado);
+  --bs-btn-disabled-border-color: transparent;
+  &.is-hover { background: var(--color-accion-hover); }
+  &.is-pressed { background: var(--color-accion-presionado); }
+}
+
+.btn-secundario {
+  --bs-btn-color: var(--color-control-texto);
+  --bs-btn-bg: var(--color-control-fondo);
+  --bs-btn-border-color: var(--color-control-borde);
+  --bs-btn-hover-color: var(--color-control-texto);
+  --bs-btn-hover-bg: var(--color-control-fondo-hover);
+  --bs-btn-hover-border-color: var(--color-control-borde);
+  --bs-btn-active-color: var(--color-control-texto);
+  --bs-btn-active-bg: var(--color-control-fondo-presionado);
+  --bs-btn-active-border-color: var(--color-control-borde);
+  --bs-btn-disabled-color: var(--color-control-texto-deshabilitado);
+  --bs-btn-disabled-bg: var(--color-control-fondo-deshabilitado);
+  --bs-btn-disabled-border-color: var(--color-control-borde-deshabilitado);
+  &.is-hover { background: var(--color-control-fondo-hover); }
+  &.is-pressed, &[aria-expanded="true"] { background: var(--color-control-fondo-presionado); }   // "abierto" = presionado
+}
+
+.btn-texto {
+  --bs-btn-border-width: 0;   // sin borde: mide lo mismo que en Figma (sin trazo)
+  --bs-btn-color: var(--color-enlace-base);
+  --bs-btn-bg: transparent;
+  --bs-btn-border-color: transparent;
+  --bs-btn-hover-color: var(--color-enlace-hover);
+  --bs-btn-hover-bg: transparent;
+  --bs-btn-hover-border-color: transparent;
+  --bs-btn-active-color: var(--color-enlace-hover);
+  --bs-btn-active-bg: var(--color-accion-suave);
+  --bs-btn-active-border-color: transparent;
+  --bs-btn-disabled-color: var(--color-texto-deshabilitado);
+  --bs-btn-disabled-bg: transparent;
+  --bs-btn-disabled-border-color: transparent;
+  &.is-hover { color: var(--color-enlace-hover); }
+  &.is-pressed { color: var(--color-enlace-hover); background: var(--color-accion-suave); }
+}
+
+// Texto neutro (Quitar): gris y subrayado (estilo de texto "Botón/texto neutro"; decidido por Gastón el 24/11).
+.btn-texto-neutro {
+  --bs-btn-border-width: 0;   // sin borde: mide lo mismo que en Figma (sin trazo)
+  --bs-btn-color: var(--color-texto-secundario);
+  --bs-btn-bg: transparent;
+  --bs-btn-border-color: transparent;
+  --bs-btn-hover-color: var(--color-texto-principal);
+  --bs-btn-hover-bg: transparent;
+  --bs-btn-hover-border-color: transparent;
+  --bs-btn-active-color: var(--color-texto-principal);
+  --bs-btn-active-bg: var(--color-control-fondo-presionado);
+  --bs-btn-active-border-color: transparent;
+  --bs-btn-disabled-color: var(--color-texto-deshabilitado);
+  --bs-btn-disabled-bg: transparent;
+  --bs-btn-disabled-border-color: transparent;
+  text-decoration: underline;
+  &:disabled, &.disabled, &[aria-disabled="true"] { text-decoration: none; }
+  &.is-hover { color: var(--color-texto-principal); }
+  &.is-pressed { color: var(--color-texto-principal); background: var(--color-control-fondo-presionado); }
+}
+
+// Botón sobre oscuro (aviso temporal): sin relleno ni borde, texto claro; hover y presionado con velo blanco translúcido; anillo blanco.
+.btn-sobre-oscuro {
+  --bs-btn-border-width: 0;
+  --bs-btn-color: var(--color-superficie-oscura-texto);
+  --bs-btn-bg: transparent;
+  --bs-btn-border-color: transparent;
+  --bs-btn-hover-color: var(--color-superficie-oscura-texto);
+  --bs-btn-hover-bg: var(--color-superficie-oscura-fondo-hover);
+  --bs-btn-hover-border-color: transparent;
+  --bs-btn-active-color: var(--color-superficie-oscura-texto);
+  --bs-btn-active-bg: var(--color-superficie-oscura-fondo-presionado);
+  --bs-btn-active-border-color: transparent;
+  --bs-btn-disabled-color: var(--color-superficie-oscura-texto-deshabilitado);
+  --bs-btn-disabled-bg: transparent;
+  --bs-btn-disabled-border-color: transparent;
+  &:focus-visible, &.is-focus { outline-color: var(--color-foco-anillo-sobre-oscuro); }
+  &.is-hover { background: var(--color-superficie-oscura-fondo-hover); }
+  &.is-pressed { background: var(--color-superficie-oscura-fondo-presionado); }
+}
+
+// Deshabilitado que sigue siendo enfocable (para poder explicar por qué): aria-disabled en vez de disabled.
+.btn[aria-disabled="true"] {
+  color: var(--bs-btn-disabled-color);
+  background-color: var(--bs-btn-disabled-bg);
+  border-color: var(--bs-btn-disabled-border-color);
+  cursor: not-allowed;
+}

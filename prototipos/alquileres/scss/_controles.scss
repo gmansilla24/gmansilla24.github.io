@@ -1,0 +1,242 @@
+// Chip de opción (103:301), Segmento y Selector segmentado (93:416, 94:166) y Campo de texto (102:570).
+// La selección se resuelve con inputs nativos (checkbox o radio) + .btn-check de Bootstrap, así el teclado
+// funciona sin código: Espacio en el chip, flechas dentro de un grupo de radios (un solo punto de tabulación).
+// Los bordes de 2 px de "elegido" se hacen con 1 px de borde + 1 px de sombra interior para que el control
+// no cambie de tamaño al elegirse (en Figma el borde entra en el layout y el chip crece 2 px).
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espaciado-8);
+  min-height: 2.75rem;
+  padding: var(--espaciado-8) var(--espaciado-16);
+  border: 1px solid var(--color-control-borde);
+  border-radius: var(--radio-completo);
+  background: var(--color-control-fondo);
+  color: var(--color-control-texto);
+  font-size: .875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+  cursor: pointer;
+  user-select: none;
+  .chip__check { display: none; }
+}
+.chip:hover, .chip.is-hover { background: var(--color-control-fondo-hover); }
+.chip:active, .chip.is-pressed { background: var(--color-control-fondo-presionado); }
+.btn-check:focus-visible + .chip, .chip.is-focus { @include foco-anillo; }
+
+.btn-check:checked + .chip {
+  background: var(--color-seleccion-fondo);
+  border-color: var(--color-seleccion-borde);
+  box-shadow: inset 0 0 0 1px var(--color-seleccion-borde);
+  color: var(--color-seleccion-texto);
+  .chip__mas { display: none; }
+  .chip__check { display: inline-block; }
+  &:hover { background: var(--color-seleccion-fondo-hover); }
+  &:active {
+    background: var(--color-seleccion-fondo-hover);
+    border-color: var(--color-accion-presionado);
+    box-shadow: inset 0 0 0 1px var(--color-accion-presionado);
+  }
+}
+.btn-check:disabled + .chip {
+  background: var(--color-control-fondo-deshabilitado);
+  border-color: var(--color-control-borde-deshabilitado);
+  color: var(--color-control-texto-deshabilitado);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+.btn-check:checked:disabled + .chip { box-shadow: inset 0 0 0 1px var(--color-control-borde-deshabilitado); }
+
+// Segmento: se usa suelto (.segmento) o dentro de .segmentado (Selector segmentado: dos o más de ancho igual).
+.segmentado { display: flex; width: 100%; }
+.segmento {
+  position: relative;
+  flex: 1 1 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espaciado-8);
+  min-height: 2.75rem;
+  padding: 0 var(--espaciado-16);
+  border: 1px solid var(--color-control-borde);
+  background: var(--color-control-fondo);
+  color: var(--color-control-texto);
+  font-size: .875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+  cursor: pointer;
+  user-select: none;
+  .segmento__check { display: none; }
+  + .btn-check + .segmento { margin-left: -1px; }
+  &:first-of-type { border-radius: var(--radio-control) 0 0 var(--radio-control); }
+  &:last-of-type { border-radius: 0 var(--radio-control) var(--radio-control) 0; }
+  &:first-of-type:last-of-type { border-radius: var(--radio-control); }
+}
+.segmento:hover, .segmento.is-hover { background: var(--color-control-fondo-hover); }
+.segmento:active, .segmento.is-pressed { background: var(--color-control-fondo-presionado); }
+// Foco hacia adentro (2 px, a 3 px del borde): un anillo hacia afuera lo taparía el segmento vecino.
+.btn-check:focus-visible + .segmento, .segmento.is-focus { outline: 2px solid var(--color-foco-anillo); outline-offset: -5px; }
+.btn-check:checked + .segmento {
+  z-index: 1;
+  background: var(--color-seleccion-fondo);
+  border-color: var(--color-seleccion-borde);
+  box-shadow: inset 0 0 0 1px var(--color-seleccion-borde);
+  color: var(--color-seleccion-texto);
+  .segmento__check { display: inline-block; }
+}
+.btn-check:disabled + .segmento {
+  background: var(--color-control-fondo-deshabilitado);
+  border-color: var(--color-control-borde-deshabilitado);
+  color: var(--color-control-texto-deshabilitado);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+// Campo de texto: etiqueta, caja (puede llevar prefijo, como "$" o "USD") y mensaje de error.
+// El foco es un borde de 2 px violeta más un halo de 4 px (decisión del 24/11); el error pasa a rojo.
+.campo { display: flex; flex-direction: column; gap: var(--espaciado-4); }
+.campo__etiqueta {
+  display: flex;
+  align-items: center;
+  gap: var(--espaciado-8);
+  font-size: .875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+  color: var(--color-texto-principal);
+}
+.campo__opcional { font-size: .75rem; line-height: 1rem; font-weight: 400; color: var(--color-texto-secundario); }
+.campo__caja {
+  display: flex;
+  align-items: center;
+  gap: var(--espaciado-8);
+  min-height: 2.75rem;
+  padding: var(--espaciado-8) var(--espaciado-12);
+  border: 1px solid var(--color-control-borde);
+  border-radius: var(--radio-control);
+  background: var(--color-control-fondo);
+  &:hover, &.is-hover { background: var(--color-control-fondo-hover); }
+  &:focus-within, &.is-focus {
+    border-color: var(--color-foco-anillo);
+    box-shadow: inset 0 0 0 1px var(--color-foco-anillo), 0 0 0 4px var(--color-foco-halo-campo);
+  }
+}
+.campo__prefijo { font-size: 1rem; line-height: 1.5rem; color: var(--color-texto-secundario); flex: none; }
+.campo__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.5rem;
+  color: var(--color-control-texto);
+  &::placeholder { color: var(--color-texto-secundario); opacity: 1; }
+  &:focus { outline: 0; }
+}
+.campo--error .campo__caja {
+  border-color: var(--color-campo-borde-error);
+  box-shadow: inset 0 0 0 1px var(--color-campo-borde-error);
+  &:focus-within, &.is-focus { box-shadow: inset 0 0 0 1px var(--color-campo-borde-error), 0 0 0 4px var(--color-foco-halo-campo-error); }
+}
+.campo__error {
+  display: flex;
+  align-items: center;
+  gap: var(--espaciado-4);
+  font-size: .75rem;
+  line-height: 1rem;
+  color: var(--color-estado-error-texto);
+}
+
+// Casilla: área de toque de 44 (radio 8) con caja de 24 (radio 4) y borde de 2 px hacia adentro. Marcada: contenedor de selección, borde y check de acción.
+.casilla {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: 0;
+  border-radius: var(--radio-control);
+  cursor: pointer;
+  transition: background-color .15s ease;
+  &:hover, &.is-hover { background: var(--color-control-fondo-hover); }
+  &:active, &.is-pressed { background: var(--color-control-fondo-presionado); }
+}
+.casilla__input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
+.casilla__caja {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: var(--radio-chico);
+  background: var(--color-control-fondo);
+  box-shadow: inset 0 0 0 2px var(--color-control-borde);
+  color: var(--color-accion-base);
+  pointer-events: none;
+  .icono { width: 1rem; height: 1rem; opacity: 0; }
+}
+.casilla__input:checked + .casilla__caja { background: var(--color-seleccion-fondo); box-shadow: inset 0 0 0 2px var(--color-accion-base); .icono { opacity: 1; } }
+.casilla__input:focus-visible + .casilla__caja, .casilla.is-focus .casilla__caja { @include foco-anillo; }
+.casilla__input:disabled + .casilla__caja { background: var(--color-control-fondo-deshabilitado); box-shadow: inset 0 0 0 2px var(--color-control-borde-deshabilitado); color: var(--color-control-texto-deshabilitado); }
+.casilla:has(.casilla__input:disabled) { cursor: not-allowed; &:hover, &:active { background: transparent; } }
+
+// Selector de orden (botón que abre una lista): 44 de alto, borde de 1 px por sombra interior, chevron de 20 a la derecha.
+// Foco y abierto como el Campo de texto: borde de 2 px violeta + halo de 4 px al 35% (Figma lo dibuja igual).
+.selector-orden {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaciado-8);
+  min-height: 2.75rem;
+  padding: 0 13px;               // 12 + 1 del borde: mide 220 como en Figma
+  border: 0;
+  border-radius: var(--radio-control);
+  background: var(--color-control-fondo);
+  box-shadow: inset 0 0 0 1px var(--color-control-borde);
+  color: var(--color-control-texto);
+  font-size: 1rem;
+  line-height: 1.5rem;
+  text-align: left;
+  transition: background-color .15s ease;
+  .icono { flex: none; }
+  &[aria-expanded="true"] .icono { rotate: 180deg; }   // abierto: el chevron apunta hacia arriba (Ordenar, Ambientes, Orientación y Piso)
+  &:hover, &.is-hover { background: var(--color-control-fondo-hover); }
+  &:focus-visible, &.is-focus, &[aria-expanded="true"], &.is-abierto {
+    outline: 0;
+    box-shadow: inset 0 0 0 2px var(--color-foco-anillo), 0 0 0 4px var(--color-foco-halo-campo);
+  }
+}
+
+// Zoom del mapa (segmento vertical): dos botones de 44 apilados, borde de 1 px sin duplicar la línea del medio.
+.zoom { display: inline-flex; flex-direction: column; }
+.zoom__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--color-control-borde);
+  background: var(--color-control-fondo);
+  color: var(--color-control-texto);
+  &:first-child { border-bottom-width: 0; border-radius: var(--radio-control) var(--radio-control) 0 0; }
+  &:last-child { border-radius: 0 0 var(--radio-control) var(--radio-control); }
+  .icono { width: 1.5rem; height: 1.5rem; }
+  &:hover, &.is-hover { background: var(--color-control-fondo-hover); }
+  &:active, &.is-pressed { background: var(--color-control-fondo-presionado); }
+  &:focus-visible, &.is-focus { outline: 2px solid var(--color-foco-anillo); outline-offset: -5px; }   // hacia adentro, como el Segmento
+  &:disabled { background: var(--color-control-fondo-deshabilitado); border-color: var(--color-control-borde-deshabilitado); color: var(--color-control-texto-deshabilitado); }
+}
+
+// Panel de lista (sugerencias de dirección, opciones de orden): borde de control, radio 16, ítems de 44; pie opcional con ayuda.
+.panel-lista {
+  padding: var(--espaciado-8) 0;
+  border: 1px solid var(--color-control-borde);
+  border-radius: var(--radio-superposicion);
+  background: var(--color-fondo);
+  overflow: hidden;
+}
+.panel-lista__pie { padding: var(--espaciado-12) var(--espaciado-16); border-top: 1px solid var(--color-borde-suave); font-size: .75rem; line-height: 1rem; color: var(--color-texto-secundario); }

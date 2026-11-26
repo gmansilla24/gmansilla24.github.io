@@ -1,0 +1,327 @@
+// Piezas de dominio y avisos. Figma: Etiqueta (96:154), Chip de letra (96:161), Indicador de datos informados
+// (96:305), Compatibilidad (299:18877), Aviso en línea (112:878), Aviso de publicación no disponible (112:885),
+// Botón ícono (91:435) y Tarjeta de resultado (108:846).
+// Nota: en Figma los bordes de estas piezas no suman al tamaño (strokesIncludedInLayout=false), así que acá el
+// relleno lateral y vertical de las variantes con borde es 1 px menor (7 y 11 en vez de 8 y 12) para medir igual.
+
+// Etiqueta (24 px de alto): relleno (cumple), borde, punteado (no informado) y no cumple.
+.etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espaciado-4);
+  height: 1.5rem;
+  padding: 0 7px;
+  border: 1px solid transparent;
+  border-radius: var(--radio-chico);
+  font-size: .75rem;
+  line-height: 1rem;
+  font-weight: 400;
+  white-space: nowrap;
+  color: var(--color-control-texto);
+  .icono { width: 1rem; height: 1rem; }
+}
+.etiqueta--relleno { padding: 0 8px; border: 0; background: var(--color-estado-confirmacion-fondo); color: var(--color-estado-confirmacion-texto); }
+.etiqueta--borde, .etiqueta--no-cumple { border-color: var(--color-control-borde); }
+.etiqueta--punteado { border: 1px dashed var(--color-control-borde); color: var(--color-texto-secundario); }
+
+.chip-letra {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 1px solid var(--color-control-borde);
+  border-radius: var(--radio-chico);
+  background: var(--color-control-fondo);
+  color: var(--color-control-texto);
+  font-size: .75rem;
+  line-height: 1rem;
+}
+
+// Indicador de datos informados: 10 segmentos de 14 x 8 y el texto. Forma y número, no semáforo.
+.indicador { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espaciado-4) var(--espaciado-12); }   // si el texto cae a otra línea, 4 px entre filas (como en la ventana de pin)
+.indicador__segmentos { display: flex; gap: 2px; }
+.indicador__seg { width: 14px; height: 8px; border-radius: var(--radio-chico); background: var(--color-indicador-vacio); }
+.indicador__seg.is-lleno { background: var(--color-indicador-lleno); }
+.indicador__texto { font-size: .875rem; line-height: 1.25rem; font-weight: 500; color: var(--color-texto-principal); }
+
+// Compatibilidad con las condiciones del usuario. Tres formas distintas: relleno con ✓, borde con ▲ y punteado sin ícono.
+.compat {
+  display: flex;
+  align-items: center;
+  gap: var(--espaciado-8);
+  min-height: 2.25rem;
+  padding: 7px 11px;
+  border: 1px solid transparent;
+  border-radius: var(--radio-control);
+  font-size: .875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+  .icono { width: 1rem; height: 1rem; }
+}
+.compat--compatible { padding: 8px 12px; border: 0; background: var(--color-estado-compatible-fondo); color: var(--color-estado-compatible-texto); }
+.compat--podria { background: var(--color-fondo); border-color: var(--color-control-borde); color: var(--color-estado-aviso-texto); }
+.compat--incierto { border: 1px dashed var(--color-control-borde); color: var(--color-texto-secundario); }
+
+// Avisos
+.aviso-linea {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espaciado-8);
+  padding: var(--espaciado-12) var(--espaciado-16);
+  border: 1px solid var(--color-estado-aviso-borde);
+  border-radius: var(--radio-control);
+  background: var(--color-fondo);
+  font-size: .875rem;
+  line-height: 1.25rem;
+  color: var(--color-estado-aviso-texto);
+  .icono { width: 1rem; height: 1rem; margin-top: 2px; }
+}
+.aviso-no-disponible {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaciado-12);
+  padding: var(--espaciado-16);
+  border: 1px solid var(--color-borde-suave);
+  border-radius: var(--radio-contenedor);
+  background: var(--color-fondo);
+  .aviso-no-disponible__titulo { display: flex; align-items: center; gap: var(--espaciado-8); margin: 0; font-size: 1rem; line-height: 1.5rem; font-weight: 600; color: var(--color-texto-principal); }
+  .aviso-no-disponible__titulo .icono { color: var(--color-estado-error-texto); }   // supuesto: el color del ícono no figura en la lectura de Figma
+  p { margin: 0; font-size: .875rem; line-height: 1.25rem; color: var(--color-texto-secundario); }
+  .aviso-no-disponible__acciones { display: flex; flex-wrap: wrap; gap: var(--espaciado-8); align-items: center; }
+}
+
+// Botón ícono: cuadrado de 44 (estándar), 32 (chico, con área de toque de 44) y 56 (grande, ícono de 24).
+.btn-icono {
+  width: 2.75rem;
+  padding: 0;
+  &.btn-icono--chico { width: 2rem; min-height: 2rem; position: relative; &::after { content: ""; position: absolute; inset: -6px; } }
+  &.btn-icono--grande { width: 3.5rem; min-height: 3.5rem; .icono { width: 1.5rem; height: 1.5rem; } }
+}
+.btn-secundario.btn-icono[aria-pressed="true"] {   // "Activo" (guardada): contenedor de selección, borde de acción y ícono en acción
+  background: var(--color-seleccion-fondo);
+  border: 2px solid var(--color-seleccion-borde);
+  color: var(--color-accion-base);
+}
+.btn-texto.btn-icono { color: var(--color-control-texto); }
+.btn-texto.btn-icono[aria-pressed="true"] { color: var(--color-accion-base); }   // guardada: estrella llena en color de acción (stroke y relleno, como en Figma)
+
+// Tarjeta de resultado: foto arriba, contenido con 16 de relleno y 8 de separación, estrella de guardar sobre la foto.
+// Toda la tarjeta es clicable por el enlace del título (.stretched-link); la estrella queda por encima.
+.tarjeta-res, .tarjeta-compacta {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--color-borde-suave);
+  border-radius: var(--radio-contenedor);
+  background: var(--color-fondo);
+  &:hover, &.is-hover { background: var(--color-tarjeta-fondo-hover); border-color: var(--color-control-borde); }
+  &:hover .tarjeta-res__titulo a, &.is-hover .tarjeta-res__titulo a { text-decoration: underline; }
+  &:has(.tarjeta-res__titulo a:focus-visible), &.is-focus { @include foco-anillo; }
+  &.is-resaltada { background: var(--color-seleccion-fondo); }   // solo la tarjeta compacta (la de la lista del mapa que corresponde al pin elegido)
+}
+.tarjeta-res__foto { height: 15rem; background: var(--color-borde-suave); overflow: hidden; img { width: 100%; height: 100%; object-fit: cover; display: block; } }
+.tarjeta-res__guardar {
+  position: absolute;
+  top: var(--espaciado-8);
+  right: var(--espaciado-8);
+  z-index: 2;
+  display: flex;
+  width: 2.75rem;                // 44 x 44 con el borde adentro, como en Figma
+  height: 2.75rem;
+  background: var(--color-fondo);
+  border: 1px solid var(--color-borde-suave);
+  border-radius: var(--radio-control);
+  .btn-icono { width: 100%; height: 100%; min-height: 0; border-radius: var(--radio-control); }
+}
+.tarjeta-res__contenido { display: flex; flex-direction: column; gap: var(--espaciado-8); padding: var(--espaciado-16); }
+.tarjeta-res__titulo { margin: 0; font-size: 1rem; line-height: 1.5rem; font-weight: 600; a { color: inherit; text-decoration: none; &:focus-visible { outline: 0; } } }
+.tarjeta-res__espec { margin: 0; font-size: .875rem; line-height: 1.25rem; color: var(--color-texto-secundario); }
+.tarjeta-res__antiguedad { margin: 0; font-size: .75rem; line-height: 1rem; color: var(--color-texto-secundario); }
+.tarjeta-res__direccion { margin: 0; font-size: .875rem; line-height: 1.25rem; color: var(--color-texto-principal); }
+.tarjeta-res__precio { display: flex; flex-direction: column; gap: var(--espaciado-4); }
+.tarjeta-res__precio-fila { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--espaciado-8); }   // alquiler y expensas en la misma línea (24/11)
+.tarjeta-res__precio-valor { font-size: 1.25rem; line-height: 1.75rem; font-weight: 600; color: var(--color-texto-principal); }
+.tarjeta-res__expensas { font-size: .75rem; line-height: 1rem; color: var(--color-texto-secundario); }
+.tarjeta-res__total { font-size: .875rem; line-height: 1.25rem; font-weight: 500; color: var(--color-texto-principal); }
+.tarjeta-res__falta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espaciado-8); span.mas { font-size: .75rem; line-height: 1rem; color: var(--color-texto-secundario); } }
+
+// Aviso dentro de la tarjeta (máximo elegido / publicación no disponible): 8/12 de relleno, radio 8, texto 12/16 medium.
+.aviso-tarjeta {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espaciado-8);
+  padding: var(--espaciado-8) var(--espaciado-12);
+  border-radius: var(--radio-control);
+  background: var(--color-estado-aviso-fondo);
+  color: var(--color-estado-aviso-texto);
+  font-size: .75rem;
+  line-height: 1rem;
+  font-weight: 500;
+  .icono { flex: none; }
+  &--error { background: var(--color-estado-error-fondo); color: var(--color-estado-error-texto); }
+}
+
+// Tarjeta de Mi lista: misma información que la de resultados (reutiliza las piezas .tarjeta-res__*), con casilla sobre la foto,
+// nota propia y tres acciones. No es clicable entera. "Elegida" pasa el borde a 2 px (como en Figma el contenido baja a 416 de ancho).
+.tarjeta-lista {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--color-borde-suave);
+  border-radius: var(--radio-contenedor);
+  background: var(--color-fondo);
+  &.is-elegida { border-width: 2px; border-color: var(--color-seleccion-borde); background: var(--color-seleccion-fondo); }
+}
+.tarjeta-lista__seleccion {      // supuesto: arriba a la izquierda, a 8 px, porque la lectura de Figma no dio la posición
+  position: absolute;
+  top: var(--espaciado-8);
+  left: var(--espaciado-8);
+  z-index: 2;
+  display: flex;   // sin recuadro blanco detrás: en Figma "Selección sobre foto" no tiene relleno; la caja de 24 ya es blanca
+}
+.tarjeta-lista__info { display: flex; flex-direction: column; gap: var(--espaciado-8); }
+.tarjeta-lista__nota { margin: 0; font-size: .75rem; line-height: 1rem; color: var(--color-texto-secundario); }
+.tarjeta-lista__acciones { display: flex; align-items: center; gap: var(--espaciado-16); }
+
+// Tarjeta compacta (lista del mapa): 432 de ancho, foto de 200, contenido de 12 con 4 de separación. Reutiliza las piezas .tarjeta-res__*
+// y la raíz comparte hover, foco y estrella de guardar con la tarjeta de resultado; "resaltada" es la que corresponde al pin elegido.
+.tarjeta-compacta {
+  .tarjeta-res__foto { height: 12.5rem; }
+  .tarjeta-res__contenido { gap: var(--espaciado-4); padding: var(--espaciado-12); }
+}
+.tarjeta-compacta__precio { display: flex; gap: var(--espaciado-4); font-size: .875rem; line-height: 1.25rem; color: var(--color-texto-secundario); strong { font-weight: 500; } }
+
+// Pin del mapa: píldora de 32 con el precio. Seleccionado = borde de 2 px en acción y relleno de selección. Guardado suma una estrella llena.
+// Foco: supuesto (Figma no dibuja el foco del pin); mismo anillo pegado de 2 px que el resto.
+.pin {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espaciado-4);
+  height: 2rem;
+  padding: var(--espaciado-4) 13.5px;   // 12 + 1,5 del borde: en Figma el trazo del pin suma al ancho (95 px)
+  border: 0;
+  border-radius: var(--radio-completo);
+  background: var(--color-pin-fondo);
+  box-shadow: inset 0 0 0 1.5px var(--color-pin-borde);
+  color: var(--color-pin-texto);
+  font-size: .875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color .15s ease;
+  .icono { width: 1rem; height: 1rem; color: var(--color-accion-base); }
+  &:hover, &.is-hover { background: var(--color-pin-fondo-hover); }
+  &[aria-pressed="true"], &.is-seleccionado { background: var(--color-pin-seleccionado-fondo); box-shadow: inset 0 0 0 2px var(--color-pin-seleccionado-borde); color: var(--color-pin-seleccionado-texto); }
+  &[aria-pressed="true"]:hover { background: var(--color-pin-seleccionado-fondo-hover); }
+  &:focus-visible, &.is-focus { @include foco-anillo; }
+}
+
+// Ventana de pin (globo sobre el mapa): 320 de ancho, borde de control, radio 16, foto de 150, contenido de 12 con 8 de separación.
+.ventana-pin {
+  position: relative;
+  width: 20rem;
+  overflow: hidden;
+  border: 1px solid var(--color-control-borde);
+  border-radius: var(--radio-superposicion);
+  background: var(--color-fondo);
+  .tarjeta-res__foto { height: 9.375rem; }
+}
+.ventana-pin__contenido { display: flex; flex-direction: column; gap: var(--espaciado-8); padding: var(--espaciado-12); }
+.ventana-pin__titulo { margin: 0; font-size: .875rem; line-height: 1.25rem; font-weight: 500; }
+.ventana-pin__precio { display: flex; align-items: flex-end; gap: var(--espaciado-8); }
+.ventana-pin__precio-valor { font-size: 1rem; line-height: 1.5rem; font-weight: 600; }
+.ventana-pin__expensas { font-size: .875rem; line-height: 1.25rem; color: var(--color-texto-secundario); }
+.ventana-pin__compat { margin: 0; font-size: .75rem; line-height: 1rem; }
+
+// Bloque "Qué falta" (ficha): título + contador y los datos faltantes agrupados. Con pocos faltantes la ficha muestra un solo grupo
+// con el título en peso normal; con muchos, un grupo por tema con el título en semibold (así está dibujado en Figma).
+// Mobile: título del grupo arriba de las etiquetas. Desktop (desde md): título de 200 px a la izquierda y etiquetas a la derecha.
+.que-falta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaciado-16);
+  padding: var(--espaciado-16);
+  border: 1px solid var(--color-borde-suave);
+  border-radius: var(--radio-contenedor);
+  background: var(--color-fondo);
+}
+.que-falta__encabezado { display: flex; align-items: center; gap: var(--espaciado-8); }
+.que-falta__titulo { margin: 0; font-size: 1rem; line-height: 1.5rem; font-weight: 600; }
+.que-falta__contador { font-size: .75rem; line-height: 1rem; color: var(--color-texto-secundario); }
+.que-falta__grupo { display: flex; flex-direction: column; gap: var(--espaciado-8); }
+.que-falta__grupo-titulo { margin: 0; font-size: .75rem; line-height: 1rem; font-weight: 400; color: var(--color-texto-secundario); }
+.que-falta--muchos .que-falta__grupo-titulo { font-weight: 600; }
+.que-falta__etiquetas { display: flex; flex-wrap: wrap; gap: var(--espaciado-8); }
+@include media-breakpoint-up(md) {
+  .que-falta { gap: var(--espaciado-12); }
+  .que-falta__grupo { flex-direction: row; align-items: center; gap: var(--espaciado-16); }
+  .que-falta__grupo-titulo { flex: none; width: 12.5rem; }
+}
+
+// Aviso temporal (toast): superficie oscura, radio 8, texto 14/20. Sin acción: 12/16. Con acción: 4 8 4 16 y botón sobre oscuro.
+// Mobile ocupa todo el ancho; desde md se ajusta al contenido. Se anuncia con role="status".
+.aviso-temporal {
+  display: flex;
+  align-items: center;
+  gap: var(--espaciado-16);
+  width: 100%;
+  min-height: 3rem;
+  padding: var(--espaciado-12) var(--espaciado-16);
+  border-radius: var(--radio-control);
+  background: var(--color-superficie-oscura-fondo);
+  color: var(--color-superficie-oscura-texto);
+  font-size: .875rem;
+  line-height: 1.25rem;
+  &--accion { padding: var(--espaciado-4) var(--espaciado-8) var(--espaciado-4) var(--espaciado-16); }
+  &__texto { flex: 1; min-width: 0; }
+}
+@include media-breakpoint-up(md) { .aviso-temporal { width: fit-content; } }
+
+// Barra de comparar (Mi lista): contador y mensaje a la izquierda, "Limpiar" y "Comparar (n)" a la derecha. En mobile las acciones bajan
+// a su propia fila y "Comparar" ocupa el resto. Borde solo arriba (supuesto: Figma dice "trazo mixto" sin el lado).
+.barra-comparar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaciado-12);
+  padding: var(--espaciado-12) var(--espaciado-16);
+  border-top: 1px solid var(--color-borde-suave);
+  background: var(--color-fondo);
+  &__info { display: flex; flex-direction: column; gap: var(--espaciado-4); flex: 1; min-width: 0; }
+  &__contador { font-size: .875rem; line-height: 1.25rem; font-weight: 500; color: var(--color-texto-principal); }
+  &__mensaje { font-size: .75rem; line-height: 1rem; color: var(--color-texto-secundario); }
+  &__acciones { display: flex; align-items: center; gap: var(--espaciado-8); .btn-primario { flex: 1; } }
+}
+@include media-breakpoint-up(md) {
+  .barra-comparar { flex-direction: row; align-items: center; }
+  .barra-comparar__acciones .btn-primario { flex: none; }
+}
+
+// Barra fija de la ficha (mobile): precio y total a la izquierda, guardar y "Contactar" a la derecha. Mismo borde superior que la de comparar.
+.barra-ficha {
+  display: flex;
+  align-items: center;
+  gap: var(--espaciado-12);
+  padding: var(--espaciado-12) var(--espaciado-16);
+  border-top: 1px solid var(--color-borde-suave);
+  background: var(--color-fondo);
+  &__precio { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+  &__valor { font-size: 1rem; line-height: 1.5rem; font-weight: 600; }
+  &__total { font-size: .75rem; line-height: 1rem; color: var(--color-texto-secundario); }
+}
+
+// Aviso en línea con acción ("Guardá otra publicación para poder comparar..."): el aviso ocupa el ancho y la acción es un botón de texto aparte.
+// Mobile en columna (la acción abajo a la izquierda), desde md en fila.
+.aviso-con-accion { display: flex; flex-direction: column; align-items: flex-start; .aviso-linea { width: 100%; } }
+@include media-breakpoint-up(md) {
+  .aviso-con-accion { flex-direction: row; align-items: center; gap: var(--espaciado-16); .aviso-linea { flex: 1; width: auto; } .btn { flex: none; } }
+}
+
+// Encabezado de publicación para la tabla de comparar: foto de 160, título, fecha y las acciones "Ver ficha" y "Descartar".
+.encabezado-pub { display: flex; flex-direction: column; gap: var(--espaciado-12); padding: var(--espaciado-16); }
+.encabezado-pub__foto { height: 10rem; border-radius: var(--radio-control); background: var(--color-borde-suave); overflow: hidden; img { width: 100%; height: 100%; object-fit: cover; display: block; } }
+.encabezado-pub__titulo { margin: 0; font-size: 1rem; line-height: 1.5rem; font-weight: 600; }
+.encabezado-pub__fecha { margin: 0; font-size: .75rem; line-height: 1rem; color: var(--color-texto-secundario); }
+.encabezado-pub__acciones { display: flex; align-items: center; gap: var(--espaciado-16); }

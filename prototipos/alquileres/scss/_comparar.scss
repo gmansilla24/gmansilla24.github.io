@@ -1,0 +1,99 @@
+// Comparar (V3b): tabla en desktop y secciones plegables en mobile.
+// Medidas de Figma (COM-01 a COM-06): tabla de 1312 con columna de datos de 201 y 3 columnas de 370; encabezado de publicación de 312 (foto 160);
+// filas de dato de 44 (68 las de condición, 48 con "No informado"); fila de sección de 32; en mobile secciones cerradas de 58 (74 con resumen de 2 líneas),
+// abiertas con encabezado de 48 y tarjeta de contenido con relleno 16; leyenda fija de 44 bajo la barra superior.
+
+.cmp { display: flex; flex-direction: column; gap: var(--espaciado-16); padding-block: var(--espaciado-16) var(--espaciado-24); }
+@include media-breakpoint-down(md) { .cmp { padding-bottom: var(--espaciado-32); } }
+@include media-breakpoint-up(md) { .cmp { gap: var(--espaciado-24); padding-block: var(--espaciado-24) var(--espaciado-64); } }
+.cmp__cab { display: flex; flex-direction: column; gap: var(--espaciado-8); }
+.cmp__fila { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--espaciado-16); }
+.cmp__titulo { display: flex; flex-direction: column; min-width: 0; .t-titulo-pantalla { margin: 0; } }
+.cmp__sub { margin: 0; font-size: .875rem; line-height: 1.25rem; color: var(--color-texto-secundario); }
+.cmp__editar { flex: none; }
+.cmp-nota-texto { margin: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; overflow: hidden; overflow-wrap: anywhere; white-space: pre-line; }   // la nota se lee en la comparación; desde la 5.ª línea se corta y se lee entera en la ficha
+.cmp-sin-nota { color: var(--color-texto-secundario); }
+.cmp-nota { margin: 0; font-size: .75rem; line-height: 1rem; color: var(--color-texto-secundario); }
+
+// ---- Desktop: tabla
+.cmp-tabla { border: 1px solid var(--color-borde-suave); border-radius: var(--radio-contenedor); background: var(--color-fondo); overflow: hidden; }
+.tabla-cmp {
+  width: 100%; table-layout: fixed; border-collapse: collapse;
+  .tc-col0 { width: 12.5625rem; }
+  th, td { padding: var(--espaciado-12) var(--espaciado-16); border-top: 1px solid var(--color-borde-suave); text-align: left; vertical-align: top; font-size: .875rem; line-height: 1.25rem; font-weight: 400; color: var(--color-texto-principal); }
+  thead th { border-top: 0; }
+  .tc-dato { font-weight: 500; }
+  .tc-dato--cab { display: table-cell; padding-block: 1.125rem; }
+  .tc-dato__t { display: block; }
+  .tc-dato__s { display: block; font-size: .75rem; line-height: 1rem; font-weight: 400; color: var(--color-texto-secundario); }
+  .tc-pub { padding: 0; font-weight: 400; }
+  .tc-pub--libre { padding: var(--espaciado-16); }
+  .tc-seccion th { padding: 8px var(--espaciado-16) 7px; background: var(--color-superficie); font-size: .75rem; line-height: 1rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--color-texto-secundario); }
+  .tc-vacia { padding: 0; }
+}
+.cmp-cond { display: flex; flex-direction: column; align-items: flex-start; gap: var(--espaciado-4); }
+.cmp-cond__valor { font-size: .75rem; line-height: 1rem; color: var(--color-texto-secundario); }
+.cmp-compat { padding: var(--espaciado-16); border-radius: var(--radio-contenedor); background: var(--color-superficie); font-size: .75rem; line-height: 1rem; }
+.cmp-contacto { display: flex; flex-direction: column; align-items: flex-start; gap: var(--espaciado-4); }
+.cmp-contacto__acciones { display: flex; flex-wrap: wrap; gap: var(--espaciado-8); }
+.cmp-contacto .btn-texto { padding-inline: 0; }
+.tabla-cmp .encabezado-pub__acciones .btn-texto { padding-inline: 0; }
+
+// Espacio libre: ocupa el lugar de la tercera publicación (columna en desktop, tarjeta al final en mobile).
+.cmp-libre { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--espaciado-12); padding: var(--espaciado-24); border: 1px solid var(--color-borde-suave); border-radius: var(--radio-contenedor); background: var(--color-fondo); text-align: center; }
+.tc-pub--libre .cmp-libre { min-height: 10rem; }   // en la tabla la caja mide 160 (Figma); en mobile queda en 158 por su contenido
+.cmp-libre__titulo { margin: 0; font-size: .875rem; line-height: 1.25rem; font-weight: 500; }
+.cmp-libre__texto { margin: 0; font-size: .875rem; line-height: 1.25rem; color: var(--color-texto-secundario); }
+
+// ---- Mobile
+.cmp-m { display: flex; flex-direction: column; gap: var(--espaciado-16); }
+.cmp-resumen { display: flex; flex-direction: column; gap: var(--espaciado-12); }
+.cmp-card { display: flex; flex-direction: column; gap: var(--espaciado-8); padding: var(--espaciado-24) var(--espaciado-12);   // 12 de la tarjeta más 12 del resumen interno (Figma: 214 de alto)
+  border: 1px solid var(--color-borde-suave); border-radius: var(--radio-contenedor); background: var(--color-fondo); }
+.cmp-card__sup { display: flex; gap: var(--espaciado-12); }
+.cmp-card__foto { flex: none; width: 7rem; height: 5.25rem; border-radius: var(--radio-control); background: var(--color-borde-suave); overflow: hidden; img { width: 100%; height: 100%; object-fit: cover; display: block; } }
+.cmp-card__info { display: flex; flex-direction: column; gap: var(--espaciado-4); min-width: 0; }
+.cmp-card__titulo { display: flex; align-items: flex-start; gap: var(--espaciado-8); margin: 0; font-size: .875rem; line-height: 1.25rem; font-weight: 500; .chip-letra { flex: none; margin-top: 0; } }
+.cmp-card__fecha { margin: 0; font-size: .75rem; line-height: 1rem; color: var(--color-texto-secundario); }
+.cmp-card__acciones { display: flex; align-items: center; gap: var(--espaciado-16); .btn-texto { padding-inline: 0; } }
+.cmp-m__cab { display: flex; align-items: center; justify-content: space-between; gap: var(--espaciado-8); }
+.cmp-m__t { margin: 0; font-size: 1rem; line-height: 1.5rem; font-weight: 600; }
+.cmp-secciones { display: flex; flex-direction: column; gap: var(--espaciado-8); }
+.cmp-sec { border: 1px solid var(--color-borde-suave); border-radius: var(--radio-contenedor); background: var(--color-fondo); }
+.cmp-sec__h { margin: 0; font-size: inherit; }
+.cmp-sec__boton {
+  display: flex; align-items: center; gap: var(--espaciado-12); width: 100%; min-height: 3rem; padding: var(--espaciado-8) var(--espaciado-16);
+  border: 0; border-radius: inherit; background: transparent; color: var(--color-texto-principal); text-align: left;
+  &:focus-visible { outline: 0; @include foco-anillo; outline-offset: -2px; }
+  .icono { flex: none; width: 1.25rem; height: 1.25rem; }
+  .etiqueta { flex: none; }
+}
+.cmp-sec__texto { display: flex; flex-direction: column; gap: var(--espaciado-4); flex: 1; min-width: 0; }
+.cmp-sec__titulo { font-size: .875rem; line-height: 1.25rem; font-weight: 500; }
+.cmp-sec__resumen { font-size: .75rem; line-height: 1rem; color: var(--color-texto-secundario); }
+.cmp-sec__cuerpo[hidden] { display: none; }
+.cmp-sec.is-abierta { border: 0; background: transparent; }
+.cmp-sec.is-abierta .cmp-sec__cuerpo { padding: var(--espaciado-16); border: 1px solid var(--color-borde-suave); border-radius: var(--radio-contenedor); background: var(--color-fondo); }
+.cmp-dato { display: flex; flex-direction: column; gap: var(--espaciado-8); & + & { margin-top: var(--espaciado-16); padding-top: var(--espaciado-16); border-top: 1px solid var(--color-borde-suave); } }
+.cmp-dato__etiqueta { margin: 0; font-size: .875rem; line-height: 1.25rem; font-weight: 500; }
+.cmp-dato__lista { display: flex; flex-direction: column; gap: var(--espaciado-8); margin: 0; padding: 0; list-style: none; }
+.cmp-dato__fila { display: flex; align-items: flex-start; gap: var(--espaciado-8); .chip-letra { flex: none; } }
+.cmp-dato__valor { flex: 1; min-width: 0; font-size: .875rem; line-height: 1.25rem; .cmp-cond { flex-direction: row; flex-wrap: wrap; align-items: center; gap: var(--espaciado-8); } }
+.cmp-contactos { display: flex; flex-direction: column; gap: var(--espaciado-12); }
+.cmp-contacto-card { display: flex; flex-direction: column; gap: var(--espaciado-12); padding: var(--espaciado-12); border: 1px solid var(--color-borde-suave); border-radius: var(--radio-contenedor); background: var(--color-fondo); .cmp-contacto { width: 100%; gap: var(--espaciado-12); } .cmp-contacto__acciones { width: 100%; .btn { flex: 1; } } }
+
+// Leyenda fija: aparece cuando las tarjetas de arriba ya salieron de la pantalla, para saber qué letra es cada publicación.
+.cmp-leyenda { position: fixed; left: 0; right: 0; z-index: 1040; display: none; align-items: center; gap: var(--espaciado-12); height: 2.75rem; padding-inline: var(--espaciado-16); border-bottom: 1px solid var(--color-borde-suave); background: var(--color-fondo); }
+.cmp-leyenda.is-visible { display: flex; }
+.cmp-leyenda__item { display: flex; flex: 1; align-items: center; gap: var(--espaciado-4); min-width: 0; }
+.cmp-leyenda__nombre { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .75rem; line-height: 1rem; }
+@include media-breakpoint-up(md) { .cmp-leyenda, .cmp-leyenda.is-visible { display: none; } }
+
+// Avisos: en mobile Comparar no tiene pestañas ni barra fija; el aviso queda 12 px sobre el borde de abajo.
+body[data-pantalla="comparar"] .avisos { bottom: var(--espaciado-12); }
+@include media-breakpoint-up(md) { body[data-pantalla="comparar"] .avisos { bottom: var(--espaciado-24); } }
+
+// Sin pestañas fijas en mobile: no hay que reservar lugar abajo para ellas. Título y subtítulo mobile con 4 de separación (Figma: 76 de alto).
+body[data-pantalla="comparar"] { padding-bottom: 0; }
+@include media-breakpoint-down(md) { .cmp__titulo { gap: var(--espaciado-4); } }
+.cmp__cab .ficha__volver { align-self: flex-start; }   // Figma: el botón de volver mide 159 x 44, no se estira
