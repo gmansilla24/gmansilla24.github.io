@@ -130,6 +130,7 @@
       tarjetas: [{ id: "visa", marca: "Visa", fin: "4821", vence: "08/28" }, { id: "master", marca: "Mastercard", fin: "1190", vence: "03/27" }],
       recarga: null,            // { monto, otro, medio, error, pix: { codigo, monto, creado, vencido } }
       rechazoSimulado: false,   // la próxima tarjeta se rechaza (panel)
+      sinActualizar: null,      // el saldo no se pudo actualizar (panel): { hora } del último dato
       ultimaRecarga: null,      // { monto, medio, desdeBloqueo, comensales }
       pedidoResuelto: false,    // el Administrador recargó después de un pedido del Gerente
       notifs: esc.notifs.map(function (n, i) { return { id: "n" + i, clave: n[0], fecha: n[1], hora: n[2], leida: n[3] }; }),

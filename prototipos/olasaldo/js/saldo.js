@@ -4,6 +4,18 @@
   "use strict";
   var OLA = window.OLA, S = OLA.estado, R = OLA.reglas, u = OLA.u;
 
+  /* No se pudo actualizar el saldo (Figma: 1b). Se muestra el último dato con su hora, nunca un saldo en cero. */
+  function avisoSinActualizar(E) {
+    if (!E.sinActualizar) return "";
+    return '<div class="alerta alerta--advertencia" role="status">' + u.ico("alert-triangle") + "<p>No pudimos actualizar tu saldo. Te mostramos el último dato, de hoy a las " + u.hora(E.sinActualizar.hora) +
+      '. <button type="button" class="enlace" data-accion="saldo-reintentar" data-foco="saldo-reintentar">Reintentar</button></p></div>';
+  }
+  OLA.acciones["saldo-reintentar"] = function () {
+    var E = S.get(); E.sinActualizar = null; S.guardar(); OLA.render();
+    OLA.aviso("Actualizamos tu saldo de WhatsApp.");
+    var f = u.$('[data-foco="saldo-pedir"], [data-foco="movimientos"]'); if (f && f.offsetParent) f.focus({ preventScroll: true });
+  };
+
   function sinSaldoDeVerdad(E) { return S.estado() === "sin"; }
   function respondeAMedias(E) { return E.parte === "B" && E.saldo === 0 && E.gratis > 0; }
 
@@ -146,6 +158,7 @@
         '<p class="encabezado-pantalla__bajada">Lo usan tu Asistente y tus Campañas cuando se acaba la base de tu plan.</p></div>' +
         '<div class="saldo-movil-intro"><p class="t-body-lg t-muted">Lo usan tu Asistente y tus Campañas cuando se acaba la base de tu plan.</p>' + (admin ? '<a class="enlace" href="#/movimientos">Ver movimientos</a>' : "") + "</div>" +
         '<h1 class="visually-hidden d-lg-none">Saldo de WhatsApp</h1>' +
+        avisoSinActualizar(E) +
         OLA.tarjetaSaldo(E) +
         '<div class="saldo__columnas"><div class="saldo__principal"><div><h2 class="t-h5">Base mensual incluida en tu plan Pro</h2><p class="t-muted">Primero usamos la base del mes. Cuando se acaba, descontamos de tu saldo.</p></div>' +
         funcionAsistente(E) + funcionCampanas(E) + "</div>" + grafico(E) + "</div>";

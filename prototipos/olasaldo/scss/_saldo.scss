@@ -12,6 +12,7 @@
   &--exito { background: var(--success-50); border-color: var(--success-100); color: var(--text-success); }
   &--peligro { background: var(--danger-50); border-color: var(--danger-200); color: var(--text-danger); }
   &--info { background: var(--info-50); border-color: var(--info-100); color: var(--text-info); }
+  &--advertencia { background: var(--warning-50); border-color: var(--warning-200); color: var(--text-warning); }
   .enlace { color: inherit; font-weight: 600; text-decoration: underline; } }
 
 // OlaSaldo/Tarjeta de saldo

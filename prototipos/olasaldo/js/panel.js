@@ -47,6 +47,7 @@
       (S.pixPendiente() ? '<button type="button" class="accion-panel" data-accion="panel-pix-pagar" data-foco="p-pix-pagar">' + u.ico("circle-check") + "Se acredita el pago PIX</button>" +
         '<button type="button" class="accion-panel" data-accion="panel-pix-vencer" data-foco="p-pix-vencer">' + u.ico("clock") + "Vence el código PIX</button>" : "") +
       (E.rol === "admin" && ruta[0] === "recargar" && !ruta[1] ? '<button type="button" class="accion-panel" data-accion="panel-rechazo" aria-pressed="' + E.rechazoSimulado + '" data-foco="p-rechazo">' + u.ico("credit-card") + "La próxima tarjeta se rechaza" + (E.rechazoSimulado ? '<span class="accion-panel__marca">Activado</span>' : "") + "</button>" : "") +
+      (ruta[0] === "saldo" ? '<button type="button" class="accion-panel" data-accion="panel-sin-actualizar" aria-pressed="' + !!E.sinActualizar + '" data-foco="p-sin-actualizar">' + u.ico("refresh") + "El saldo no se puede actualizar" + (E.sinActualizar ? '<span class="accion-panel__marca">Activado</span>' : "") + "</button>" : "") +
       (ruta[0] === "campanas" && !ruta[1] && !S.tieneHistoria() ? '<button type="button" class="accion-panel" data-accion="panel-historia" data-foco="p-historia">' + u.ico("speakerphone") + "El restaurante tiene muchas campañas</button>" : "") +
       (ruta[0] === "recargar" && ruta[1] === "tarjeta" ? '<button type="button" class="accion-panel" data-accion="panel-tarjeta-prueba" data-foco="p-tarjeta">' + u.ico("credit-card") + "Completar con una tarjeta de prueba</button>" : "") + "</div>" +
       '<p class="panel__ayuda">Con saldo, el Asistente responde y descuenta R$ 0,12 por mensaje. Sin saldo, el mensaje queda sin respuesta. Un día son unos 48 mensajes.' +
@@ -132,6 +133,7 @@
   };
   A["panel-pix-vencer"] = function () { S.vencerPix(); rehacer("El código PIX venció.", "p-mensaje", true); };
   A["panel-rechazo"] = function (el) { var E = S.get(); E.rechazoSimulado = !E.rechazoSimulado; S.guardar(); rehacer(E.rechazoSimulado ? "El próximo pago con tarjeta se va a rechazar. Vale para un solo intento." : "Los pagos con tarjeta se aprueban.", el.getAttribute("data-foco")); };
+  A["panel-sin-actualizar"] = function (el) { var E = S.get(); E.sinActualizar = E.sinActualizar ? null : { hora: E.hora - 20 }; S.guardar(); rehacer(E.sinActualizar ? "El saldo no se pudo actualizar: Saldo de WhatsApp muestra el último dato, de las " + u.hora(E.sinActualizar.hora) + "." : "El saldo se actualiza normalmente.", el.getAttribute("data-foco")); };
   A["panel-tarjeta-prueba"] = function () { OLA.tarjetaDePrueba(); OLA.aviso("Completamos el formulario con una tarjeta de prueba."); };
   A["panel-historia"] = function () { var n = S.sumarHistoria(); rehacer("Sumamos " + n + " campañas enviadas entre febrero y septiembre.", "fila-c2", true); };
   A["panel-reiniciar"] = function (el) { S.reiniciar(); rehacer("Empezaste de nuevo.", el.getAttribute("data-foco")); };
