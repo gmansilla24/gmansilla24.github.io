@@ -1028,7 +1028,7 @@ html { scroll-padding-top: calc(var(--header-h) + 49px); }
 .nxc-bcap { max-width: 78ch; margin: 18px 0 0; }
 @media (max-width: 639px) {
   .nxc-wide .nxc-shot, .nxc-wide .nxc-stackshots { display: none; }
-  .nxc-wide .nxt-ph__tag::after { content: " · se ve en pantallas anchas"; text-transform: none; letter-spacing: 0; font-weight: 400; }
+  .nxc-wide .nxt-ph__tag::after { content: " - se ve en pantallas anchas"; text-transform: none; letter-spacing: 0; font-weight: 400; }
 }
 
 /* Detalle técnico plegable */

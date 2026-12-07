@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Alquileres: mostrar lo que una publicación no dice · Gastón M. Mansilla</title>
+  <title>Alquileres: mostrar lo que una publicación no dice - Gastón M. Mansilla</title>
   <meta name="description" content="Diseñé una plataforma de búsqueda de alquileres donde cada dato de una publicación muestra si está informado o no. Investigué con una auditoría de competencia directa, research secundario y un cuestionario, la diseñé en Figma y en código, realicé pruebas de usabilidad y rediseñé los tres puntos que el test dejó al descubierto.">
   <meta name="theme-color" content="#0961c2">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -114,6 +114,10 @@
               <dt class="meta__label">Equipo</dt>
               <dd class="meta__value">Proyecto personal, sin equipo</dd>
             </div>
+            <div class="meta__item">
+              <dt class="meta__label">Estado</dt>
+              <dd class="meta__value estado">Prototipo testeado con 5 personas</dd>
+            </div>
           </dl>
           <p class="case-note">Alquileres es una plataforma ficticia. Las fotos son de Unsplash (<a href="../prototipos/alquileres/img/fotos/CREDITOS.md" target="_blank" rel="noopener noreferrer">créditos<span class="sr-only"> (se abre en una pestaña nueva)</span></a>).</p>
         </div>
@@ -124,7 +128,7 @@
     <nav class="case-nav" aria-label="En esta página">
       <div class="container">
         <ul class="case-nav__list">
-          <li><a href="#contexto">Contexto</a></li>
+          <li><a href="#resumen">Resumen</a></li>
           <li><a href="#problema">El problema</a></li>
           <li><a href="#solucion">Solución</a></li>
           <li><a href="#test">El test</a></li>
@@ -138,7 +142,73 @@
       </div>
     </nav>
 
-<section class="section section--white" id="contexto" aria-labelledby="contexto-title"><div class="container case-text"><h2 class="case-h2" id="contexto-title">Contexto</h2><div class="prose"><p>Elegí alquileres porque es un problema B2C que conozco de primera mano (mi propia búsqueda fue caótica y me puso nervioso) y porque la fricción se vive mientras dura la búsqueda, con inquilinos reales a mano para consultar y testear.</p></div></div></section>
+<!-- ===== En pocas palabras ===== -->
+    <section class="section section--white" id="resumen" aria-labelledby="resumen-title">
+      <div class="container case-block">
+       <div class="case-split">
+        <div class="case-text">
+          <h2 class="case-h2" id="resumen-title">En pocas palabras</h2>
+          <div class="prose">
+            <p>Elegí alquileres porque es un problema B2C que conozco de primera mano (mi propia búsqueda fue caótica y me puso nervioso) y porque la fricción se vive mientras dura la búsqueda, con inquilinos reales a mano para consultar y testear. El research mostró que la parte que puede resolver una interfaz es la confianza en lo publicado, porque <strong>las 5 personas del cuestionario hablaron de datos incompletos o engañosos</strong> y 4 inventaron su propio método para comparar.</p>
+            <p>La respuesta es una plataforma donde <strong>nada falta en silencio</strong>. Cada dato dice si está informado o no, la ficha arma las preguntas para lo que no se informa y Comparar muestra lo desconocido como “No informado”, sin calcular ningún puntaje. La probé con 5 personas sobre el prototipo en código y rediseñé los tres puntos que el test dejó al descubierto.</p>
+          </div>
+        </div>
+
+        <div class="summary-card">
+          <div class="summary-card__main">
+            <h3 class="summary-card__title t-h4">Qué hice yo</h3>
+            <p class="t-body is-muted">El proyecto completo: la auditoría de tres plataformas, el research, los flujos, 82 pantallas en Figma sobre un sistema de diseño propio, el prototipo en código y el test con usuarios.</p>
+          </div>
+          <div class="summary-card__main">
+            <h3 class="summary-card__title t-h4">Con inteligencia artificial</h3>
+            <p class="t-body is-muted">Usé inteligencia artificial en el armado de componentes en Figma, el prototipado en código y el análisis de las respuestas del cuestionario y del test. Todo fue validado por mí.</p>
+          </div>
+          <div class="summary-card__team">
+            <p class="summary-card__label">Con quiénes lo validé</p>
+            <ul class="badge-list">
+              <li class="badge t-badge">5 en el cuestionario</li>
+              <li class="badge t-badge">5 en el test</li>
+              <li class="badge t-badge">7 tareas</li>
+            </ul>
+          </div>
+        </div>
+       </div>
+      </div>
+    </section>
+
+    <!-- ===== Cifras (banda oscura) ===== -->
+    <section class="section section--dark on-dark" id="cifras" aria-labelledby="cifras-title">
+      <div class="container case-block">
+        <h2 class="case-h2" id="cifras-title">El proyecto en cuatro cifras</h2>
+        <ul class="stats" aria-label="Cifras del proyecto">
+          <li class="stat">
+            <p class="stat__num">5 de 5</p>
+            <h3 class="stat__title">Encontraron datos incompletos o engañosos</h3>
+            <p class="stat__text">Fotos que no coinciden, precios que no cierran y requisitos de ingreso sin informar, según el cuestionario.</p>
+            <a class="stat__link" href="#problema">El problema</a>
+          </li>
+          <li class="stat">
+            <p class="stat__num">4 de 5</p>
+            <h3 class="stat__title">Comparaban con un método propio</h3>
+            <p class="stat__text">Cuaderno, agenda en papel o capturas de pantalla, porque ninguna plataforma se lo resolvía.</p>
+            <a class="stat__link" href="#problema">El problema</a>
+          </li>
+          <li class="stat">
+            <p class="stat__num">82</p>
+            <h3 class="stat__title">Pantallas en desktop y celular</h3>
+            <p class="stat__text">Sobre un sistema de diseño propio, más el prototipo en código con el que hice el test.</p>
+            <a class="stat__link" href="#solucion">Solución</a>
+          </li>
+          <li class="stat">
+            <p class="stat__num">5 de 5</p>
+            <h3 class="stat__title">Prepararon el contacto solas</h3>
+            <p class="stat__text">Con la lista “Para preguntar”, que arma las preguntas para cada dato que la publicación no informa.</p>
+            <a class="stat__link" href="#funciono">Lo que funcionó</a>
+          </li>
+        </ul>
+        <p class="case-note">Cifras del cuestionario, del diseño final y del test con 5 personas.</p>
+      </div>
+    </section>
 <section class="section section--white" id="problema" aria-labelledby="problema-title"><div class="container case-block"><div class="case-intro"><div class="case-intro__head"><p class="case-eyebrow">Investigación</p><h2 class="case-h2" id="problema-title">El problema</h2></div><div class="prose"><p>Arranqué con una hipótesis, la ansiedad de buscar, y el research la descompuso en dos partes. Una es no poder confiar en que lo publicado esté completo y sea cierto, y eso lo puede resolver el diseño de una plataforma. La otra es la burocracia y el trato con las inmobiliarias, que no depende de la interfaz, así que me concentré en la primera.</p><p>Para ver dónde ocurría hice una auditoría heurística de Zonaprop, ArgenProp y Mercado Libre con el mismo recorrido. Las tres mezclan pesos y dólares sin conversión, y Mercado Libre tiene la ficha más estructurada, lo que me indica que el problema viene de decisiones de diseño y no de la categoría. Lo crucé con research secundario (artículos, un blog y reseñas de la app store) y con un cuestionario de 12 preguntas que respondieron 5 inquilinos. Las 5 hablaron de datos incompletos o engañosos, y 4 inventaron su propio método para comparar porque ninguna plataforma se lo resolvía. Los tres métodos apuntaron al mismo núcleo: la publicación no le da al usuario información completa, comparable ni con las condiciones por adelantado, y por eso tiene que salir de la plataforma a llamar, ir en persona o anotar en papel.</p><p>Con las respuestas armé el mapa de la experiencia actual, de la búsqueda al trámite, y el dolor se concentra en evaluar, comparar y contactar. Tres etapas (la fragmentación entre plataformas, la visita y el trámite posterior) quedan fuera de lo que una interfaz puede resolver, lo que respalda acotar el alcance a buscar, evaluar y hacer el primer contacto.</p></div></div><div class="stage"><div class="nx-card nx-card--wide">
   <div class="nx-card__head nx-card__head--stack">
     <h3 class="nx-card__title">Auditoría de tres plataformas: qué falla en todas y qué cambia en cada una</h3>
@@ -285,9 +355,10 @@
           <ul class="footer-list">
             <li><a href="../index.html">Inicio</a></li>
             <li><a href="referidos.html">Programa de referidos</a></li>
+            <li><a href="olasaldo.html">OlaSaldo</a></li>
+            <li><a href="alquileres.html">Alquileres</a></li>
             <li><a href="nubix.html">Nubix: sistema de diseño</a></li>
             <li><a href="usuarios.html">Usuarios y permisos</a></li>
-            <li><a href="alquileres.html">Alquileres</a></li>
           </ul>
         </nav>
 

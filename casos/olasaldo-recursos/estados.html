@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estados del saldo - OlaSaldo (vista previa)</title>
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="../../css/styles.css">
+  <link rel="stylesheet" href="../../css/case-visuals.css">
+  <link rel="stylesheet" href="../../css/case-olasaldo.css">
+</head>
+<body>
+  <!-- Vista previa de un recurso del caso OlaSaldo. El bloque <div class="stage"> se copia tal cual en casos/olasaldo.html. -->
+  <main class="section section--white">
+    <div class="container case-block">
+      <div class="stage">
+        <div class="nx-card nx-card--wide">
+          <div class="nx-card__head nx-card__head--stack">
+            <h3 class="nx-card__title">Los estados del saldo</h3>
+            <p class="nx-card__note">La lógica que decide qué muestra cada pantalla y qué aviso sale.</p>
+          </div>
+          <figure class="nxt-ph nxh-wide" style="gap:12px">
+            <div class="ols-fl-scroll" tabindex="0" aria-label="Diagrama de los estados del saldo. Se desplaza de costado.">
+<svg class="ols-fl ols-es" viewBox="0 0 1060 562" role="img" aria-labelledby="ols-es-titulo ols-es-desc">
+<title id="ols-es-titulo">Estados del saldo</title>
+<desc id="ols-es-desc">Parte A. El saldo está Normal mientras alcanza para más de 4 días. Con el consumo o una campaña pasa a Atención, con 4 días o menos: primero llega el aviso de 4 días por correo y notificación, y después el de 2 días por WhatsApp y notificación. Una recarga lo devuelve a Normal. Si no queda saldo para una respuesta, pasa a Sin saldo y el Asistente no responde; una campaña que vacía el saldo puede llevarlo ahí de golpe. Con una recarga pasa a Recuperación y, según cuántos días deje, vuelve a Normal o a Atención; el día 1, la base renovada también lo devuelve a Normal. Parte B. Con saldo funciona igual que en la Parte A. Con el saldo en 0 pasa a B1, Responde a medias, usando las conversaciones gratis; cuando se usan las 300, pasa a B2, sin saldo. Desde B1 o B2, una recarga lo devuelve a Con saldo.</desc>
+<defs><marker id="ols-es-flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ols-fl-mk"/></marker></defs>
+<text class="ols-es-parte" x="0" y="18">Parte A - con saldo</text>
+<rect class="ols-es-n ols-es-n--normal" x="0" y="128" width="180" height="64" rx="12"/>
+<text class="ols-es-t ols-es-t--normal" x="90.0" y="155.0" text-anchor="middle"><tspan x="90.0" dy="0">Normal</tspan></text>
+<text class="ols-es-s" x="90.0" y="174.0" text-anchor="middle"><tspan x="90.0" dy="0">alcanza más de 4 días</tspan></text>
+<rect class="ols-es-grupo" x="250" y="88" width="376" height="144" rx="14"/>
+<text class="ols-es-t ols-es-t--atencion" x="266" y="116.0" text-anchor="start"><tspan x="266" dy="0">Atención</tspan></text>
+<text class="ols-es-s" x="336" y="116.0" text-anchor="start"><tspan x="336" dy="0">4 días o menos</tspan></text>
+<rect class="ols-es-n ols-es-n--paso" x="266" y="128" width="160" height="84" rx="8"/>
+<text class="ols-es-t" x="346.0" y="166.0" text-anchor="middle"><tspan x="346.0" dy="0">Aviso de 4 días</tspan></text>
+<text class="ols-es-s" x="346.0" y="184.0" text-anchor="middle"><tspan x="346.0" dy="0">correo y notificación</tspan></text>
+<rect class="ols-es-n ols-es-n--paso" x="450" y="128" width="160" height="84" rx="8"/>
+<text class="ols-es-t" x="530.0" y="166.0" text-anchor="middle"><tspan x="530.0" dy="0">Aviso de 2 días</tspan></text>
+<text class="ols-es-s" x="530.0" y="184.0" text-anchor="middle"><tspan x="530.0" dy="0">WhatsApp y notificación</tspan></text>
+<rect class="ols-es-n ols-es-n--sin" x="690" y="128" width="150" height="64" rx="12"/>
+<text class="ols-es-t ols-es-t--sin" x="765.0" y="155.0" text-anchor="middle"><tspan x="765.0" dy="0">Sin saldo</tspan></text>
+<text class="ols-es-s" x="765.0" y="174.0" text-anchor="middle"><tspan x="765.0" dy="0">el Asistente no responde</tspan></text>
+<rect class="ols-es-n ols-es-n--rec" x="910" y="128" width="150" height="64" rx="12"/>
+<text class="ols-es-t ols-es-t--rec" x="985.0" y="155.0" text-anchor="middle"><tspan x="985.0" dy="0">Recuperación</tspan></text>
+<text class="ols-es-s" x="985.0" y="174.0" text-anchor="middle"><tspan x="985.0" dy="0">volvió a responder</tspan></text>
+<path class="ols-es-e" d="M180,148 H244" marker-end="url(#ols-es-flecha)"/>
+<text class="ols-es-l" x="214" y="140" text-anchor="middle">Consumo</text>
+<path class="ols-es-e" d="M250,178 H186" marker-end="url(#ols-es-flecha)"/>
+<text class="ols-es-l" x="218" y="196" text-anchor="middle">Recarga</text>
+<path class="ols-es-e" d="M426,170 H444" marker-end="url(#ols-es-flecha)"/>
+<path class="ols-es-e" d="M626,160 H684" marker-end="url(#ols-es-flecha)"/>
+<text class="ols-es-l" x="656" y="150" text-anchor="middle">No paga</text>
+<text class="ols-es-l" x="656" y="182" text-anchor="middle">una respuesta</text>
+<path class="ols-es-e" d="M840,160 H904" marker-end="url(#ols-es-flecha)"/>
+<text class="ols-es-l" x="872" y="152" text-anchor="middle">Recarga</text>
+<path class="ols-es-e" d="M985,128 V60 Q985,48 973,48 H102 Q90,48 90,60 V122" marker-end="url(#ols-es-flecha)"/>
+<text class="ols-es-l" x="540" y="42" text-anchor="middle">Si la recarga deja más de 4 días</text>
+<path class="ols-es-e" d="M965,128 V84 Q965,72 953,72 H462 Q450,72 450,80 V82" marker-end="url(#ols-es-flecha)"/>
+<text class="ols-es-l" x="800" y="66" text-anchor="middle">Si deja 4 días o menos</text>
+<path class="ols-es-e ols-es-e--dash" d="M70,192 V262 Q70,274 82,274 H753 Q765,274 765,262 V198" marker-end="url(#ols-es-flecha)"/>
+<text class="ols-es-l" x="430" y="268" text-anchor="middle">Una campaña que vacía el saldo</text>
+<path class="ols-es-e ols-es-e--dash" d="M785,192 V290 Q785,302 773,302 H62 Q50,302 50,290 V198" marker-end="url(#ols-es-flecha)"/>
+<text class="ols-es-l" x="430" y="318" text-anchor="middle">El día 1 se renueva la base</text>
+<text class="ols-es-parte" x="0" y="390">Parte B - conversaciones gratis</text>
+<rect class="ols-es-n ols-es-n--normal" x="0" y="416" width="200" height="64" rx="12"/>
+<text class="ols-es-t ols-es-t--normal" x="100.0" y="443.0" text-anchor="middle"><tspan x="100.0" dy="0">Con saldo</tspan></text>
+<text class="ols-es-s" x="100.0" y="462.0" text-anchor="middle"><tspan x="100.0" dy="0">igual que en la Parte A</tspan></text>
+<rect class="ols-es-n ols-es-n--b1" x="300" y="416" width="240" height="64" rx="12"/>
+<text class="ols-es-t ols-es-t--b1" x="420.0" y="443.0" text-anchor="middle"><tspan x="420.0" dy="0">B1 - Responde a medias</tspan></text>
+<text class="ols-es-s" x="420.0" y="462.0" text-anchor="middle"><tspan x="420.0" dy="0">sin saldo, con conversaciones gratis</tspan></text>
+<rect class="ols-es-n ols-es-n--sin" x="640" y="416" width="240" height="64" rx="12"/>
+<text class="ols-es-t ols-es-t--sin" x="760.0" y="443.0" text-anchor="middle"><tspan x="760.0" dy="0">B2 - Sin saldo</tspan></text>
+<text class="ols-es-s" x="760.0" y="462.0" text-anchor="middle"><tspan x="760.0" dy="0">se usaron las 300 gratis</tspan></text>
+<path class="ols-es-e" d="M200,436 H294" marker-end="url(#ols-es-flecha)"/>
+<text class="ols-es-l" x="247" y="428" text-anchor="middle">Saldo en 0</text>
+<path class="ols-es-e" d="M540,448 H634" marker-end="url(#ols-es-flecha)"/>
+<text class="ols-es-l" x="587" y="440" text-anchor="middle">Se usan</text>
+<text class="ols-es-l" x="587" y="464" text-anchor="middle">las 300</text>
+<path class="ols-es-e" d="M420,480 V500 Q420,508 412,508 H108 Q100,508 100,500 V486" marker-end="url(#ols-es-flecha)"/>
+<text class="ols-es-l" x="260" y="502" text-anchor="middle">Recarga</text>
+<path class="ols-es-e" d="M760,480 V522 Q760,532 750,532 H90 Q80,532 80,522 V486" marker-end="url(#ols-es-flecha)"/>
+<text class="ols-es-l" x="600" y="548" text-anchor="middle">Recarga</text>
+</svg>
+            </div>
+            <p class="ols-mapa__hint ols-fl-hint">Deslizá para ver el diagrama completo.</p>
+            <figcaption class="nxt-ph__cap"><b>Cada pantalla y cada aviso responden a uno de estos estados.</b> El Panel pasa a atención cuando quedan 4 días o menos, avisa a los 4 y a los 2 días, y el bloqueo llega cuando no queda saldo para una respuesta. Las líneas punteadas son los cambios que no pasan por los avisos, como una campaña que vacía el saldo de golpe o la base que vuelve el día 1.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

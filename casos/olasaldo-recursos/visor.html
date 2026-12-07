@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Visor de flujos - OlaSaldo (vista previa)</title>
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="../../css/styles.css">
+  <link rel="stylesheet" href="../../css/case-visuals.css">
+  <link rel="stylesheet" href="../../css/case-olasaldo.css">
+</head>
+<body>
+  <!-- Vista previa del visor de flujos del caso OlaSaldo. En casos/olasaldo.html, el <dialog> va una sola vez al final del <main>
+       y data-ols-visor cambia a "../assets/img/olasaldo/flujos/". Los botones con data-ols-visor-abrir pueden ir en cualquier parte. -->
+  <main class="section section--white">
+    <div class="container case-block">
+      <div class="stage">
+        <div class="nx-card nx-card--wide">
+          <div class="nx-card__head nx-card__head--stack">
+            <h3 class="nx-card__title">Los user flows completos</h3>
+            <p class="nx-card__note">Nueve flujos con cada estado del saldo, cada rol y cada error, y zoom para leerlos en el celular.</p>
+          </div>
+          <button type="button" class="ols-visor-abrir" data-ols-visor-abrir="1-estados.svg" aria-haspopup="dialog">Ver todos los flujos</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <dialog class="ols-visor" data-ols-visor="../../assets/img/olasaldo/flujos/" aria-labelledby="ols-visor-titulo">
+    <div class="ols-visor__cab">
+      <div class="ols-visor__fila">
+        <h2 class="ols-visor__titulo" id="ols-visor-titulo">Los flujos de OlaSaldo</h2>
+        <button type="button" class="ols-visor__cerrar" data-visor-cerrar>Cerrar<span class="sr-only"> el visor de flujos</span></button>
+      </div>
+      <div class="ols-visor__tabs" role="tablist" aria-label="Flujos">
+              <button type="button" class="ols-tab" role="tab" aria-selected="false" tabindex="-1" data-src="0-leer.svg" data-desc="Qué significa cada forma, línea y color de los flujos." data-alt="Flujo Cómo leerlos. Qué significa cada forma, línea y color de los flujos.">Cómo leerlos</button>
+              <button type="button" class="ols-tab" role="tab" aria-selected="false" tabindex="-1" data-src="1-estados.svg" data-desc="La lógica que decide qué ve cada pantalla." data-alt="Flujo 1 - Estados del saldo. La lógica que decide qué ve cada pantalla.">1 - Estados del saldo</button>
+              <button type="button" class="ols-tab" role="tab" aria-selected="false" tabindex="-1" data-src="2-recargar.svg" data-desc="Entradas, montos, PIX, tarjeta y las tres variantes de Pago confirmado." data-alt="Flujo 2 - Recargar. Entradas, montos, PIX, tarjeta y las tres variantes de Pago confirmado.">2 - Recargar</button>
+              <button type="button" class="ols-tab" role="tab" aria-selected="false" tabindex="-1" data-src="3-pedir.svg" data-desc="Del Gerente al Administrador y de vuelta." data-alt="Flujo 3 - Pedir recarga. Del Gerente al Administrador y de vuelta.">3 - Pedir recarga</button>
+              <button type="button" class="ols-tab" role="tab" aria-selected="false" tabindex="-1" data-src="4-avisos.svg" data-desc="Avisos de 4 y 2 días, sin saldo y recuperación." data-alt="Flujo 4 - Avisos y bloqueo. Avisos de 4 y 2 días, sin saldo y recuperación.">4 - Avisos y bloqueo</button>
+              <button type="button" class="ols-tab" role="tab" aria-selected="false" tabindex="-1" data-src="5-campanas.svg" data-desc="Los cinco resultados del paso 3 según el saldo y el rol." data-alt="Flujo 5 - Crear y chequear campañas. Los cinco resultados del paso 3 según el saldo y el rol.">5 - Crear y chequear campañas</button>
+              <button type="button" class="ols-tab" role="tab" aria-selected="false" tabindex="-1" data-src="6-lista.svg" data-desc="Pestañas, Ver más, editar, eliminar y ver una campaña enviada." data-alt="Flujo 6 - Lista de campañas. Pestañas, Ver más, editar, eliminar y ver una campaña enviada.">6 - Lista de campañas</button>
+              <button type="button" class="ols-tab" role="tab" aria-selected="false" tabindex="-1" data-src="7-saldo.svg" data-desc="Ver el saldo y el historial de movimientos." data-alt="Flujo 7 - Saldo y Movimientos. Ver el saldo y el historial de movimientos.">7 - Saldo y Movimientos</button>
+              <button type="button" class="ols-tab" role="tab" aria-selected="false" tabindex="-1" data-src="8-parteb.svg" data-desc="Las conversaciones gratis: responde a medias, quedan pocas y gratis agotadas." data-alt="Flujo 8 - Parte B. Las conversaciones gratis: responde a medias, quedan pocas y gratis agotadas.">8 - Parte B</button>
+              <button type="button" class="ols-tab" role="tab" aria-selected="false" tabindex="-1" data-src="9-navegacion.svg" data-desc="Cómo se llega a cada pantalla del Panel y la capa propia del prototipo." data-alt="Flujo 9 - Navegación. Cómo se llega a cada pantalla del Panel y la capa propia del prototipo.">9 - Navegación</button>
+      </div>
+      <p class="ols-visor__desc" aria-live="polite"></p>
+    </div>
+    <div class="ols-visor__lienzo" tabindex="0" role="img"></div>
+    <div class="ols-visor__zoom" role="group" aria-label="Zoom">
+      <button type="button" data-zoom-menos aria-label="Alejar">−</button>
+      <button type="button" data-zoom-ajustar>Ajustar</button>
+      <button type="button" data-zoom-real>100 %</button>
+      <button type="button" data-zoom-mas aria-label="Acercar">+</button>
+    </div>
+    <p class="ols-visor__ayuda">Arrastrá para moverte y usá + o - para el zoom.</p>
+  </dialog>
+  <script src="../../js/case-olasaldo.js"></script>
+</body>
+</html>

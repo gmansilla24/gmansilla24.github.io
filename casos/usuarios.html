@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Gestión de usuarios y cuentas vinculadas · Gastón M. Mansilla</title>
+  <title>Gestión de usuarios y cuentas vinculadas - Gastón M. Mansilla</title>
   <meta name="description" content="Diseñé cómo varias personas operan una misma cuenta de autogestión sin pasarse la contraseña: roles con acceso parcial, invitaciones que expiran y un cambio de cuenta que deja claro dónde estás parado.">
   <meta name="theme-color" content="#0961c2">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -113,6 +113,10 @@
             <div class="meta__item">
               <dt class="meta__label">Equipo</dt>
               <dd class="meta__value">9 a 12 personas</dd>
+            </div>
+            <div class="meta__item">
+              <dt class="meta__label">Estado</dt>
+              <dd class="meta__value estado estado--prod">En producción</dd>
             </div>
           </dl>
           <p class="case-note">Por un acuerdo de confidencialidad no menciono el nombre real de la empresa ni del producto. Las capturas son adaptaciones de lo que existe en producción.</p>
@@ -253,7 +257,7 @@
               <li class="usr-role"><p class="usr-role__tag">Se asigna al invitar</p><h4 class="usr-role__name">Gestión técnica</h4><p class="usr-role__desc">Administra servicios. No puede realizar compras.</p></li>
             </ul>
             <div class="usr-support"><span class="usr-switch" aria-hidden="true"></span><p><b>El acceso a soporte es un interruptor aparte.</b> El Titular lo prende o lo apaga para cada integrante, sin importar su rol.</p></div>
-            <figure class="nxt-ph nxh-wide usr-desk"><p class="nxt-ph__tag nxt-ph__tag--new">Con el sistema · invitar a un integrante</p><div class="nxh-shot" data-shot style="--h:880"><iframe src="../prototipos/usuarios/index.html?paso=1&vista=agregar&embed=1" title="Formulario Agregar integrante del prototipo, en desktop" loading="lazy"></iframe></div><figcaption class="nxt-ph__cap"><b>Email, rol y acceso a soporte en una sola pantalla.</b> Si el email no tiene cuenta, se crea cuando la persona acepta la invitación. Es el prototipo en código y se puede usar.</figcaption></figure><figure class="nxt-ph usr-mob"><p class="nxt-ph__tag nxt-ph__tag--new">Con el sistema · invitar a un integrante</p><div class="nxt-ph__fit"><div class="nxh-live" data-nxt-phone style="height:720px"><iframe src="../prototipos/usuarios/index.html?paso=1&vista=agregar&embed=1" title="Formulario Agregar integrante del prototipo, en 360 píxeles de ancho" loading="lazy"></iframe></div></div><figcaption class="nxt-ph__cap"><b>Email, rol y acceso a soporte en una sola pantalla.</b> Es el prototipo en código y se puede usar.</figcaption></figure>
+            <figure class="nxt-ph nxh-wide usr-desk"><p class="nxt-ph__tag nxt-ph__tag--new">Con el sistema - invitar a un integrante</p><div class="nxh-shot" data-shot style="--h:880"><iframe src="../prototipos/usuarios/index.html?paso=1&vista=agregar&embed=1" title="Formulario Agregar integrante del prototipo, en desktop" loading="lazy"></iframe></div><figcaption class="nxt-ph__cap"><b>Email, rol y acceso a soporte en una sola pantalla.</b> Si el email no tiene cuenta, se crea cuando la persona acepta la invitación. Es el prototipo en código y se puede usar.</figcaption></figure><figure class="nxt-ph usr-mob"><p class="nxt-ph__tag nxt-ph__tag--new">Con el sistema - invitar a un integrante</p><div class="nxt-ph__fit"><div class="nxh-live" data-nxt-phone style="height:720px"><iframe src="../prototipos/usuarios/index.html?paso=1&vista=agregar&embed=1" title="Formulario Agregar integrante del prototipo, en 360 píxeles de ancho" loading="lazy"></iframe></div></div><figcaption class="nxt-ph__cap"><b>Email, rol y acceso a soporte en una sola pantalla.</b> Es el prototipo en código y se puede usar.</figcaption></figure>
           </div>
         </div>
 
@@ -289,9 +293,9 @@
             </ol>
             <ul class="usr-states">
               <li class="usr-state"><p class="usr-state__chip usr-state__chip--pend">Pendiente</p><p class="usr-state__when">La invitación se envió y todavía no tuvo respuesta.</p>
-                <dl class="usr-state__who"><dt>Quien invita</dt><dd>Reenviar · Eliminar</dd><dt>Quien recibe</dt><dd>Aceptar · Rechazar</dd></dl></li>
+                <dl class="usr-state__who"><dt>Quien invita</dt><dd>Reenviar - Eliminar</dd><dt>Quien recibe</dt><dd>Aceptar - Rechazar</dd></dl></li>
               <li class="usr-state"><p class="usr-state__chip usr-state__chip--act">Activo</p><p class="usr-state__when">La persona aceptó y ya opera en la cuenta con el rol asignado.</p>
-                <dl class="usr-state__who"><dt>Quien invita</dt><dd>Editar rol · Eliminar</dd><dt>Quien recibe</dt><dd>Abandonar la cuenta</dd></dl></li>
+                <dl class="usr-state__who"><dt>Quien invita</dt><dd>Editar rol - Eliminar</dd><dt>Quien recibe</dt><dd>Abandonar la cuenta</dd></dl></li>
               <li class="usr-state"><p class="usr-state__chip usr-state__chip--exp">Expirado</p><p class="usr-state__when">Venció sin respuesta. No queda como un pendiente eterno.</p>
                 <dl class="usr-state__who"><dt>Quien invita</dt><dd>Eliminar</dd><dt>Quien recibe</dt><dd>Eliminar</dd></dl></li>
             </ul>
@@ -302,7 +306,7 @@
               <h3 class="nx-card__title">La lista del Titular, con el cupo a la vista</h3>
               <p class="nx-card__note">Hasta diez integrantes por cuenta, con su rol, su acceso a soporte y su estado.</p>
             </div>
-            <figure class="nxt-ph nxh-wide usr-desk"><p class="nxt-ph__tag nxt-ph__tag--new">Con el sistema · cuenta con 10 de 10 integrantes</p><div class="nxh-shot" data-shot style="--h:640"><iframe src="../prototipos/usuarios/index.html?paso=1&integrantes=10&embed=1" title="Lista de integrantes del prototipo con el cupo completo, en desktop" loading="lazy"></iframe></div><figcaption class="nxt-ph__cap"><b>El indicador “10 / 10” se ve antes de intentar sumar a alguien.</b> Con el cupo completo, Agregar integrante queda deshabilitado. Cada fila ofrece solo las acciones de su estado.</figcaption></figure><figure class="nxt-ph usr-mob"><p class="nxt-ph__tag nxt-ph__tag--new">Con el sistema · cuenta con 10 de 10 integrantes</p><div class="nxt-ph__fit"><div class="nxh-live" data-nxt-phone style="height:640px"><iframe src="../prototipos/usuarios/index.html?paso=1&integrantes=10&embed=1" title="Lista de integrantes del prototipo con el cupo completo, en 360 píxeles de ancho" loading="lazy"></iframe></div></div><figcaption class="nxt-ph__cap"><b>El indicador “10 / 10” se ve antes de intentar sumar a alguien.</b> Cada integrante muestra solo las acciones de su estado.</figcaption></figure>
+            <figure class="nxt-ph nxh-wide usr-desk"><p class="nxt-ph__tag nxt-ph__tag--new">Con el sistema - cuenta con 10 de 10 integrantes</p><div class="nxh-shot" data-shot style="--h:640"><iframe src="../prototipos/usuarios/index.html?paso=1&integrantes=10&embed=1" title="Lista de integrantes del prototipo con el cupo completo, en desktop" loading="lazy"></iframe></div><figcaption class="nxt-ph__cap"><b>El indicador “10 / 10” se ve antes de intentar sumar a alguien.</b> Con el cupo completo, Agregar integrante queda deshabilitado. Cada fila ofrece solo las acciones de su estado.</figcaption></figure><figure class="nxt-ph usr-mob"><p class="nxt-ph__tag nxt-ph__tag--new">Con el sistema - cuenta con 10 de 10 integrantes</p><div class="nxt-ph__fit"><div class="nxh-live" data-nxt-phone style="height:640px"><iframe src="../prototipos/usuarios/index.html?paso=1&integrantes=10&embed=1" title="Lista de integrantes del prototipo con el cupo completo, en 360 píxeles de ancho" loading="lazy"></iframe></div></div><figcaption class="nxt-ph__cap"><b>El indicador “10 / 10” se ve antes de intentar sumar a alguien.</b> Cada integrante muestra solo las acciones de su estado.</figcaption></figure>
           </div>
 
           <div class="nx-card">
@@ -310,7 +314,7 @@
               <h3 class="nx-card__title">Del otro lado: “Asignado a otras cuentas”</h3>
               <p class="nx-card__note">La misma pantalla tiene una segunda pestaña para quien recibe invitaciones.</p>
             </div>
-            <figure class="nxt-ph nxh-wide usr-desk"><p class="nxt-ph__tag nxt-ph__tag--new">Con el sistema · invitaciones recibidas</p><div class="nxh-shot" data-shot style="--h:460"><iframe src="../prototipos/usuarios/index.html?paso=1&embed=1&pestana=otras" title="Pestaña Asignado a otras cuentas del prototipo, en desktop" loading="lazy"></iframe></div><figcaption class="nxt-ph__cap"><b>Cada invitación recibida se acepta, se rechaza o se abandona</b> cuando termina el trabajo, con el rol y el acceso a soporte a la vista.</figcaption></figure><figure class="nxt-ph usr-mob"><p class="nxt-ph__tag nxt-ph__tag--new">Con el sistema · invitaciones recibidas</p><div class="nxt-ph__fit"><div class="nxh-live" data-nxt-phone style="height:600px"><iframe src="../prototipos/usuarios/index.html?paso=1&embed=1&pestana=otras" title="Pestaña Asignado a otras cuentas del prototipo, en 360 píxeles de ancho" loading="lazy"></iframe></div></div><figcaption class="nxt-ph__cap"><b>Cada invitación recibida se acepta, se rechaza o se abandona</b> cuando termina el trabajo.</figcaption></figure>
+            <figure class="nxt-ph nxh-wide usr-desk"><p class="nxt-ph__tag nxt-ph__tag--new">Con el sistema - invitaciones recibidas</p><div class="nxh-shot" data-shot style="--h:460"><iframe src="../prototipos/usuarios/index.html?paso=1&embed=1&pestana=otras" title="Pestaña Asignado a otras cuentas del prototipo, en desktop" loading="lazy"></iframe></div><figcaption class="nxt-ph__cap"><b>Cada invitación recibida se acepta, se rechaza o se abandona</b> cuando termina el trabajo, con el rol y el acceso a soporte a la vista.</figcaption></figure><figure class="nxt-ph usr-mob"><p class="nxt-ph__tag nxt-ph__tag--new">Con el sistema - invitaciones recibidas</p><div class="nxt-ph__fit"><div class="nxh-live" data-nxt-phone style="height:600px"><iframe src="../prototipos/usuarios/index.html?paso=1&embed=1&pestana=otras" title="Pestaña Asignado a otras cuentas del prototipo, en 360 píxeles de ancho" loading="lazy"></iframe></div></div><figcaption class="nxt-ph__cap"><b>Cada invitación recibida se acepta, se rechaza o se abandona</b> cuando termina el trabajo.</figcaption></figure>
           </div>
           <div class="nx-card">
             <div class="nx-card__head">
@@ -369,7 +373,7 @@
               <h3 class="nx-card__title">Elegís dónde querés estar</h3>
               <p class="nx-card__note">Antes del inicio hay una pantalla de selección, pensada como los perfiles de Netflix.</p>
             </div>
-            <figure class="nxt-ph nxh-wide usr-desk"><p class="nxt-ph__tag nxt-ph__tag--new">Con el sistema · selección de cuentas</p><div class="nxh-shot" data-shot style="--h:640"><iframe src="../prototipos/usuarios/hub.html?embed=1" title="Pantalla de selección de cuentas del prototipo, en desktop" loading="lazy"></iframe></div><figcaption class="nxt-ph__cap"><b>Tu cuenta, las invitaciones pendientes y las cuentas con acceso</b>, cada una con tu rol y con el estado del soporte.</figcaption></figure><figure class="nxt-ph usr-mob"><p class="nxt-ph__tag nxt-ph__tag--new">Con el sistema · selección de cuentas</p><div class="nxt-ph__fit"><div class="nxh-live" data-nxt-phone style="height:640px"><iframe src="../prototipos/usuarios/hub.html?embed=1" title="Pantalla de selección de cuentas del prototipo, en 360 píxeles de ancho" loading="lazy"></iframe></div></div><figcaption class="nxt-ph__cap"><b>Tu cuenta, las invitaciones pendientes y las cuentas con acceso</b>, cada una con tu rol y con el estado del soporte.</figcaption></figure>
+            <figure class="nxt-ph nxh-wide usr-desk"><p class="nxt-ph__tag nxt-ph__tag--new">Con el sistema - selección de cuentas</p><div class="nxh-shot" data-shot style="--h:640"><iframe src="../prototipos/usuarios/hub.html?embed=1" title="Pantalla de selección de cuentas del prototipo, en desktop" loading="lazy"></iframe></div><figcaption class="nxt-ph__cap"><b>Tu cuenta, las invitaciones pendientes y las cuentas con acceso</b>, cada una con tu rol y con el estado del soporte.</figcaption></figure><figure class="nxt-ph usr-mob"><p class="nxt-ph__tag nxt-ph__tag--new">Con el sistema - selección de cuentas</p><div class="nxt-ph__fit"><div class="nxh-live" data-nxt-phone style="height:640px"><iframe src="../prototipos/usuarios/hub.html?embed=1" title="Pantalla de selección de cuentas del prototipo, en 360 píxeles de ancho" loading="lazy"></iframe></div></div><figcaption class="nxt-ph__cap"><b>Tu cuenta, las invitaciones pendientes y las cuentas con acceso</b>, cada una con tu rol y con el estado del soporte.</figcaption></figure>
           </div>
 
           <div class="nx-card">
@@ -377,7 +381,7 @@
               <h3 class="nx-card__title">Cuatro señales a la vez</h3>
               <p class="nx-card__note">Dentro de una cuenta ajena, nada queda librado a la memoria de quien opera.</p>
             </div>
-            <figure class="nxt-ph nxh-wide usr-desk"><p class="nxt-ph__tag nxt-ph__tag--new">Con el sistema · dentro de una cuenta invitada</p><div class="nxh-shot" data-shot style="--h:560"><iframe src="../prototipos/usuarios/dashboard.html?cuenta=invitada&de=valeria&embed=1" title="Inicio de una cuenta invitada del prototipo, en desktop" loading="lazy"></iframe></div><figcaption class="nxt-ph__cap"><b>Es el prototipo en código, no una captura.</b> Probá el menú de la cuenta (arriba a la derecha): deja de mostrar tus datos y muestra en qué cuenta estás.</figcaption></figure><figure class="nxt-ph usr-mob"><p class="nxt-ph__tag nxt-ph__tag--new">Con el sistema · dentro de una cuenta invitada</p><div class="nxt-ph__fit"><div class="nxh-live" data-nxt-phone style="height:640px"><iframe src="../prototipos/usuarios/dashboard.html?cuenta=invitada&de=valeria&embed=1" title="Inicio de una cuenta invitada del prototipo, en 360 píxeles de ancho" loading="lazy"></iframe></div></div><figcaption class="nxt-ph__cap"><b>Es el prototipo en código.</b> Probá el menú de la cuenta (arriba a la derecha): muestra en qué cuenta estás.</figcaption></figure>
+            <figure class="nxt-ph nxh-wide usr-desk"><p class="nxt-ph__tag nxt-ph__tag--new">Con el sistema - dentro de una cuenta invitada</p><div class="nxh-shot" data-shot style="--h:560"><iframe src="../prototipos/usuarios/dashboard.html?cuenta=invitada&de=valeria&embed=1" title="Inicio de una cuenta invitada del prototipo, en desktop" loading="lazy"></iframe></div><figcaption class="nxt-ph__cap"><b>Es el prototipo en código, no una captura.</b> Probá el menú de la cuenta (arriba a la derecha): deja de mostrar tus datos y muestra en qué cuenta estás.</figcaption></figure><figure class="nxt-ph usr-mob"><p class="nxt-ph__tag nxt-ph__tag--new">Con el sistema - dentro de una cuenta invitada</p><div class="nxt-ph__fit"><div class="nxh-live" data-nxt-phone style="height:640px"><iframe src="../prototipos/usuarios/dashboard.html?cuenta=invitada&de=valeria&embed=1" title="Inicio de una cuenta invitada del prototipo, en 360 píxeles de ancho" loading="lazy"></iframe></div></div><figcaption class="nxt-ph__cap"><b>Es el prototipo en código.</b> Probá el menú de la cuenta (arriba a la derecha): muestra en qué cuenta estás.</figcaption></figure>
             <ol class="usr-signals">
               <li class="usr-signal"><h4>El menú sigue al rol</h4><p>El menú lateral muestra solo lo que ese rol puede usar. Acá, sin Facturas y pagos ni Partners.</p></li>
               <li class="usr-signal"><h4>El inicio es el de esa cuenta</h4><p>Solo aparecen los productos y los datos de la cuenta en la que estás.</p></li>
@@ -440,7 +444,7 @@
               <div class="usr-vs__col"><p class="usr-vs__tag">Primera versión</p><p class="usr-vs__t">Ocultar la sección en el menú</p><p class="usr-vs__d">Alcanza si la persona llega navegando desde el menú. No cubre los links directos ni los cambios de rol con la sesión abierta.</p></div>
               <div class="usr-vs__col usr-vs__col--new"><p class="usr-vs__tag">Versión final</p><p class="usr-vs__t">Ocultar y, además, explicar</p><p class="usr-vs__d">Si la persona igual llega a una sección que no le corresponde, ve una pantalla que nombra el rol necesario en lugar de un error genérico.</p></div>
             </div>
-            <figure class="nxt-ph nxh-wide usr-desk"><p class="nxt-ph__tag nxt-ph__tag--new">Con el sistema · acceso restringido</p><div class="nxh-shot" data-shot style="--h:420"><iframe src="../prototipos/usuarios/sin-permiso.html?de=valeria&embed=1" title="Pantalla de acceso restringido del prototipo, en desktop" loading="lazy"></iframe></div><figcaption class="nxt-ph__cap"><b>Nombra el rol necesario</b> (acá, Facturas y pagos) y ofrece una salida clara: volver al inicio de la cuenta.</figcaption></figure><figure class="nxt-ph usr-mob"><p class="nxt-ph__tag nxt-ph__tag--new">Con el sistema · acceso restringido</p><div class="nxt-ph__fit"><div class="nxh-live" data-nxt-phone style="height:420px"><iframe src="../prototipos/usuarios/sin-permiso.html?de=valeria&embed=1" title="Pantalla de acceso restringido del prototipo, en 360 píxeles de ancho" loading="lazy"></iframe></div></div><figcaption class="nxt-ph__cap"><b>Nombra el rol necesario</b> (acá, Facturas y pagos) y ofrece volver al inicio.</figcaption></figure>
+            <figure class="nxt-ph nxh-wide usr-desk"><p class="nxt-ph__tag nxt-ph__tag--new">Con el sistema - acceso restringido</p><div class="nxh-shot" data-shot style="--h:420"><iframe src="../prototipos/usuarios/sin-permiso.html?de=valeria&embed=1" title="Pantalla de acceso restringido del prototipo, en desktop" loading="lazy"></iframe></div><figcaption class="nxt-ph__cap"><b>Nombra el rol necesario</b> (acá, Facturas y pagos) y ofrece una salida clara: volver al inicio de la cuenta.</figcaption></figure><figure class="nxt-ph usr-mob"><p class="nxt-ph__tag nxt-ph__tag--new">Con el sistema - acceso restringido</p><div class="nxt-ph__fit"><div class="nxh-live" data-nxt-phone style="height:420px"><iframe src="../prototipos/usuarios/sin-permiso.html?de=valeria&embed=1" title="Pantalla de acceso restringido del prototipo, en 360 píxeles de ancho" loading="lazy"></iframe></div></div><figcaption class="nxt-ph__cap"><b>Nombra el rol necesario</b> (acá, Facturas y pagos) y ofrece volver al inicio.</figcaption></figure>
           </div>
         </div>
 
@@ -504,9 +508,10 @@
           <ul class="footer-list">
             <li><a href="../index.html">Inicio</a></li>
             <li><a href="referidos.html">Programa de referidos</a></li>
+            <li><a href="olasaldo.html">OlaSaldo</a></li>
+            <li><a href="alquileres.html">Alquileres</a></li>
             <li><a href="nubix.html">Nubix: sistema de diseño</a></li>
             <li><a href="usuarios.html">Usuarios y permisos</a></li>
-            <li><a href="alquileres.html">Alquileres</a></li>
           </ul>
         </nav>
 

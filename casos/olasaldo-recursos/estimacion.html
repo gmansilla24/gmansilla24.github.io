@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gráfico de la estimación - OlaSaldo (vista previa)</title>
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="../../css/styles.css">
+  <link rel="stylesheet" href="../../css/case-visuals.css">
+  <link rel="stylesheet" href="../../css/case-olasaldo.css">
+</head>
+<body>
+  <!-- Vista previa de un recurso del caso OlaSaldo. El bloque <div class="stage"> se copia tal cual en casos/olasaldo.html. -->
+  <main class="section section--white">
+    <div class="container case-block">
+
+      <div class="stage">
+        <div class="nx-card nx-card--wide">
+          <div class="nx-card__head nx-card__head--stack">
+            <h3 class="nx-card__title">Por qué el promedio promete de más</h3>
+            <p class="nx-card__note">Pasá el puntero por los gráficos para ver cada valor.</p>
+          </div>
+          <figure class="nxt-ph nxh-wide" style="gap:24px">
+            <ul class="ols-ley" aria-label="Referencias">
+              <li><span class="ols-ley__linea" aria-hidden="true"></span>Consumo de cada día de la semana</li>
+              <li><span class="ols-ley__linea ols-ley__linea--prom" aria-hidden="true"></span>Promedio de 48 respuestas por día</li>
+            </ul>
+            <div class="ols-est">
+              <div class="ols-graf">
+                <div class="ols-graf__head">
+                  <p class="ols-graf__titulo">El fin de semana se responde más</p>
+                  <p class="ols-graf__sub">Respuestas del Asistente por día, últimas 4 semanas</p>
+                </div>
+                <div class="ols-graf__lienzo" data-ols-graf="perfil"></div>
+              </div>
+              <div class="ols-graf">
+                <div class="ols-graf__head">
+                  <p class="ols-graf__titulo">150 respuestas el jueves a la noche</p>
+                  <p class="ols-graf__sub">Respuestas que quedan, del viernes al lunes</p>
+                </div>
+                <div class="ols-graf__lienzo" data-ols-graf="agota"></div>
+              </div>
+            </div>
+            <figcaption class="nxt-ph__cap"><b>El promedio subestima justo los días de más trabajo.</b> Con 150 respuestas el jueves a la noche, a 48 por día alcanzarían hasta el lunes a la madrugada, pero el viernes, el sábado y el domingo se responde más y el Asistente se corta el domingo cerca de las 14. Por eso el Panel calcula con el consumo de cada día y dice "te alcanza" solo con dos días de margen. Para simplificar, el gráfico reparte el consumo de cada día en partes iguales a lo largo del día.</figcaption>
+            <details class="ols-datos">
+              <summary>Ver los datos del gráfico</summary>
+              <div class="ols-datos__tablas">
+                <table>
+                  <caption>Consumo de cada día de la semana</caption>
+                  <thead><tr><th scope="col">Día</th><th scope="col">Respuestas</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">Lunes</th><td>38</td></tr><tr><th scope="row">Martes</th><td>40</td></tr><tr><th scope="row">Miércoles</th><td>42</td></tr>
+                    <tr><th scope="row">Jueves</th><td>44</td></tr><tr><th scope="row">Viernes</th><td>54</td></tr><tr><th scope="row">Sábado</th><td>66</td></tr>
+                    <tr><th scope="row">Domingo</th><td>52</td></tr><tr><th scope="row">Promedio</th><td>48</td></tr>
+                  </tbody>
+                </table>
+                <table>
+                  <caption>Respuestas que quedan al terminar cada día</caption>
+                  <thead><tr><th scope="col">Día</th><th scope="col">Cada día</th><th scope="col">Promedio</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">Jueves a la noche</th><td>150</td><td>150</td></tr>
+                    <tr><th scope="row">Viernes</th><td>96</td><td>102</td></tr>
+                    <tr><th scope="row">Sábado</th><td>30</td><td>54</td></tr>
+                    <tr><th scope="row">Domingo</th><td>0 (cerca de las 14)</td><td>6</td></tr>
+                    <tr><th scope="row">Lunes</th><td>0</td><td>0 (cerca de las 3)</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </details>
+          </figure>
+        </div>
+      </div>
+
+    </div>
+  </main>
+  <script src="../../js/case-olasaldo.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+// Estilos de texto de Figma (Heading/*, Body/*, Utility/*, Monto/*).
+body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+.t-h2 { font-size: 1.75rem; line-height: 1.2; font-weight: 700; letter-spacing: -0.005em; }
+.t-h3 { font-size: 1.5rem; line-height: 1.2; font-weight: 700; letter-spacing: -0.005em; }
+.t-h4 { font-size: 1.3125rem; line-height: 1.2; font-weight: 700; }
+.t-h5 { font-size: 1.125rem; line-height: 1.2; font-weight: 700; }
+.t-h6 { font-size: 1rem; line-height: 1.2; font-weight: 700; }
+.t-body-lg { font-size: 1rem; line-height: 1.5; }
+.t-body-lg-strong { font-size: 1rem; line-height: 1.5; font-weight: 600; }
+.t-body { font-size: .875rem; line-height: 1.5714285; }
+.t-body-medium { font-size: .875rem; line-height: 1.5714285; font-weight: 500; }
+.t-body-strong { font-size: .875rem; line-height: 1.5714285; font-weight: 600; }
+.t-small { font-size: .75rem; line-height: 1.5; }
+.t-small-strong { font-size: .75rem; line-height: 1.5; font-weight: 600; }
+.t-muted { color: var(--text-muted); }
+
+// Títulos de pantalla: H2 en escritorio, H4 en móvil.
+.titulo-pantalla { font-size: 1.3125rem; line-height: 1.2; font-weight: 700;
+  @include media-breakpoint-up(lg) { font-size: 1.75rem; letter-spacing: -0.005em; } }
+
+// Datos/Monto: moneda y decimales más chicos (.55em), como Monto/Complemento.
+.monto { font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums;
+  .monto__moneda, .monto__decimales { font-size: .55em; font-weight: 700; }
+  .monto__moneda { margin-right: .2em; }
+}
+.monto--h2 { font-size: 1.75rem; line-height: 1.2; letter-spacing: -0.005em; }
+.monto--h3 { font-size: 1.5rem; line-height: 1.2; }
+.monto--h4 { font-size: 1.3125rem; line-height: 1.2; }
+
+.visually-hidden-focusable:not(:focus):not(:focus-within) { position: absolute !important; }

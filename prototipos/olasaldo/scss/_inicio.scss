@@ -1,0 +1,47 @@
+// Inicio: indicadores, últimos pedidos y tarjeta del Asistente.
+.inicio { display: flex; flex-direction: column; gap: 16px;
+  > .encabezado-pantalla { margin-bottom: 0; }
+  @include media-breakpoint-up(lg) { gap: 24px; } }
+.inicio__indicadores { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px;
+  .indicador:nth-child(3) { display: none; }
+  @include media-breakpoint-up(lg) { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; .indicador:nth-child(3) { display: flex; } } }
+.indicador { display: flex; flex-direction: column; gap: 4px; padding: 16px; border: 1px solid var(--border-color); border-radius: var(--radius-16); background: var(--surface);
+  .indicador__etiqueta { display: flex; align-items: center; gap: 8px; font-size: .75rem; line-height: 18px; color: var(--text-muted);
+    .icono { flex: none; width: 16px; height: 16px; } }
+  .indicador__detalle { font-size: .75rem; line-height: 18px; color: var(--text-muted); }
+  .indicador__valor { font-size: 1.3125rem; line-height: 1.2; font-weight: 700; }
+  @include media-breakpoint-up(lg) { padding: 24px;
+    .indicador__etiqueta { font-size: .875rem; line-height: 22px; .icono { width: 20px; height: 20px; } }
+    .indicador__valor { font-size: 1.5rem; } } }
+.inicio__columnas { display: flex; flex-direction: column-reverse; gap: 16px;
+  @include media-breakpoint-up(lg) { display: grid; grid-template-columns: minmax(0, 1fr) 328px; gap: 24px; align-items: stretch; } }
+.pedidos { display: flex; flex-direction: column; gap: 8px;
+  @include media-breakpoint-up(lg) { padding: 24px; border: 1px solid var(--border-color); border-radius: var(--radius-16); gap: 16px; }
+  .pedidos__lista { margin: 0; padding: 0; list-style: none; }
+  .pedido { display: grid; grid-template-columns: 1fr auto; column-gap: 16px; row-gap: 2px; padding: 12px 0; border-bottom: 1px solid var(--border-color);
+    &:last-child { border-bottom: 0; }
+    @include media-breakpoint-down(lg) { &:nth-child(n+4) { display: none; } } }
+  .pedido__titulo { font-weight: 600; font-size: .875rem; line-height: 22px; }
+  .pedido__monto { font-weight: 600; text-align: right; font-size: .875rem; line-height: 22px; }
+  .pedido__detalle { font-size: .75rem; line-height: 18px; }
+  .pedido__estado { justify-self: end; }
+  .pedidos__ver { align-self: flex-start; display: none; @include media-breakpoint-up(lg) { display: inline-flex; } } }
+.asistente { display: flex; flex-direction: column; gap: 16px; padding: 16px; border-radius: var(--radius-16); background: var(--surface-brand); color: var(--text-on-dark);
+  @include media-breakpoint-up(lg) { padding: 24px; }
+  .asistente__cabeza { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+  .asistente__texto { color: var(--text-on-dark-muted); font-size: .875rem; line-height: 22px; @include media-breakpoint-down(lg) { font-size: 1rem; line-height: 24px; } }
+  .asistente__etiqueta { color: var(--text-on-dark-muted); font-size: .875rem; line-height: 22px; }
+  .asistente__valor { font-size: 1.75rem; line-height: 1.2; font-weight: 700; letter-spacing: -0.005em;
+    &.is-atencion { color: var(--warning-on-dark); } &.is-sin-saldo { color: var(--danger-on-dark); } }
+  .asistente__saldo { display: flex; justify-content: space-between; padding-top: 16px; border-top: 1px solid #ffffff33; color: var(--text-on-dark-muted);
+    strong { color: var(--text-on-dark); font-weight: 600; } &.is-sin-saldo strong { color: var(--danger-on-dark); } }
+  .asistente__accion { align-self: flex-start; @include media-breakpoint-down(lg) { align-self: stretch; } } }
+
+// Más (móvil)
+.mas { display: flex; flex-direction: column; gap: 16px; margin: -16px -16px 0; padding-top: 16px;
+  .mas__estado { display: flex; flex-direction: column; gap: 8px; padding: 0 16px; }
+  .item-menu { min-height: 48px; padding: 8px 16px; border-radius: 0; }
+  .item-menu--sub { padding-left: 44px; }
+  .item-menu__alerta { left: 30px; top: 12px; }
+  .mas__cuenta { display: flex; align-items: center; gap: 8px; padding: 8px 16px; }
+  .mas__accion { margin: 0 16px; } }

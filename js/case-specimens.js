@@ -56,7 +56,7 @@
   function swatch(hex) { return '<span class="nxk__sw" style="background:' + hex + '"></span>'; }
   function colorCell(hex) {
     var t = tokenOf(hex);
-    return swatch(hex) + '<code>' + hex + '</code>' + (t ? ' · ' + t : '');
+    return swatch(hex) + '<code>' + hex + '</code>' + (t ? ' - ' + t : '');
   }
   function row(k, v) { return '<dt>' + k + '</dt><dd>' + v + '</dd>'; }
 
@@ -94,22 +94,22 @@
     var bw = parseFloat(cs.borderTopWidth) || 0;
     var bcol = parse(cs.borderTopColor);
     var html = '';
-    html += row('Medidas', content === 'icon' ? Math.round(rect.width) + ' × ' + Math.round(rect.height) + ' px' : Math.round(rect.height) + ' px de alto · ' + parseFloat(cs.paddingLeft) + ' px de padding');
+    html += row('Medidas', content === 'icon' ? Math.round(rect.width) + ' × ' + Math.round(rect.height) + ' px' : Math.round(rect.height) + ' px de alto - ' + parseFloat(cs.paddingLeft) + ' px de padding');
     html += row('Radio', cs.borderTopLeftRadius.replace('px', ' px'));
-    html += row('Texto', content === 'icon' ? 'Sin texto visible: lleva aria-label' : cs.fontSize.replace('px', ' px') + ' · peso ' + cs.fontWeight);
+    html += row('Texto', content === 'icon' ? 'Sin texto visible: lleva aria-label' : cs.fontSize.replace('px', ' px') + ' - peso ' + cs.fontWeight);
     var ic = btn.querySelector('svg');
     if (ic) { var iw = Math.round(ic.getBoundingClientRect().width); html += row('Tamaño del ícono', iw + ' px'); }
     html += row('Fondo', bgRaw.a === 0 ? 'Transparente (sobre blanco)' : colorCell(bgHex));
     html += row(content === 'icon' ? 'Ícono' : 'Texto', colorCell(fgHex));
     if (bw > 0 && bcol && bcol.a > 0) {
       var bh = toHex(bcol.r, bcol.g, bcol.b);
-      html += row('Borde', bw + ' px · ' + colorCell(bh));
+      html += row('Borde', bw + ' px - ' + colorCell(bh));
     }
     if (state === 'focus') html += row('Foco', 'Anillo de 3 px al 40% del color del botón');
     if (state === 'disabled') html += row('Deshabilitado', 'Opacidad 60%');
     var r = ratio(fg, bg);
     var lv = state === 'disabled' ? 'Exento por estar deshabilitado (WCAG 1.4.3)' : level(r);
-    html += row('Contraste', '<b>' + num(r) + ':1</b> · ' + lv);
+    html += row('Contraste', '<b>' + num(r) + ':1</b> - ' + lv);
     read.innerHTML = html;
   }
 

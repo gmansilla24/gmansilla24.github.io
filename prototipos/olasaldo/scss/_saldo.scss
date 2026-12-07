@@ -1,0 +1,103 @@
+// Saldo de WhatsApp: migas, tarjeta de saldo, tarjetas de función y gráfico. También Movimientos.
+.migas { display: none; align-items: center; gap: 4px; margin-bottom: 8px; font-size: .75rem; line-height: 18px;
+  a { color: var(--link-color); } .icono { width: 14px; height: 14px; color: var(--text-muted); }
+  @include media-breakpoint-up(lg) { display: flex; } }
+.encabezado-pantalla__fila { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.saldo-movil-intro { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; align-items: flex-start;
+  @include media-breakpoint-up(lg) { display: none; } }
+
+// Alerta en línea (Feedback/Alert Inline)
+.alerta { display: flex; gap: 8px; align-items: flex-start; padding: 12px 16px; border-radius: var(--radius-8); margin-bottom: 16px; border: 1px solid;
+  > .icono { margin-top: 1px; } p { margin: 0; }
+  &--exito { background: var(--success-50); border-color: var(--success-100); color: var(--text-success); }
+  &--peligro { background: var(--danger-50); border-color: var(--danger-200); color: var(--text-danger); }
+  &--info { background: var(--info-50); border-color: var(--info-100); color: var(--text-info); }
+  .enlace { color: inherit; font-weight: 600; text-decoration: underline; } }
+
+// OlaSaldo/Tarjeta de saldo
+.tarjeta-saldo { display: flex; flex-direction: column; gap: 16px; padding: 16px; border-radius: var(--radius-16); background: var(--surface-brand); color: var(--text-on-dark); margin-bottom: 16px;
+  @include media-breakpoint-up(lg) { gap: 24px; padding: 24px; margin-bottom: 24px; } }
+.tarjeta-saldo__cabeza { display: flex; align-items: center; gap: 8px; min-height: 40px; }
+.tarjeta-saldo__accion-escritorio { margin-left: auto; display: none; @include media-breakpoint-up(lg) { display: inline-flex; } }
+.tarjeta-saldo__accion-movil { display: flex; flex-direction: column; .btn { width: 100%; } @include media-breakpoint-up(lg) { display: none; } }
+.tarjeta-saldo__pedido { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: #ffffff1f; color: var(--text-on-dark); font-size: .875rem; line-height: 22px; }
+.tarjeta-saldo__datos { display: flex; flex-direction: column;
+  @include media-breakpoint-up(lg) { flex-direction: row; } }
+.tarjeta-saldo__dato { display: flex; flex-direction: column; gap: 4px; padding: 16px 0; border-top: 1px solid #ffffff33;
+  &:first-child { padding-top: 0; border-top: 0; }
+  @include media-breakpoint-up(lg) { flex: 1; padding: 0 24px; border-top: 0; border-left: 1px solid #ffffff33;
+    &:first-child { padding-left: 0; border-left: 0; } &:last-child { padding-right: 0; } } }
+.tarjeta-saldo__etiqueta { font-size: .875rem; line-height: 22px; font-weight: 500; color: var(--text-on-dark-muted); }
+.tarjeta-saldo__detalle { font-size: .875rem; line-height: 22px; color: var(--text-on-dark-muted); }
+.tarjeta-saldo__valor { font-size: 1.75rem; line-height: 1.2; font-weight: 700; letter-spacing: -0.005em;
+  &.is-atencion { color: var(--warning-on-dark); } &.is-sin-saldo { color: var(--danger-on-dark); } }
+.tarjeta-saldo .monto.is-sin-saldo { color: var(--danger-on-dark); }
+.tarjeta-saldo__nota { display: flex; gap: 8px; margin: 0; padding-top: 16px; border-top: 1px solid #ffffff33; font-size: .75rem; line-height: 18px; color: var(--text-on-dark-muted);
+  .icono { flex: none; } }
+
+// Columnas de Saldo
+.saldo__columnas { display: flex; flex-direction: column; gap: 16px;
+  @include media-breakpoint-up(lg) { display: grid; grid-template-columns: minmax(0, 1fr) 328px; gap: 24px; align-items: start; } }
+.saldo__principal { display: flex; flex-direction: column; gap: 16px; }
+
+// OlaSaldo/Tarjeta de función
+.funcion { display: flex; flex-direction: column; gap: 16px; padding: 16px; border: 1px solid var(--border-color); border-radius: var(--radius-16); background: var(--surface);
+  @include media-breakpoint-up(lg) { padding: 24px; } }
+.funcion__cabeza { display: grid; grid-template-columns: 40px 1fr; column-gap: 12px; row-gap: 4px; align-items: start;
+  @include media-breakpoint-up(lg) { grid-template-columns: 40px 1fr auto; } }
+.funcion__icono { width: 40px; height: 40px; border-radius: var(--radius-8); background: var(--primary-50); color: var(--body-color); display: inline-flex; align-items: center; justify-content: center; grid-row: span 2;
+  @include media-breakpoint-up(lg) { grid-row: auto; } }
+.funcion__nombre { display: flex; flex-direction: column; h3 { margin: 0; } }
+.funcion__estado { grid-column: 2; @include media-breakpoint-up(lg) { grid-column: auto; padding-top: 4px; } }
+.funcion__base { display: flex; justify-content: space-between; gap: 16px; }
+.funcion__barra { height: 8px; border-radius: 4px; background: var(--secondary-100); overflow: hidden; span { display: block; height: 100%; background: var(--primary-500); border-radius: 4px; } }
+.funcion__cifra { margin: 0; font-size: 1.5rem; line-height: 1.2; font-weight: 700; }
+.funcion__info { display: flex; gap: 8px; margin: 0; font-size: .75rem; line-height: 18px; color: var(--text-muted); .icono { flex: none; width: 16px; height: 16px; margin-top: 1px; } }
+
+// Data/Fila de dato
+.filas-dato { margin: 0; border: 1px solid var(--border-color); border-radius: var(--radius-8); padding: 0 16px;
+  > div { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--border-color); &:last-child { border-bottom: 0; } }
+  dt { font-weight: 400; color: var(--text-muted); } dd { margin: 0; font-weight: 600; text-align: right; display: inline-flex; align-items: center; } }
+
+// Datos/Gráfico de barras (apiladas: respondidos abajo, sin respuesta arriba)
+.grafico { display: flex; flex-direction: column; gap: 16px; padding: 24px; border: 1px solid var(--border-color); border-radius: var(--radius-16); background: var(--surface); }
+.grafico__total { display: flex; align-items: baseline; gap: 8px; margin: 4px 0 0; }
+.grafico__leyenda { display: flex; gap: 16px; font-size: .75rem; line-height: 18px; color: var(--text-muted);
+  span { display: inline-flex; align-items: center; gap: 6px; } }
+.grafico__muestra { width: 8px; height: 8px; border-radius: 2px; background: var(--primary-500); &--sin { background: var(--danger-500); } }
+.grafico__barras { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
+.grafico__dia { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.grafico__area { width: 100%; height: 112px; display: flex; align-items: flex-end; }
+.grafico__columna { width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; border-radius: 4px 4px 0 0; overflow: hidden; }
+.grafico__resp { display: block; background: var(--primary-500); }
+.grafico__sin { display: block; background: var(--danger-500); }
+.grafico__etiqueta { font-size: .75rem; line-height: 18px; color: var(--text-muted); }
+
+// Pestañas (Pill tabs)
+.pestanas { display: inline-flex; gap: 4px; padding: 4px; border-radius: var(--radius-8); background: var(--secondary-50); align-self: flex-start; max-width: 100%; overflow-x: auto; }
+.pestana { border: 0; background: transparent; padding: 4px 12px; border-radius: 6px; font-size: .75rem; line-height: 20px; color: var(--text-muted); white-space: nowrap;
+  &[aria-selected="true"] { background: var(--surface); color: var(--body-color); font-weight: 600; box-shadow: var(--shadow-sm); }
+  &:focus-visible { outline: 0; box-shadow: var(--focus); } }
+
+// Movimientos
+.campo--mes { max-width: 214px; margin-bottom: 16px; @include media-breakpoint-up(lg) { margin-bottom: 24px; } }
+.mov__resumen { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; @include media-breakpoint-up(lg) { gap: 24px; margin-bottom: 24px; } }
+.mov { display: flex; flex-direction: column; gap: 16px; }
+.mov__tabla-envoltura { overflow-x: auto;
+  // Escritorio: el encabezado de la tabla queda fijo debajo del encabezado del Panel (sticky necesita que la envoltura no recorte)
+  @include media-breakpoint-up(lg) { overflow: visible;
+    thead th { position: sticky; top: calc(var(--franja-alto, 0px) + var(--encabezado-alto)); z-index: 2; background: var(--surface); } } }
+.mov__tabla { width: 100%; border-collapse: collapse;
+  th { font-size: .75rem; line-height: 18px; font-weight: 400; color: var(--text-muted); text-transform: uppercase; padding: 8px 6px; border-bottom: 1px solid var(--border-color); text-align: left; }
+  td { padding: 12px 6px; border-bottom: 1px solid var(--border-color); vertical-align: top; font-size: .875rem; }
+  tr:last-child td { border-bottom: 0; } tbody tr:hover { background: var(--secondary-50); }
+  .text-end { text-align: right; } }
+.mov__fecha { white-space: nowrap; color: var(--body-color); font-size: .75rem !important; }
+.mov__detalle { display: block; font-size: .75rem; line-height: 18px; color: var(--text-muted); }
+.mov__monto { text-align: right; font-weight: 600; white-space: nowrap; &.is-positivo { color: var(--text-success); } }
+.mov__saldo { text-align: right; color: var(--text-muted); white-space: nowrap; font-size: .75rem !important; }
+.mov__vacio { padding: 24px 0; text-align: center; }
+@include media-breakpoint-down(md) {
+  .mov__tabla { thead { display: none; } tr { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border-color); }
+    td { border: 0; padding: 0; } .mov__fecha { grid-column: 1 / -1; color: var(--text-muted); } .mov__saldo { grid-column: 2; } }
+}

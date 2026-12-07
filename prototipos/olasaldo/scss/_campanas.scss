@@ -1,0 +1,64 @@
+// Campañas: lista, pasos de la campaña nueva, chequeo antes de enviar y campaña enviada.
+.bajada-movil { font-size: 1rem; line-height: 1.5; color: var(--text-muted); margin-bottom: 16px; }
+
+// Lista
+.campanas__lista { display: flex; flex-direction: column; gap: 8px;
+  @include media-breakpoint-down(lg) { padding: 0; border: 0; background: transparent; } }
+.campanas__cabeza { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; h2 { margin: 0; } }
+.campanas__filas { list-style: none; margin: 0; padding: 0; > li + li { border-top: 1px solid var(--border-color); } }
+// Fila: toda la fila abre la campaña (guardada: detalle con Editar y Eliminar; enviada: solo lectura). El chevron indica que se abre.
+.campana-item { position: relative; }
+.campana-fila { display: flex; align-items: flex-start; gap: 12px; padding: 12px 0; color: var(--body-color); text-decoration: none; }
+.campana-fila__textos { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.campana-fila__estado { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; text-align: right; }
+.campana-fila--enlace { margin: 0 -8px; padding-inline: 8px; border-radius: var(--radius-8);
+  &:hover { background: var(--secondary-50); color: var(--body-color); } &:focus-visible { outline: 0; box-shadow: var(--focus); } }
+.campana-fila__chevron { flex: none; align-self: center; width: 20px; height: 20px; color: var(--text-muted); }
+
+.campanas__pestanas { margin-bottom: 4px; }
+.campanas__vacio { padding: 16px 0; }
+.campanas__mas { display: flex; flex-direction: column; align-items: center; gap: 4px; padding-top: 8px; }
+
+// Bloques de los pasos
+.campana__bloque { display: flex; flex-direction: column; gap: 16px; margin-bottom: 16px; h2 { margin: 0; } .t-muted { margin: 4px 0 0; }
+  @include media-breakpoint-up(lg) { margin-bottom: 24px; }
+  @include media-breakpoint-down(lg) { padding: 0; border: 0; background: transparent; } }
+.campana__cabeza { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.campana__acciones { display: flex; gap: 4px; .btn { padding-inline: 12px; } }
+.campana__cifra { display: flex; flex-direction: column; gap: 4px; p { margin: 0; } }
+.campana__etiqueta { font-size: .875rem; line-height: 22px; }
+.campana__dias { font-size: 1.75rem; line-height: 1.2; font-weight: 700; letter-spacing: -0.005em;
+  &.is-atencion { color: var(--text-warning); } &.is-peligro { color: var(--text-danger); } }
+.monto.is-peligro { color: var(--text-danger); }
+.filas-dato--abiertas { border: 0; padding: 0; }
+.opciones-publico { display: flex; flex-direction: column; gap: 12px; .opcion-monto__titulo { justify-content: flex-start; } }
+
+// Campo de texto largo (mensaje)
+.campo__etiqueta { display: block; font-size: .875rem !important; line-height: 22px !important; font-weight: 600; color: var(--body-color) !important; }
+.campo__control--area textarea { flex: 1; min-width: 0; border: 0; background: transparent; padding: 12px; font: inherit; font-size: .875rem; line-height: 22px; color: var(--body-color); outline: 0; resize: vertical; min-height: 88px; }
+
+// Vista previa de WhatsApp
+.vista-wa { padding: 12px; border-radius: var(--radius-8); background: var(--secondary-100); }
+.vista-wa__burbuja { max-width: 240px; padding: 8px 10px; border-radius: var(--radius-8); background: var(--common-white); color: var(--body-color); box-shadow: 0 1px 1px #0000000d;
+  p { margin: 0 0 4px; font-size: .875rem; line-height: 22px; overflow-wrap: anywhere; }
+  @include media-breakpoint-up(lg) { max-width: 240px; } }
+.vista-wa__hora { display: block; font-size: .6875rem; line-height: 16px; color: var(--text-muted); }
+
+// Pie de los pasos: volver a la izquierda, acciones a la derecha (en móvil, la acción principal arriba)
+.pie-flujo { display: flex; flex-direction: column-reverse; gap: 8px; padding-top: 8px;
+  > .btn { align-self: stretch; }
+  @include media-breakpoint-up(lg) { flex-direction: row; align-items: center; justify-content: space-between; > .btn { align-self: auto; } } }
+.pie-flujo__acciones { display: flex; flex-direction: column-reverse; gap: 8px;
+  @include media-breakpoint-up(lg) { flex-direction: row; gap: 12px; } }
+.pie-flujo--fin { @include media-breakpoint-up(lg) { justify-content: flex-end; } }
+.pie-flujo .btn .icono { width: 18px; height: 18px; }
+.pie-flujo .btn[aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
+
+// Feedback/Ventana de confirmación (Figma: 36). En escritorio, centrada; en móvil, abajo con los botones a lo ancho.
+.ventana-fondo { position: fixed; inset: 0; z-index: 1061; background: #0000007f; }
+.ventana { position: fixed; z-index: 1062; left: 16px; right: 16px; bottom: 16px; display: flex; flex-direction: column; gap: 16px; padding: 16px; border-radius: var(--radius-16); background: var(--common-white); box-shadow: var(--shadow-lg);
+  @include media-breakpoint-up(lg) { left: 50%; right: auto; bottom: auto; top: 50%; width: 480px; padding: 24px; transform: translate(-50%, -50%); } }
+.ventana__cabeza { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; h2 { margin: 0; } }
+.ventana__texto p { margin: 0; font-size: .875rem; line-height: 22px; }
+.ventana__acciones { display: flex; flex-direction: column-reverse; gap: 8px; .btn { width: 100%; }
+  @include media-breakpoint-up(lg) { flex-direction: row; justify-content: flex-end; .btn { width: auto; } } }

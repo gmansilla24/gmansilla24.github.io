@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flujo entre roles - OlaSaldo (vista previa)</title>
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="../../css/styles.css">
+  <link rel="stylesheet" href="../../css/case-visuals.css">
+  <link rel="stylesheet" href="../../css/case-olasaldo.css">
+</head>
+<body>
+  <!-- Vista previa de un recurso del caso OlaSaldo. El bloque <div class="stage"> se copia tal cual en casos/olasaldo.html. -->
+  <main class="section section--white">
+    <div class="container case-block">
+      <div class="stage">
+        <div class="nx-card nx-card--wide">
+          <div class="nx-card__head nx-card__head--stack">
+            <h3 class="nx-card__title">Cómo viaja el pedido de recarga</h3>
+            <p class="nx-card__note">Quien ve el problema no lo puede resolver, y el pedido de recarga es el puente.</p>
+          </div>
+          <figure class="nxt-ph nxh-wide" style="gap:12px">
+            <div class="ols-fl-scroll" tabindex="0" aria-label="Diagrama del flujo entre roles. Se desplaza de costado.">
+<svg class="ols-fl" viewBox="0 0 1060 408" role="img" aria-labelledby="ols-fl-titulo ols-fl-desc">
+<title id="ols-fl-titulo">Flujo entre roles: del bloqueo a la recuperación</title>
+<desc id="ols-fl-desc">El Gerente ve el bloqueo o el saldo en atención y toca Pedir recarga, también desde una campaña que no alcanza. Queda el pedido enviado con la hora, y a los 30 minutos puede volver a pedirlo. Mientras espera, responde a mano en el chat. Al Administrador le llegan un WhatsApp con lo que pasó y el link a la recarga, y una notificación en el Panel; si el pedido viene de una campaña, el mensaje la nombra. El Administrador abre el aviso, entra a Recarga con el pedido a la vista y paga con PIX o tarjeta. Con el pago confirmado el Asistente vuelve a responder, y el Gerente lo ve en Saldo.</desc>
+<defs><marker id="ols-fl-flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ols-fl-mk"/></marker></defs>
+<rect class="ols-fl-carril" x="0" y="0" width="1060" height="196" rx="12"/>
+<rect class="ols-fl-carril ols-fl-carril--msg" x="0" y="204" width="1060" height="64" rx="12"/>
+<rect class="ols-fl-carril" x="0" y="276" width="1060" height="132" rx="12"/>
+<text class="ols-fl-carril-t" x="16" y="24">Gerente de local</text>
+<text class="ols-fl-carril-t" x="16" y="226">Avisos al Administrador</text>
+<text class="ols-fl-carril-t" x="16" y="300">Administrador de la cuenta</text>
+<rect class="ols-fl-n ols-fl-n--start" x="16" y="112" width="150" height="58" rx="10"/>
+<text class="ols-fl-t ols-fl-t--start" x="91.0" y="136.0" text-anchor="middle"><tspan x="91.0" dy="0">Ve el bloqueo</tspan></text>
+<text class="ols-fl-s ols-fl-s--start" x="91.0" y="154.0" text-anchor="middle"><tspan x="91.0" dy="0">o el saldo en atención</tspan></text>
+<rect class="ols-fl-n ols-fl-n--step" x="212" y="112" width="150" height="58" rx="10"/>
+<text class="ols-fl-t" x="287.0" y="136.0" text-anchor="middle"><tspan x="287.0" dy="0">Toca Pedir recarga</tspan></text>
+<text class="ols-fl-s" x="287.0" y="154.0" text-anchor="middle"><tspan x="287.0" dy="0">en Saldo, Inicio o el menú</tspan></text>
+<rect class="ols-fl-n ols-fl-n--screen" x="408" y="112" width="150" height="58" rx="10"/>
+<text class="ols-fl-t" x="483.0" y="136.0" text-anchor="middle"><tspan x="483.0" dy="0">Pedido enviado</tspan></text>
+<text class="ols-fl-s" x="483.0" y="154.0" text-anchor="middle"><tspan x="483.0" dy="0">con la hora del pedido</tspan></text>
+<rect class="ols-fl-n ols-fl-n--step" x="604" y="112" width="150" height="58" rx="10"/>
+<text class="ols-fl-t" x="679.0" y="136.5" text-anchor="middle"><tspan x="679.0" dy="0">Espera y responde</tspan><tspan x="679.0" dy="17">a mano en el chat</tspan></text>
+<rect class="ols-fl-n ols-fl-n--end" x="874" y="112" width="170" height="58" rx="29.0"/>
+<text class="ols-fl-t" x="959.0" y="136.5" text-anchor="middle"><tspan x="959.0" dy="0">Ve que el Asistente</tspan><tspan x="959.0" dy="17">volvió a responder</tspan></text>
+<rect class="ols-fl-n ols-fl-n--step" x="212" y="36" width="150" height="48" rx="10"/>
+<text class="ols-fl-t" x="287.0" y="55.5" text-anchor="middle"><tspan x="287.0" dy="0">La campaña no</tspan><tspan x="287.0" dy="17">alcanza</tspan></text>
+<path class="ols-fl-e ols-fl-e--dash" d="M483,112 V96 Q483,88 475,88 H380 Q370,88 370,96 V104 Q370,112 362,112" marker-end="url(#ols-fl-flecha)"/>
+<text class="ols-fl-l" x="430" y="80" text-anchor="middle">A los 30 minutos</text>
+<path class="ols-fl-e" d="M166,141 H206" marker-end="url(#ols-fl-flecha)"/>
+<path class="ols-fl-e" d="M362,141 H402" marker-end="url(#ols-fl-flecha)"/>
+<path class="ols-fl-e" d="M558,141 H598" marker-end="url(#ols-fl-flecha)"/>
+<path class="ols-fl-e ols-fl-e--dash" d="M754,141 H868" marker-end="url(#ols-fl-flecha)"/>
+<text class="ols-fl-l" x="811" y="133" text-anchor="middle">hasta que paga</text>
+<path class="ols-fl-e" d="M287,84 V106" marker-end="url(#ols-fl-flecha)"/>
+<text class="ols-fl-l" x="279" y="100" text-anchor="end">y la guarda</text>
+<path class="ols-fl-n ols-fl-n--msg" d="M222,216H408L398,258H212Z"/>
+<text class="ols-fl-t" x="310.0" y="232.5" text-anchor="middle"><tspan x="310.0" dy="0">WhatsApp: qué pasó y</tspan><tspan x="310.0" dy="17">el link a la recarga</tspan></text>
+<path class="ols-fl-n ols-fl-n--msg" d="M440,216H626L616,258H430Z"/>
+<text class="ols-fl-t" x="528.0" y="241.0" text-anchor="middle"><tspan x="528.0" dy="0">Notificación en el Panel</tspan></text>
+<text class="ols-fl-s" x="730" y="233.5" text-anchor="middle"><tspan x="730" dy="0">Si viene de una campaña,</tspan><tspan x="730" dy="15">el mensaje la nombra</tspan></text>
+<path class="ols-fl-e" d="M287,170 V210" marker-end="url(#ols-fl-flecha)"/>
+<path class="ols-fl-e" d="M300,170 V190 Q300,198 308,198 H520 Q528,198 528,206 V210" marker-end="url(#ols-fl-flecha)"/>
+<rect class="ols-fl-n ols-fl-n--step" x="212" y="326" width="170" height="58" rx="10"/>
+<text class="ols-fl-t" x="297.0" y="350.5" text-anchor="middle"><tspan x="297.0" dy="0">Abre el WhatsApp</tspan><tspan x="297.0" dy="17">o la notificación</tspan></text>
+<rect class="ols-fl-n ols-fl-n--screen" x="430" y="326" width="170" height="58" rx="10"/>
+<text class="ols-fl-t" x="515.0" y="350.0" text-anchor="middle"><tspan x="515.0" dy="0">Recarga</tspan></text>
+<text class="ols-fl-s" x="515.0" y="368.0" text-anchor="middle"><tspan x="515.0" dy="0">con el pedido a la vista</tspan></text>
+<rect class="ols-fl-n ols-fl-n--step" x="648" y="326" width="150" height="58" rx="10"/>
+<text class="ols-fl-t" x="723.0" y="350.5" text-anchor="middle"><tspan x="723.0" dy="0">Paga con PIX</tspan><tspan x="723.0" dy="17">o con tarjeta</tspan></text>
+<rect class="ols-fl-n ols-fl-n--screen" x="874" y="326" width="170" height="58" rx="10"/>
+<text class="ols-fl-t" x="959.0" y="350.0" text-anchor="middle"><tspan x="959.0" dy="0">Pago confirmado</tspan></text>
+<text class="ols-fl-s" x="959.0" y="368.0" text-anchor="middle"><tspan x="959.0" dy="0">el Asistente vuelve</tspan></text>
+<path class="ols-fl-e" d="M310,258 V320" marker-end="url(#ols-fl-flecha)"/>
+<path class="ols-fl-e ols-fl-e--soft" d="M528,258 V290 Q528,298 520,298 H330 Q322,298 322,306 V320" marker-end="url(#ols-fl-flecha)"/>
+<path class="ols-fl-e" d="M382,355 H424" marker-end="url(#ols-fl-flecha)"/>
+<path class="ols-fl-e" d="M600,355 H642" marker-end="url(#ols-fl-flecha)"/>
+<path class="ols-fl-e" d="M798,355 H868" marker-end="url(#ols-fl-flecha)"/>
+<path class="ols-fl-e" d="M959,326 V176" marker-end="url(#ols-fl-flecha)"/>
+<text class="ols-fl-l" x="966" y="252" text-anchor="start">Lo ve en Saldo</text>
+</svg>
+            </div>
+            <p class="ols-mapa__hint ols-fl-hint">Deslizá para ver el diagrama completo.</p>
+            <ul class="ols-fl-ley" aria-label="Cómo leer el diagrama">
+              <li><i class="ols-fl-ley__n"></i>Lo que hace cada rol</li>
+              <li><i class="ols-fl-ley__n ols-fl-ley__n--screen"></i>Pantalla del Panel</li>
+              <li><i class="ols-fl-ley__n ols-fl-ley__n--msg"></i>Aviso que sale del sistema</li>
+              <li><i class="ols-fl-ley__e"></i>Desvío o lo que pasa después</li>
+            </ul>
+            <figcaption class="nxt-ph__cap"><b>El pedido suma lo que los avisos automáticos no tienen.</b> El Administrador ya recibe los avisos del saldo, pero el pedido le dice que alguien en el local está esperando, con lo que pasó y un link para pagar en un minuto. El Gerente sabe a qué hora salió y cuándo puede volver a pedirlo, y cuando el Administrador paga, lo ve en su pantalla de Saldo.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,11 @@
+// Pantalla de entrada: explica el caso y ofrece recorridos sugeridos.
+.entrada { min-height: 100vh; background: var(--secondary-50); padding: 32px 16px 48px;
+  @include media-breakpoint-up(lg) { padding: 64px 24px; } }
+.entrada__caja { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
+.entrada__aclaracion { font-size: .75rem; line-height: 18px; color: var(--text-muted); }
+.entrada__recorridos { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; @include media-breakpoint-up(md) { grid-template-columns: 1fr 1fr; } }
+.recorrido { display: flex; flex-direction: column; gap: 8px; height: 100%; padding: 16px; border: 1px solid var(--border-color); border-radius: var(--radius-16); background: var(--surface); text-align: left; color: var(--body-color);
+  &:hover { border-color: var(--border-strong); box-shadow: var(--shadow-sm); }
+  &:focus-visible { outline: 0; box-shadow: var(--focus); }
+  .recorrido__titulo { font-weight: 600; font-size: 1rem; line-height: 24px; }
+  .recorrido__ir { margin-top: auto; color: var(--link-color); display: inline-flex; align-items: center; gap: 4px; .icono { width: 16px; height: 16px; } } }

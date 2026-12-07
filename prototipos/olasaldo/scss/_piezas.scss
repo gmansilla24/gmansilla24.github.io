@@ -1,0 +1,28 @@
+// Piezas compartidas: tarjetas, badges y estados.
+.tarjeta { background: var(--surface); border: 1px solid var(--border-color); border-radius: var(--radius-16); padding: 16px;
+  @include media-breakpoint-up(lg) { padding: 24px; } }
+
+// Badge (etiquetas como "Activo", "Queda poco", "Sin saldo")
+.badge-ola { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: var(--radius-4); font-size: .875rem; line-height: 1.28; font-weight: 600;
+  &--exito { background: var(--success-50); color: var(--text-success); }
+  &--atencion { background: var(--warning-50); color: var(--text-warning); }
+  &--peligro { background: var(--danger-50); color: var(--text-danger); }
+  &--info { background: var(--info-50); color: var(--text-info); } }
+
+// Feedback/Estado (punto + texto): estado de pedidos, campañas, funciones
+.estado { display: inline-flex; align-items: center; gap: 6px; font-size: .75rem; line-height: 1.5; font-weight: 600; white-space: nowrap;
+  &::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex: none; }
+  &--exito { color: var(--text-success); }
+  &--atencion { color: var(--text-warning); }
+  &--peligro { color: var(--text-danger); }
+  &--info { color: var(--text-info); }
+  &--neutro { color: var(--text-muted); font-weight: 400; &::before { background: var(--secondary-500); } } }
+
+// Encabezado de pantalla
+.encabezado-pantalla { display: none; flex-direction: column; gap: 8px; margin-bottom: 24px;
+  @include media-breakpoint-up(lg) { display: flex; }
+  .encabezado-pantalla__bajada { font-size: 1rem; line-height: 1.5; color: var(--text-muted); } }
+
+// Pantalla "en construcción" (rutas que llegan en próximas etapas)
+.pendiente { max-width: 560px; margin: 48px auto; text-align: center; display: flex; flex-direction: column; gap: 12px; align-items: center;
+  .icono { width: 40px; height: 40px; color: var(--text-muted); } }

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mapa de la experiencia - OlaSaldo (vista previa)</title>
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="../../css/styles.css">
+  <link rel="stylesheet" href="../../css/case-visuals.css">
+  <link rel="stylesheet" href="../../css/case-olasaldo.css">
+</head>
+<body>
+  <!-- Vista previa de un recurso del caso OlaSaldo. El bloque <div class="stage"> se copia tal cual en casos/olasaldo.html (los links al prototipo pierden un ../). -->
+  <main class="section section--white">
+    <div class="container case-block">
+      <div class="stage">
+        <div class="nx-card nx-card--wide">
+          <div class="nx-card__head nx-card__head--stack">
+            <h3 class="nx-card__title">Los nueve momentos del recorrido</h3>
+            <p class="nx-card__note">Lo que hace cada actor en cada momento y la pantalla que lo resuelve.</p>
+          </div>
+          <figure class="nxt-ph nxh-wide" style="gap:16px">
+<div class="ols-mapa" data-ols-tabs>
+  <div class="ols-tabs" role="tablist" aria-label="Partes del mapa">
+    <button type="button" class="ols-tab" role="tab" id="ols-tab-a" aria-controls="ols-mapa-a" aria-selected="true">Parte A - saldo</button>
+    <button type="button" class="ols-tab" role="tab" id="ols-tab-b" aria-controls="ols-mapa-b" aria-selected="false" tabindex="-1">Parte B - conversaciones gratis</button>
+  </div>
+  <div id="ols-mapa-a" role="tabpanel" aria-labelledby="ols-tab-a" class="ols-mapa">
+    <div class="ols-mapa__scroll" tabindex="0" aria-label="Mapa de la experiencia, Parte A. Se desplaza de costado.">
+<table class="ols-tabla">
+<caption class="sr-only">Mapa de la experiencia, Parte A: nueve momentos del saldo, con lo que hace cada actor y la pantalla que lo resuelve</caption>
+<thead>
+<tr class="ols-tabla__div"><td></td><td></td><td></td><td></td><th scope="colgroup" colspan="2" class="ols-tabla__rama">Acá el camino se divide</th><td></td><td></td><td></td><td></td></tr>
+<tr><th scope="col">Momento</th>
+<th scope="col"><span class="ols-tabla__n">1</span><span class="ols-tabla__m">Ve su saldo</span></th>
+<th scope="col" class="is-verdad"><span class="ols-tabla__n">2</span><span class="ols-tabla__m">Consume</span><span class="ols-tabla__chip ols-tabla__chip--verdad"><svg class="ols-ico" viewBox="0 0 24 24" aria-hidden="true" style="width:13px;height:13px"><path d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873z" /></svg>Momento de verdad</span></th>
+<th scope="col" class="is-verdad"><span class="ols-tabla__n">3</span><span class="ols-tabla__m">Recibe un aviso (4 o 2 días)</span><span class="ols-tabla__chip ols-tabla__chip--verdad"><svg class="ols-ico" viewBox="0 0 24 24" aria-hidden="true" style="width:13px;height:13px"><path d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873z" /></svg>Momento de verdad</span></th>
+<th scope="col"><span class="ols-tabla__n">4a</span><span class="ols-tabla__m">Recarga a tiempo</span><span class="ols-tabla__chip ols-tabla__chip--vuelve">Vuelve a 1</span></th>
+<th scope="col"><span class="ols-tabla__n">4b</span><span class="ols-tabla__m">No recarga: se queda sin saldo</span><span class="ols-tabla__chip ols-tabla__chip--corte">Sigue a 5</span></th>
+<th scope="col" class="is-verdad"><span class="ols-tabla__n">5</span><span class="ols-tabla__m">Detecta el bloqueo</span><span class="ols-tabla__chip ols-tabla__chip--verdad"><svg class="ols-ico" viewBox="0 0 24 24" aria-hidden="true" style="width:13px;height:13px"><path d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873z" /></svg>Momento de verdad</span></th>
+<th scope="col"><span class="ols-tabla__n">6</span><span class="ols-tabla__m">Pide o hace la recarga</span></th>
+<th scope="col"><span class="ols-tabla__n">7</span><span class="ols-tabla__m">Se reanuda</span></th>
+<th scope="col" class="is-verdad"><span class="ols-tabla__n">8</span><span class="ols-tabla__m">Se recupera</span><span class="ols-tabla__chip ols-tabla__chip--verdad"><svg class="ols-ico" viewBox="0 0 24 24" aria-hidden="true" style="width:13px;height:13px"><path d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873z" /></svg>Momento de verdad</span></th>
+</tr></thead><tbody>
+<tr><th scope="row">Administrador de la cuenta</th><td>Entra desde el celular: ¿cuánto tengo?, ¿me alcanza?</td><td class="is-verdad">El Asistente gasta solo. Si arma una campaña, el chequeo le muestra cuánto cuesta y cuántos días le deja al Asistente.</td><td class="is-verdad">Con 4 días le llegan un correo y una notificación. Con 2 días, un WhatsApp con el link a la recarga.</td><td>Toca el link y paga con PIX o tarjeta. Si recargó desde una campaña, sigue con ella.</td><td>No vio el aviso o lo dejó para después.</td><td class="is-verdad">Le llegan el WhatsApp y la notificación de que el Asistente dejó de responder. En el peor caso, se entera por la queja de un Comensal.</td><td>Recibe el pedido del Gerente por WhatsApp y en el Panel, y paga desde el celular. Si el pedido es por una campaña, sabe cuál.</td><td>Ve el pago confirmado y que el Asistente volvió a responder.</td><td class="is-verdad">Ve cuántos comensales escribieron sin recibir respuesta.</td></tr>
+<tr><th scope="row">Gerente de local</th><td>Ve el saldo y el estado del Asistente en medio del servicio.</td><td class="is-verdad">Prepara una campaña y, antes de enviarla, ve si le alcanza y cuántos días le deja al Asistente.</td><td class="is-verdad">Ve la atención en el menú y en Inicio, con Pedir recarga.</td><td>Sigue operando, sin cortes.</td><td>Si la campaña no alcanza, la guarda o pide la recarga, porque no se envía por partes.</td><td class="is-verdad">Es el primero en verlo, con la franja roja en todo el Panel, y no puede recargar. ¿Y ahora qué hago?</td><td>Toca Pedir recarga y ve a qué hora salió el pedido y cuándo puede volver a pedirlo.</td><td>Ve que el Asistente volvió.</td><td class="is-verdad">Responde a mano a los pendientes y envía la campaña que quedó guardada.</td></tr>
+<tr><th scope="row">Comensal</th><td class="is-vacia"><span aria-hidden="true">-</span><span class="sr-only">Sin participación</span></td><td class="is-vacia is-verdad"><span aria-hidden="true">-</span><span class="sr-only">Sin participación</span></td><td class="is-vacia is-verdad"><span aria-hidden="true">-</span><span class="sr-only">Sin participación</span></td><td class="is-vacia"><span aria-hidden="true">-</span><span class="sr-only">Sin participación</span></td><td>Escribe y nadie le contesta.</td><td class="is-verdad">Se queja o pide en otro lado.</td><td class="is-vacia"><span aria-hidden="true">-</span><span class="sr-only">Sin participación</span></td><td class="is-vacia"><span aria-hidden="true">-</span><span class="sr-only">Sin participación</span></td><td class="is-verdad">Quedó sin respuesta y puede no volver.</td></tr>
+<tr><th scope="row">Pantalla que lo resuelve</th><td><div class="ols-tabla__pant"><span>Saldo de WhatsApp, con "alcanza para" en días.</span><a href="../../prototipos/olasaldo/index.html?escenario=sano#/saldo" target="_blank" rel="noopener">Ver en el prototipo<span class="sr-only"> (se abre en una pestaña nueva)</span></a></div></td><td class="is-verdad"><div class="ols-tabla__pant"><span>Chequeo de la campaña, con el impacto en el Asistente.</span><a href="../../prototipos/olasaldo/index.html?escenario=sano&amp;rol=gerente&amp;campana=30d#/campanas/nueva/3" target="_blank" rel="noopener">Ver en el prototipo<span class="sr-only"> (se abre en una pestaña nueva)</span></a></div></td><td class="is-verdad"><div class="ols-tabla__pant"><span>Atención en todo el Panel, más el correo y el WhatsApp de los avisos.</span><a href="../../prototipos/olasaldo/index.html?escenario=poco#/inicio" target="_blank" rel="noopener">Ver en el prototipo<span class="sr-only"> (se abre en una pestaña nueva)</span></a></div></td><td><div class="ols-tabla__pant"><span>Recarga, con monto sugerido, PIX y tarjeta.</span><a href="../../prototipos/olasaldo/index.html?escenario=poco#/recargar" target="_blank" rel="noopener">Ver en el prototipo<span class="sr-only"> (se abre en una pestaña nueva)</span></a></div></td><td><div class="ols-tabla__pant"><span>Chequeo de la campaña cuando no alcanza, y la lista con la campaña guardada.</span><a href="../../prototipos/olasaldo/index.html?escenario=poco&amp;rol=gerente&amp;campana=todos#/campanas/nueva/3" target="_blank" rel="noopener">Ver en el prototipo<span class="sr-only"> (se abre en una pestaña nueva)</span></a></div></td><td class="is-verdad"><div class="ols-tabla__pant"><span>Sin saldo, con la franja roja en todo el Panel y los comensales sin respuesta en la tarjeta del Asistente.</span><a href="../../prototipos/olasaldo/index.html?escenario=sin#/saldo" target="_blank" rel="noopener">Ver en el prototipo<span class="sr-only"> (se abre en una pestaña nueva)</span></a></div></td><td><div class="ols-tabla__pant"><span>Pedido enviado, y Recarga con el aviso del pedido.</span><a href="../../prototipos/olasaldo/index.html?escenario=sin&amp;rol=gerente&amp;pedido=1#/saldo" target="_blank" rel="noopener">Ver en el prototipo<span class="sr-only"> (se abre en una pestaña nueva)</span></a></div></td><td><div class="ols-tabla__pant"><span>Pago confirmado después del bloqueo.</span><a href="../../prototipos/olasaldo/index.html?escenario=sin&amp;recarga=10000#/recargar/confirmado" target="_blank" rel="noopener">Ver en el prototipo<span class="sr-only"> (se abre en una pestaña nueva)</span></a></div></td><td class="is-verdad"><div class="ols-tabla__pant"><span>Saldo en recuperación, con la campaña guardada lista para enviar.</span><a href="../../prototipos/olasaldo/index.html?escenario=sin&amp;rol=gerente&amp;recarga=10000#/saldo" target="_blank" rel="noopener">Ver en el prototipo<span class="sr-only"> (se abre en una pestaña nueva)</span></a></div></td></tr>
+</tbody></table>
+    </div>
+  </div>
+  <div id="ols-mapa-b" role="tabpanel" aria-labelledby="ols-tab-b" class="ols-mapa" hidden>
+    <div class="ols-mapa__scroll" tabindex="0" aria-label="Mapa de la experiencia, Parte B. Se desplaza de costado.">
+<table class="ols-tabla">
+<caption class="sr-only">Mapa de la experiencia, Parte B: cuatro momentos de las conversaciones gratis</caption>
+<thead>
+<tr><th scope="col">Momento</th>
+<th scope="col" class="is-verdad"><span class="ols-tabla__n">B1</span><span class="ols-tabla__m">El saldo llega a 0, pero quedan gratis</span><span class="ols-tabla__chip ols-tabla__chip--verdad"><svg class="ols-ico" viewBox="0 0 24 24" aria-hidden="true" style="width:13px;height:13px"><path d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873z" /></svg>Momento de verdad</span></th>
+<th scope="col"><span class="ols-tabla__n">B2</span><span class="ols-tabla__m">Siguen las gratis</span></th>
+<th scope="col"><span class="ols-tabla__n">B3</span><span class="ols-tabla__m">Se terminan las gratis</span></th>
+<th scope="col"><span class="ols-tabla__n">B4</span><span class="ols-tabla__m">Recarga</span></th>
+</tr></thead><tbody>
+<tr><th scope="row">Administrador de la cuenta</th><td class="is-verdad">Recibe un WhatsApp, una sola vez: no tiene saldo y el Asistente responde solo a quien escribe primero.</td><td>Puede creer que todo funciona. Le llega un WhatsApp cuando quedan pocas.</td><td>Recibe el WhatsApp con la causa: se usaron las 300 conversaciones gratis del mes.</td><td>Recarga, y el saldo vuelve con las gratis que quedan.</td></tr>
+<tr><th scope="row">Gerente de local</th><td class="is-verdad">Ve "Responde a medias" en Saldo y en Inicio.</td><td>Ve cuántas gratis quedan y puede pedir la recarga.</td><td>Ve la franja roja, igual que sin saldo.</td><td>Ve que el Asistente volvió a responder a todos.</td></tr>
+<tr><th scope="row">Comensal</th><td class="is-verdad">Si escribe primero, le responden.</td><td class="is-vacia"><span aria-hidden="true">-</span><span class="sr-only">Sin participación</span></td><td>Escribe y nadie le contesta.</td><td class="is-vacia"><span aria-hidden="true">-</span><span class="sr-only">Sin participación</span></td></tr>
+<tr><th scope="row">Pantalla que lo resuelve</th><td class="is-verdad"><div class="ols-tabla__pant"><span>Saldo de WhatsApp, Responde a medias, con las gratis que quedan.</span><a href="../../prototipos/olasaldo/index.html?escenario=b1#/saldo" target="_blank" rel="noopener">Ver en el prototipo<span class="sr-only"> (se abre en una pestaña nueva)</span></a></div></td><td><div class="ols-tabla__pant"><span>Aviso de que quedan pocas conversaciones gratis.</span><a href="../../prototipos/olasaldo/index.html?escenario=b1#/inicio" target="_blank" rel="noopener">Ver en el prototipo<span class="sr-only"> (se abre en una pestaña nueva)</span></a></div></td><td><div class="ols-tabla__pant"><span>Saldo de WhatsApp sin saldo, con la franja roja.</span><a href="../../prototipos/olasaldo/index.html?escenario=b2#/saldo" target="_blank" rel="noopener">Ver en el prototipo<span class="sr-only"> (se abre en una pestaña nueva)</span></a></div></td><td><div class="ols-tabla__pant"><span>Recarga con la bajada de la Parte B, y Saldo con el saldo nuevo.</span><a href="../../prototipos/olasaldo/index.html?escenario=b2#/recargar" target="_blank" rel="noopener">Ver en el prototipo<span class="sr-only"> (se abre en una pestaña nueva)</span></a></div></td></tr>
+</tbody></table>
+    </div>
+    <p class="ols-mapa__nota">B1 es el estado más engañoso del caso, porque no hay saldo pero el Asistente sigue respondiendo a algunos comensales, y el restaurante puede creer que todo anda bien hasta que se terminan las 300 conversaciones.</p>
+  </div>
+  <p class="ols-mapa__hint">Deslizá de costado para ver el recorrido completo. Cada pantalla se abre en el prototipo.</p>
+</div>
+            <figcaption class="nxt-ph__cap"><b>En el momento 4 el camino se divide.</b> Si el Administrador recarga a tiempo, el recorrido vuelve al principio, y si no, sigue hasta el bloqueo y la recuperación. Los momentos de verdad son los que definen si el restaurante confía en el saldo, y el correo y el WhatsApp llegan solo al Administrador, mientras que el Gerente se entera en el Panel, donde está su única acción, Pedir recarga.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script src="../../js/case-olasaldo.js"></script>
+</body>
+</html>

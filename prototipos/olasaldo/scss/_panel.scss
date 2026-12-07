@@ -1,0 +1,62 @@
+// Panel "Probar estados": fuera del producto, para quien recorre el prototipo.
+.boton-probar { position: fixed; z-index: 1060; right: 16px; bottom: calc(var(--barra-inferior-alto) + 16px); display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 14px; border: 0; border-radius: 999px; background: var(--secondary-900); color: var(--common-white); box-shadow: var(--shadow-lg); font-size: .875rem; line-height: 22px;
+  &:hover { background: var(--secondary-800); } &:focus-visible { outline: 0; box-shadow: var(--focus), var(--shadow-lg); }
+  @include media-breakpoint-up(lg) { bottom: 24px; right: 24px; } }
+.panel-fondo { position: fixed; inset: 0; z-index: 1065; background: #1f2a2e66; }
+.panel { position: fixed; z-index: 1066; top: 0; right: 0; bottom: 0; width: min(var(--panel-ancho), 100vw); border-left: 1px solid var(--border-color); display: flex; flex-direction: column; background: var(--surface); box-shadow: var(--shadow-lg);
+  font-size: .875rem; line-height: 22px; }
+.panel__cabeza { display: flex; align-items: center; justify-content: space-between; padding: 12px 12px 12px 20px; border-bottom: 1px solid var(--border-color); }
+.panel__cuerpo { flex: 1; overflow-y: auto; padding: 16px 20px 24px; display: flex; flex-direction: column; gap: 24px; }
+.panel__grupo { display: flex; flex-direction: column; gap: 8px; }
+.panel__titulo { font-size: .75rem; line-height: 18px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--text-muted); }
+.panel__ayuda { font-size: .75rem; line-height: 18px; color: var(--text-muted); }
+.panel__opciones { display: flex; flex-wrap: wrap; gap: 8px; }
+.opcion-panel { padding: 6px 12px; border: 1px solid var(--border-strong); border-radius: 999px; background: var(--surface); color: var(--body-color); font-size: .875rem; line-height: 20px;
+  &:hover { border-color: var(--border-strong-hover); background: var(--secondary-50); }
+  &[aria-pressed="true"] { border-color: var(--primary-500); background: var(--primary-50); color: var(--action-primary-active); font-weight: 600; }
+  &:disabled { opacity: .45; cursor: not-allowed; }
+  &:focus-visible { outline: 0; box-shadow: var(--focus); } }
+// Acciones de Simular: botones del mismo ancho, con ícono, distintos de las opciones (que se eligen y quedan marcadas).
+.panel__acciones { display: flex; flex-direction: column; gap: 8px; }
+.accion-panel { display: flex; align-items: center; gap: 8px; width: 100%; padding: 8px 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-8);
+  background: var(--surface); color: var(--body-color); font-size: .875rem; line-height: 22px; text-align: left;
+  .icono { color: var(--text-muted); }
+  &:hover { border-color: var(--border-strong-hover); background: var(--secondary-50); }
+  &:active { background: var(--secondary-100); }
+  &:focus-visible { outline: 0; box-shadow: var(--focus); } }
+.accion-panel[aria-pressed="true"] { border-color: var(--primary-500); background: var(--primary-50); }
+.accion-panel__marca { margin-left: auto; font-size: .75rem; font-weight: 600; color: var(--action-primary-active); }
+.panel__reloj { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 8px; background: var(--secondary-50); .icono { color: var(--text-muted); } }
+.panel__mensajes { display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 16px; background: #e9e2d8; }
+.mensaje-wa { align-self: flex-start; max-width: 92%; padding: 8px 10px 6px; border-radius: 0 8px 8px 8px; background: var(--common-white); box-shadow: 0 1px 1px #0000001a; font-size: .8125rem; line-height: 18px;
+  .mensaje-wa__hora { display: block; text-align: right; font-size: .6875rem; color: var(--text-muted); margin-top: 2px; } }
+.mensaje-correo { padding: 10px 12px; border: 1px solid var(--border-color); border-radius: 8px; background: var(--surface); font-size: .8125rem; line-height: 18px;
+  .mensaje-correo__asunto { font-weight: 600; display: block; } }
+
+// Acoplado (desde 1200): la pantalla se achica al lado del panel y sigue a la vista.
+:root { --panel-ancho: 400px; }
+@include media-breakpoint-up(xl) {
+  html.panel-acoplado {
+    --panel-ancho: 360px;
+    .app { margin-right: var(--panel-ancho); }
+    .contenido { padding-inline: 40px; }
+    .boton-probar { display: none; }
+    .panel { box-shadow: none; }
+    .avisos { left: calc((100% - var(--panel-ancho)) / 2); max-width: min(560px, calc(100vw - var(--panel-ancho) - 96px)); }
+  }
+}
+
+// Dato que cambió después de una acción de Simular: un contorno separado del texto que se apaga.
+@keyframes destello { 0%, 35% { outline-color: #f2c230; } 100% { outline-color: #f2c23000; } }
+.dato-cambio { outline: 3px solid #f2c23000; outline-offset: 3px; border-radius: 4px; animation: destello 1.8s ease-out; }
+.franja.dato-cambio, .tarjeta-estado.dato-cambio { outline-offset: -3px; }
+.tarjeta-estado.dato-cambio { border-radius: var(--radius-8); }
+
+// Nota del prototipo dentro de una pantalla: mismo lenguaje oscuro que "Probar estados", para que no se confunda con el producto.
+.nota-prototipo { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 16px; padding: 12px 16px; border-radius: var(--radius-8); background: var(--secondary-900); color: var(--common-white);
+  p { margin: 0; flex: 1; min-width: 180px; font-size: .875rem; line-height: 22px; }
+  .btn { flex: none; }
+  @include media-breakpoint-down(lg) { .btn { width: 100%; } }
+  @include media-breakpoint-up(lg) { margin-top: 24px; } }
+.nota-prototipo__etiqueta { flex: none; padding: 1px 8px; border-radius: 4px; background: #ffffff26; font-size: .75rem; line-height: 18px; font-weight: 600; letter-spacing: .02em; }

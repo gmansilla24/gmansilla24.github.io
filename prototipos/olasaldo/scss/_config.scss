@@ -1,0 +1,66 @@
+// Configuración de Bootstrap 5.3 (se importa ANTES de las variables de Bootstrap).
+// Valores del archivo de Figma de OlaClick (variables primitives y semantic, lectura del 05/12/2026).
+$enable-dark-mode: false;
+$enable-shadows: false;
+$enable-gradients: false;
+$enable-negative-margins: false;
+
+// Color
+$primary: #0b7a75;      // primary/500
+$secondary: #575f62;    // secondary/600 (text-muted)
+$success: #1a8a44;      // success/500
+$info: #2563c7;         // info/500
+$warning: #b07a00;      // warning/500
+$danger: #c9302a;       // danger/500
+$light: #f3f6f6;        // secondary/50
+$dark: #1f2a2e;         // secondary/900
+$body-bg: #ffffff;
+$body-color: #1f2a2e;
+$body-secondary-color: #575f62;
+$border-color: #e4e5e6;
+$link-color: #09625e;
+$link-hover-color: #074946;
+$link-decoration: none;
+$link-hover-decoration: underline;
+$min-contrast-ratio: 4.5;
+
+// Tipografía: DM Sans. Body 14/22, Body large 16/24, Small 12/18.
+$font-family-sans-serif: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$font-size-base: .875rem;
+$line-height-base: 1.5714285;   // 22 / 14
+$font-weight-normal: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+$headings-font-weight: 700;
+$headings-line-height: 1.2;
+$headings-margin-bottom: 0;
+$paragraph-margin-bottom: 0;
+
+// Espaciado (base 4 del archivo: spacing/4 … spacing/48)
+$spacer: 1rem;
+$spacers: (0: 0, 1: .25rem, 2: .5rem, 3: .75rem, 4: 1rem, 5: 1.5rem, 6: 2rem, 7: 2.5rem, 8: 3rem);
+
+// Cortes: móvil por debajo de 992 (menú lateral desde lg), colapsado entre 992 y 1199, expandido desde 1200.
+$grid-breakpoints: (xs: 0, sm: 576px, md: 768px, lg: 992px, xl: 1200px, xxl: 1400px);
+
+// Radios
+$border-radius: .5rem;      // radius/8
+$border-radius-sm: .25rem;  // radius/4
+$border-radius-lg: 1rem;    // radius/16
+$border-radius-pill: 999px; // radius/pill
+
+// Botones: pill, 40 de alto (md) y 32 (sm), texto Body 14
+$btn-border-radius: 999px;
+$btn-border-radius-sm: 999px;
+$btn-border-radius-lg: 999px;
+$btn-font-size: .875rem;
+$btn-font-size-sm: .875rem;
+$btn-line-height: 1.5714285;
+$btn-padding-y: .5625rem;   // 40 de alto con borde de 1
+$btn-padding-x: 1rem;
+$btn-padding-y-sm: .3125rem; // 32 de alto
+$btn-padding-x-sm: .75rem;
+$btn-font-weight: 400;
+$input-btn-focus-width: 4px;
+$input-btn-focus-color: rgba(11, 122, 117, .25);   // efecto Focus de Figma

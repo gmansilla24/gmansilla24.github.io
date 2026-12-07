@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Esquema de la base y el saldo - OlaSaldo (vista previa)</title>
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="../../css/styles.css">
+  <link rel="stylesheet" href="../../css/case-visuals.css">
+  <link rel="stylesheet" href="../../css/case-olasaldo.css">
+</head>
+<body>
+  <!-- Vista previa de un recurso del caso OlaSaldo. El bloque <div class="stage"> se copia tal cual en casos/olasaldo.html. -->
+  <main class="section section--white">
+    <div class="container case-block">
+
+      <div class="stage">
+        <div class="nx-card nx-card--wide">
+          <div class="nx-card__head nx-card__head--stack">
+            <h3 class="nx-card__title">Dos bolsas que se miden distinto</h3>
+            <p class="nx-card__note">Primero se usa la base de cada función y, cuando llega a cero, el saldo.</p>
+          </div>
+          <figure class="nxt-ph nxh-wide" style="gap:24px">
+            <div class="ols-bolsas">
+              <div class="ols-bolsas__bases">
+                <div class="ols-bolsa ols-bolsa--base">
+                  <p class="ols-bolsa__eti"><svg class="ols-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 4a3 3 0 0 1 3 3v8a3 3 0 0 1 -3 3h-5l-5 3v-3h-2a3 3 0 0 1 -3 -3v-8a3 3 0 0 1 3 -3h12" /><path d="M9.5 9h.01" /><path d="M14.5 9h.01" /><path d="M9.5 13a3.5 3.5 0 0 0 5 0" /></svg>Base del Asistente</p>
+                  <p class="ols-bolsa__cifra">1.000 <small>respuestas por mes</small></p>
+                  <p class="ols-bolsa__txt">Es solo del Asistente y se vacía a medida que responde a los comensales.</p>
+                  <p class="ols-bolsa__pie"><svg class="ols-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4" /><path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4" /></svg>Vuelve completa el día 1 y no se acumula</p>
+                </div>
+                <div class="ols-bolsa ols-bolsa--base">
+                  <p class="ols-bolsa__eti"><svg class="ols-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a3 3 0 0 1 0 6" /><path d="M10 8v11a1 1 0 0 1 -1 1h-1a1 1 0 0 1 -1 -1v-5" /><path d="M12 8l4.524 -3.77a.9 .9 0 0 1 1.476 .692v12.156a.9 .9 0 0 1 -1.476 .692l-4.524 -3.77h-8a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h8" /></svg>Base de Campañas</p>
+                  <p class="ols-bolsa__cifra">300 <small>mensajes por mes</small></p>
+                  <p class="ols-bolsa__txt">Es solo de Campañas y se vacía con cada envío a los comensales.</p>
+                  <p class="ols-bolsa__pie"><svg class="ols-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4" /><path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4" /></svg>Vuelve completa el día 1 y no se acumula</p>
+                </div>
+              </div>
+              <p class="ols-bolsas__paso"><svg class="ols-ico ols-ico--r" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6l-6 6" /></svg><svg class="ols-ico ols-ico--d" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6l6 -6" /></svg>Cuando una base llega a cero</p>
+              <div class="ols-bolsa ols-bolsa--saldo">
+                <p class="ols-bolsa__eti"><svg class="ols-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 8v-3a1 1 0 0 0 -1 -1h-10a2 2 0 0 0 0 4h12a1 1 0 0 1 1 1v3m0 4v3a1 1 0 0 1 -1 1h-12a2 2 0 0 1 -2 -2v-12" /><path d="M20 12v4h-4a2 2 0 0 1 0 -4h4" /></svg>Saldo</p>
+                <p class="ols-bolsa__cifra">En reales <small>y uno solo para las dos</small></p>
+                <ul class="ols-bolsa__precios">
+                  <li><b>R$ 0,12</b> por respuesta del Asistente</li>
+                  <li><b>R$ 0,35</b> por mensaje de campaña</li>
+                </ul>
+                <p class="ols-bolsa__pie"><svg class="ols-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 8v-3a1 1 0 0 0 -1 -1h-10a2 2 0 0 0 0 4h12a1 1 0 0 1 1 1v3m0 4v3a1 1 0 0 1 -1 1h-12a2 2 0 0 1 -2 -2v-12" /><path d="M20 12v4h-4a2 2 0 0 1 0 -4h4" /></svg>Solo sube cuando el Administrador recarga</p>
+              </div>
+            </div>
+
+            <div class="ols-mes">
+              <p class="ols-mes__titulo">Cómo se usan la base y el saldo durante un mes</p>
+              <div class="ols-mes__barra" role="img" aria-label="Del 1 al 21 de octubre paga la base del Asistente. Del 21 de octubre al 1 de noviembre paga el saldo. El 1 de noviembre la base se renueva y vuelve a pagar ella.">
+                <div class="ols-mes__tramo ols-mes__tramo--base" style="flex: 20"><span>Paga la base</span></div>
+                <div class="ols-mes__tramo ols-mes__tramo--saldo" style="flex: 11"><span>Paga el saldo</span></div>
+                <div class="ols-mes__tramo ols-mes__tramo--base" style="flex: 4"></div>
+              </div>
+              <div class="ols-mes__marcas" aria-hidden="true">
+                <span class="ols-mes__marca" style="left: 0"><b>1/10</b><span class="ols-l">Base completa</span><span class="ols-c">Completa</span></span>
+                <span class="ols-mes__marca" style="left: 57.14%"><b>21/10</b><span class="ols-l">Se termina la base</span><span class="ols-c">Termina</span></span>
+                <span class="ols-mes__marca ols-mes__marca--fin" style="left: 88.57%"><b>1/11</b><span class="ols-l">Vuelve la base</span><span class="ols-c">Vuelve</span></span>
+              </div>
+              <ul class="ols-mes__ley">
+                <li><i class="b" aria-hidden="true"></i>Paga la base del Asistente</li>
+                <li><i class="s" aria-hidden="true"></i>Paga el saldo</li>
+              </ul>
+            </div>
+
+            <figcaption class="nxt-ph__cap"><b>La base y el saldo se usan en orden.</b> Cada función gasta primero su base, que vuelve el día 1, y recién cuando llega a cero empieza a usar el saldo, que comparten las dos y solo sube con una recarga. Por eso los días que alcanza dependen de las dos cosas, y la fecha que importa es la renovación, porque si el saldo llega hasta el 1/11, la base nueva vuelve a pagar y el saldo deja de gastarse.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</body>
+</html>
