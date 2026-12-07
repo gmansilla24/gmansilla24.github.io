@@ -8,9 +8,9 @@
   <meta name="robots" content="noindex">
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
   <script>/* Dentro de un iframe del caso de estudio (?embed) se oculta la herramienta "Probar estados" */if (/[?&]embed(=|&|$)/.test(location.search)) document.documentElement.classList.add("is-embed");</script>
-  <link rel="stylesheet" href="css/producto.css">
-  <link rel="stylesheet" href="css/casos.css">
-  <script src="../../js/analytics.js" defer></script>
+  <link rel="stylesheet" href="css/producto.css?v=20261207">
+  <link rel="stylesheet" href="css/casos.css?v=20261207">
+  <script src="../../js/analytics.js?v=20261207" defer></script>
 </head>
 <!--
   data-paso="0" → cargando · data-paso="1" → cuenta sin integrantes (estado inicial del flujo "Agregar integrante").
@@ -21,8 +21,8 @@
     /* Caso particular: ?2fa=off muestra "Usuarios y permisos" bloqueado por tener la autenticación de dos factores desactivada */
     if (new URLSearchParams(window.location.search).get("2fa") === "off") document.body.setAttribute("data-2fa", "off");
   </script>
-  <script src="js/sidebar-estado.js"></script>
-  <script src="js/icons.js"></script>
+  <script src="js/sidebar-estado.js?v=20261207"></script>
+  <script src="js/icons.js?v=20261207"></script>
   <a class="skip-link" href="#main">Ir al contenido</a>
 
   <header class="app-header">
@@ -539,8 +539,8 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <!-- Feedback/Toast · success: aparece al enviar una invitación -->
   <div class="toast-ok" id="toast-ok" role="status" aria-live="polite"><span id="toast-ok-msg"></span></div>
-  <script src="js/app.js"></script>
-  <script src="js/menu.js"></script>
-  <script src="js/cuenta.js"></script>
+  <script src="js/app.js?v=20261207"></script>
+  <script src="js/menu.js?v=20261207"></script>
+  <script src="js/cuenta.js?v=20261207"></script>
 </body>
 </html>
