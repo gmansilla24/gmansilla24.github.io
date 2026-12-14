@@ -33,7 +33,7 @@
       cli.querySelector("[data-copiar]").setAttribute("data-copiar", c.numero);
       guest.querySelector(".pop-role").textContent = "Tu rol: " + c.rol;
     }
-    if (!body.hasAttribute("data-titulo-fijo")) document.title = "Dashboard · cuenta de " + c.nombre + " · Prototipo en código";
+    if (!body.hasAttribute("data-titulo-fijo")) document.title = "Dashboard - cuenta de " + c.nombre + " - Prototipo en código";
 
     /* Estando en la cuenta de otra persona, "inicio" es el dashboard de esa cuenta: el logo del header, el del menú (drawer mobile)
        y "Inicio" del sidebar no pueden llevar al dashboard propio. Se vuelve a cargar el de esta misma cuenta (sidebar por defecto). */

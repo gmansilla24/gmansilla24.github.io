@@ -45,10 +45,10 @@
   var btnVolver = document.getElementById("btn-volver");
   var btnVolverEd = document.getElementById("btn-volver-editar");
   var titulos = {
-    lista: "Usuarios y permisos · Prototipo en código",
-    agregar: "Agregar integrante · Usuarios y permisos · Prototipo en código",
-    editar: "Editar integrante · Usuarios y permisos · Prototipo en código",
-    otras: "Asignado a otras cuentas · Usuarios y permisos · Prototipo en código"
+    lista: "Usuarios y permisos - Prototipo en código",
+    agregar: "Agregar integrante - Usuarios y permisos - Prototipo en código",
+    editar: "Editar integrante - Usuarios y permisos - Prototipo en código",
+    otras: "Asignado a otras cuentas - Usuarios y permisos - Prototipo en código"
   };
 
   /* ---------- Datos: integrantes en memoria ---------- */
