@@ -53,6 +53,7 @@ button:hover::after,.seg label:hover span::after{opacity:.08}button:active::afte
 #hero[data-e=alto]{background:var(--tertiary-c);color:var(--on-tertiary-c)}
 #estado{font:var(--headline-m);margin-bottom:8px;text-wrap:balance}
 #detalle{max-width:52ch}
+#estirar{max-width:52ch;margin-top:12px;font:var(--body-m)}#estirar:empty{display:none}
 .uso{text-align:center}
 .uso label{font:var(--label-l);color:var(--on-v)}
 .paso{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:340px;margin:16px auto}
@@ -71,7 +72,7 @@ button:hover::after,.seg label:hover span::after{opacity:.08}button:active::afte
 <div>
 <h1>Ritmo de Gemini</h1>
 <section class="top">
-  <div class="card" id="hero"><p id="estado" aria-live="polite">&nbsp;</p><p id="detalle">&nbsp;</p></div>
+  <div class="card" id="hero"><p id="estado" aria-live="polite">&nbsp;</p><p id="detalle">&nbsp;</p><p id="estirar"></p></div>
   <div class="card uso">
     <label for="usado">Usado esta semana</label>
     <div class="paso"><button type="button" id="menos" aria-label="Restar 1%"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M230-450q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h500q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H230Z"/></svg></button><div><span class="num" id="num"><input id="usado" size="1" inputmode="decimal" autocomplete="off" aria-describedby="dato"></span><span>%</span></div><button type="button" id="mas" aria-label="Sumar 1%"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M450-450H230q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h220v-220q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v220h220q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H510v220q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63-8.5-8.62-8.5-21.37v-220Z"/></svg></button></div>
@@ -194,7 +195,7 @@ function calc(st,now){
   const start=reset-W;
   // Los días van de medianoche a medianoche. Cada día completo lleva 100/7; si no alcanza, cede primero
   // el día del reinicio, y si sobra se reparte entre todos. Hoy se mide desde el primer valor cargado hoy.
-  const u0=st.ini&&!nuevo&&st.ini.t>=start&&key(st.ini.t)===key(now)?st.ini.u:used,dias=[];
+  const u0=st.ini&&!nuevo&&st.ini.t>=start&&key(st.ini.t)===key(now)?Math.min(st.ini.u,used):used,dias=[]; // el uso no baja: un valor menor es una corrección
   for(let t=Math.max(sod(now),start);t<reset;){const b=Math.min(manana(t),reset),k=key(t);dias.push({a:t,b,k,w:nuevo&&k===key(start)?1:st.w[k]??1});t=b}
   const repartir=(ds,resto)=>{
     const p=ds.map(d=>100/7*(d.b-d.a)/D*d.w),T=p.reduce((x,y)=>x+y,0),f=p.length-1;
@@ -205,23 +206,27 @@ function calc(st,now){
   };
   let cuotas=repartir(dias,100-u0);
   const meta=u0+cuotas[0];
+  // Hasta dónde se puede estirar hoy guardándoles a los demás días su cuota ideal. 0 si no supera al límite.
+  const max=100-dias.slice(1).reduce((x,d)=>x+100/7*(d.b-d.a)/D*d.w,0),estira=dias[1]&&dias[0].w&&max>meta+.5?max:0;
   if(used>meta&&dias.length>1)cuotas=[0,...repartir(dias.slice(1),100-used)];
   let c=used;
   dias.forEach((d,i)=>{d.de=c;c=i?c+cuotas[i]:Math.max(used,meta);d.hasta=c});
   const hist={};for(const[k,x]of Object.entries({...st.h,...(st.at&&{[key(st.at)]:[st.used,st.at]})}))if(x[1]>=start)hist[k]=x;
-  return{used,at,reset,nuevo,start,hist,dias,meta,queda:meta-used};
+  return{used,at,reset,nuevo,start,hist,dias,meta,estira,queda:meta-used};
 }
 
 function pintar(){
   const now=Date.now(),v=calc(st,now),q=v.queda,hoy=v.dias[0],man=v.dias[1];
   const fin=man?'antes de la medianoche':'antes del reinicio, a las '+hora(v.reset),sig=man?man.hasta-man.de:0;
-  const pasado=!v.nuevo&&(q<=-.05||v.used>=100);
-  $('estado').textContent=!st.t?'Cargá tu porcentaje':v.nuevo?'Empezó un ciclo nuevo':v.used>=100?'Llegaste al límite semanal':q>=.05?'Hoy podés llegar a '+p1(v.meta):q>-.05?(hoy.w?'Llegaste al límite de hoy':'Hoy no lo usás'):'Te pasaste '+p1(-q)+' del límite de hoy';
+  const margen=q<=-.05&&v.used<=v.estira+.05,pasado=!v.nuevo&&!margen&&(q<=-.05||v.used>=100);
+  $('estado').textContent=!st.t?'Cargá tu porcentaje':v.nuevo?'Empezó un ciclo nuevo':v.used>=100?'Llegaste al límite semanal':q>=.05?'Hoy podés llegar a '+p1(v.meta):q>-.05?(hoy.w?'Llegaste al límite de hoy':'Hoy no lo usás'):margen?'Pasaste tu límite, pero tenés margen':'Te pasaste '+p1(-q)+' del límite de hoy';
   $('hero').dataset.e=pasado?'alto':'';
   $('detalle').textContent=!st.t?'Escribí el que muestra Gemini y revisá abajo la fecha del próximo reinicio.':v.nuevo?'Cargá el porcentaje que muestra Gemini.'
     :v.used>=100?'Se restablece el '+cuando(v.reset,now)+' a las '+hora(v.reset)+'.'
     :q>=.05?'Te queda '+p1(q)+' para gastar '+fin+'.'
+    :margen?'Vas '+p1(-q)+' arriba del límite de hoy. Mañana podés usar '+p1(sig)+'.'
     :man?(pasado?'Se descuenta de los días que faltan. ':'')+'Mañana podés usar '+p1(sig)+'.':'';
+  $('estirar').textContent=st.t&&!v.nuevo&&v.estira>v.used+.05?'Si lo necesitás, podés estirarte hasta '+p1(v.estira)+' sin que los otros días bajen de lo ideal.':'';
   if(document.activeElement!==$('usado'))$('usado').value=v.used.toLocaleString('es-AR',{maximumFractionDigits:1});
   $('num').dataset.v=$('usado').value||'0';
   $('dato').textContent=!st.t?'Todavía sin cargar':v.nuevo?'Todavía sin cargar en este ciclo':'Cargado '+cuando(v.at,now)+' a las '+hora(v.at);
@@ -263,7 +268,7 @@ function dibujar(v,now){
   ds.forEach((d,i)=>{
     const c=paso*i+paso/2,x=c-ancho/2,f=new Date(d.a),hoy=d.tipo==='hoy',mas=hoy&&v.used>d.tope+.05;
     if(d.tipo==='antes')s+=d.real==null?barra(x,0,d.tope,'var(--highest)'):barra(x,0,d.real,'var(--primary)');
-    else if(hoy)s+=barra(x,0,Math.min(v.used,d.tope),'var(--primary)')+(mas?barra(x,d.tope,v.used,'var(--error)'):barra(x,v.used,d.tope,'var(--resta)'));
+    else if(hoy)s+=barra(x,0,Math.min(v.used,d.tope),'var(--primary)')+(mas?barra(x,d.tope,v.used,v.used<=v.estira+.05?'var(--primary)':'var(--error)'):barra(x,v.used,d.tope,'var(--resta)'));
     else s+=barra(x,0,d.de,'var(--highest)')+barra(x,d.de,d.tope,'var(--resta)');
     const alto=mas?v.used:d.real??d.tope;
     if(d.tipo!=='antes'||d.real!=null)s+=`<text x="${c}" y="${Y(alto)-8}" text-anchor="middle" class="${hoy?'h':d.tipo==='antes'?'':'n'}">${n1(d.real??d.tope)}</text>`;
