@@ -25,7 +25,8 @@
 --primary:light-dark(#6750a4,#d0bcff);--on-primary:light-dark(#fff,#381e72);--primary-c:light-dark(#eaddff,#4f378b);--on-primary-c:light-dark(#4f378b,#eaddff);
 --secondary-c:light-dark(#e8def8,#4a4458);--on-secondary-c:light-dark(#4a4458,#e8def8);--tertiary-c:light-dark(#ffd8e4,#633b48);--on-tertiary-c:light-dark(#633b48,#ffd8e4);
 --surface:light-dark(#fef7ff,#141218);--low:light-dark(#f7f2fa,#1d1b20);--cont:light-dark(#f3edf7,#211f26);--high:light-dark(#ece6f0,#2b2930);--highest:light-dark(#e6e0e9,#36343b);
---on:light-dark(#1d1b20,#e6e0e9);--on-v:light-dark(#49454f,#cac4d0);--outline:light-dark(#79747e,#938f99);--outline-v:light-dark(#cac4d0,#49454f);--error:light-dark(#b3261e,#f2b8b5);--resta:color-mix(in srgb,var(--primary) 38%,var(--cont))}
+--on:light-dark(#1d1b20,#e6e0e9);--on-v:light-dark(#49454f,#cac4d0);--outline:light-dark(#79747e,#938f99);--outline-v:light-dark(#cac4d0,#49454f);--error:light-dark(#b3261e,#f2b8b5);--error-c:light-dark(#f9dedc,#8c1d18);--on-error-c:light-dark(#8c1d18,#f9dedc);
+--verde:light-dark(#146c2e,#6dd58c);--verde-c:light-dark(#c4eed0,#0f5223);--on-verde-c:light-dark(#0f5223,#c4eed0);--resta:color-mix(in srgb,var(--primary) 38%,var(--cont))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--surface);color:var(--on);font:var(--body-l);font-optical-sizing:auto;-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -42,7 +43,7 @@ button::after,.seg span::after{content:"";position:absolute;inset:0;background:c
 button:hover::after,.seg label:hover span::after{opacity:.08}button:active::after{opacity:.1}
 .onda{position:absolute;border-radius:50%;background:currentColor;opacity:.12;transform:scale(0);animation:onda .5s cubic-bezier(.2,0,0,1) forwards;pointer-events:none}
 @keyframes onda{70%{opacity:.12}to{transform:scale(1);opacity:0}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none;transition:none}}
 </style>
 </head>
 <body>
@@ -91,14 +92,18 @@ button:hover::after,.seg label:hover span::after{opacity:.08}button:active::afte
 .cifras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .cifras div{background:var(--cont);border-radius:20px;padding:20px}
 .cifras .ic{width:40px;height:40px;border-radius:12px;background:var(--secondary-c);color:var(--on-secondary-c);display:grid;place-items:center;margin-bottom:16px}
+.cifras [data-r=arriba] .ic{background:var(--error-c);color:var(--on-error-c)}.cifras [data-r=arriba] dt+dd{color:var(--error)}
+.cifras [data-r=abajo] .ic{background:var(--verde-c);color:var(--on-verde-c)}.cifras [data-r=abajo] dt+dd{color:var(--verde)}
+#c4{white-space:nowrap}#c4 small{font:var(--title-m);margin-left:2px}
+@media(max-width:380px){.cifras #c4{font:var(--headline-s);line-height:36px}.cifras #c4 small{font-size:14px}}
 .cifras svg{width:24px;height:24px;fill:currentColor}
 .cifras dt{font:var(--label-l);color:var(--on-v)}
 .cifras dt+dd{font:var(--headline-m);color:var(--primary);margin:4px 0 2px}
-.cifras dt+dd+dd{font:var(--body-m);color:var(--on-v);margin:0}
-@media(min-width:600px){.cifras{gap:16px}.cifras div{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:16px}.cifras .ic{grid-row:1/4;margin:0}}
+.cifras dt+dd~dd{font:var(--body-m);color:var(--on-v);margin:0}
+@media(min-width:600px){.cifras{gap:16px}.cifras div{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:16px;align-content:start;grid-template-rows:repeat(4,auto)}.cifras .ic{grid-row:1/5;margin:0}}
 </style>
 <dl class="cifras">
-  <div><dd class="ic"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M690-160q-12.75 0-21.37-8.63Q660-177.25 660-190v-220q0-12.75 8.63-21.38Q677.25-440 690-440h80q12.75 0 21.38 8.62Q800-422.75 800-410v220q0 12.75-8.62 21.37Q782.75-160 770-160h-80Zm-250 0q-12.75 0-21.37-8.63Q410-177.25 410-190v-580q0-12.75 8.63-21.38Q427.25-800 440-800h80q12.75 0 21.38 8.62Q550-782.75 550-770v580q0 12.75-8.62 21.37Q532.75-160 520-160h-80Zm-250 0q-12.75 0-21.37-8.63Q160-177.25 160-190v-380q0-12.75 8.63-21.38Q177.25-600 190-600h80q12.75 0 21.38 8.62Q300-582.75 300-570v380q0 12.75-8.62 21.37Q282.75-160 270-160h-80Z"/></svg></dd><dt>Tu promedio diario</dt><dd id="c3"></dd><dd id="d3"></dd></div>
+  <div><dd class="ic" id="ritmo"><svg viewBox="0 -960 960 960" aria-hidden="true"><path id="flecha"/></svg></dd><dt>Tu ritmo</dt><dd id="c3"></dd><dd id="d3"></dd><dd id="r3"></dd></div>
   <div><dd class="ic"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M513-492v-171q0-13-8.5-21.5T483-693q-13 0-21.5 8.5T453-663v183q0 6 2 11t6 10l144 149q9 10 22.5 9.5T650-310q9-9 9-22t-9-22L513-492ZM480-80q-82 0-155-31.5t-127.5-86Q143-252 111.5-325T80-480q0-82 31.5-155t86-127.5Q252-817 325-848.5T480-880q82 0 155 31.5t127.5 86Q817-708 848.5-635T880-480q0 82-31.5 155t-86 127.5Q708-143 635-111.5T480-80Z"/></svg></dd><dt>Se reinicia en</dt><dd id="c4"></dd><dd id="d4"></dd></div>
 </dl>
 
@@ -189,30 +194,30 @@ let st={used:0,at:0,reset:+new Date('2026-12-22T12:58:00-03:00'),w:{},t:0};
 const ok=s=>s&&[s.used,s.at,s.reset,s.t].every(Number.isFinite)&&s.w&&typeof s.w==='object';
 try{const l=JSON.parse(localStorage.getItem(KEY));if(ok(l))st=l}catch(e){}
 
+const FLECHA={arriba:'M450-686 223-459q-9 9-21 9t-21-9q-9-9-9-21t9-21l278-278q5-5 10-7t11-2q6 0 11 2t10 7l278 278q9 9 9 21t-9 21q-9 9-21 9t-21-9L510-686v496q0 13-8.5 21.5T480-160q-13 0-21.5-8.5T450-190v-496Z',abajo:'M450-274v-496q0-13 8.5-21.5T480-800q13 0 21.5 8.5T510-770v496l227-227q9-9 21-9t21 9q9 9 9 21t-9 21L501-181q-5 5-10 7t-11 2q-6 0-11-2t-10-7L181-459q-9-9-9-21t9-21q9-9 21-9t21 9l227 227Z',justo:'m378-332 363-363q9-9 21.5-9t21.5 9q9 9 9 21.5t-9 21.5L399-267q-9 9-21 9t-21-9L175-449q-9-9-8.5-21.5T176-492q9-9 21.5-9t21.5 9l159 160Z'};
 function calc(st,now){
   let {used,at,reset}=st,nuevo=false;
   if(now>=reset){reset+=(Math.floor((now-reset)/W)+1)*W;used=0;at=reset-W;nuevo=true}
   const start=reset-W;
-  // Los días van de medianoche a medianoche. Cada día completo lleva 100/7; si no alcanza, cede primero
-  // el día del reinicio, y si sobra se reparte entre todos. Hoy se mide desde el primer valor cargado hoy.
+  // Los días van de medianoche a medianoche. La cuota ideal es 100/7 por día completo, y el día del reinicio
+  // lleva su proporción de horas. Si sobra o falta, todos suben o bajan en la misma proporción. Hoy se mide desde el primer valor cargado hoy.
   const u0=st.ini&&!nuevo&&st.ini.t>=start&&key(st.ini.t)===key(now)?Math.min(st.ini.u,used):used,dias=[]; // el uso no baja: un valor menor es una corrección
   for(let t=Math.max(sod(now),start);t<reset;){const b=Math.min(manana(t),reset),k=key(t);dias.push({a:t,b,k,w:nuevo&&k===key(start)?1:st.w[k]??1});t=b}
   const repartir=(ds,resto)=>{
-    const p=ds.map(d=>100/7*(d.b-d.a)/D*d.w),T=p.reduce((x,y)=>x+y,0),f=p.length-1;
-    if(!T)return p;
-    if(resto>=T||!f)return p.map(x=>x*resto/T);
-    const u=Math.max(0,p[f]-(T-resto)),o=T-p[f];
-    return p.map((x,i)=>i===f?(o?u:resto):o?x*(resto-u)/o:0);
+    const p=ds.map(d=>100/7*(d.b-d.a)/D*d.w),T=p.reduce((x,y)=>x+y,0);
+    return T?p.map(x=>x*resto/T):p;
   };
   let cuotas=repartir(dias,100-u0);
   const meta=u0+cuotas[0];
+  // Ritmo: lo último cargado contra lo ideal a la hora actual. Cambia con cada carga y con el reloj
+  const ideal=(now-start)/W*100,dif=used-ideal;
   // Hasta dónde se puede estirar hoy guardándoles a los demás días su cuota ideal. 0 si no supera al límite.
   const max=100-dias.slice(1).reduce((x,d)=>x+100/7*(d.b-d.a)/D*d.w,0),estira=dias[1]&&dias[0].w&&max>meta+.5?max:0;
   if(used>meta&&dias.length>1)cuotas=[0,...repartir(dias.slice(1),100-used)];
   let c=used;
   dias.forEach((d,i)=>{d.de=c;c=i?c+cuotas[i]:Math.max(used,meta);d.hasta=c});
   const hist={};for(const[k,x]of Object.entries({...st.h,...(st.at&&{[key(st.at)]:[st.used,st.at]})}))if(x[1]>=start)hist[k]=x;
-  return{used,at,reset,nuevo,start,hist,dias,meta,estira,queda:meta-used};
+  return{used,at,reset,nuevo,start,hist,dias,meta,estira,dif,ideal,queda:meta-used};
 }
 
 function pintar(){
@@ -226,14 +231,19 @@ function pintar(){
     :q>=.05?'Te queda '+p1(q)+' para gastar '+fin+'.'
     :margen?'Vas '+p1(-q)+' arriba del límite de hoy. Mañana podés usar '+p1(sig)+'.'
     :man?(pasado?'Se descuenta de los días que faltan. ':'')+'Mañana podés usar '+p1(sig)+'.':'';
-  $('estirar').textContent=st.t&&!v.nuevo&&v.estira>v.used+.05?'Si lo necesitás, podés estirarte hasta '+p1(v.estira)+' sin que los otros días bajen de lo ideal.':'';
+  $('estirar').textContent=st.t&&!v.nuevo&&v.estira>v.used+.05?'Si lo necesitás, podés estirarte hasta '+p1(v.estira)+' sin que los otros días bajen del promedio.':'';
   if(document.activeElement!==$('usado'))$('usado').value=v.used.toLocaleString('es-AR',{maximumFractionDigits:1});
   $('num').dataset.v=$('usado').value||'0';
   $('dato').textContent=!st.t?'Todavía sin cargar':v.nuevo?'Todavía sin cargar en este ciclo':'Cargado '+cuando(v.at,now)+' a las '+hora(v.at);
   $('resetv').textContent=largo[new Date(v.reset).getDay()]+' '+new Date(v.reset).getDate()+' '+meses[new Date(v.reset).getMonth()].slice(0,3)+', '+hora(v.reset);
-  $('c3').textContent=p1(v.used/Math.max(1,(now-v.start)/D));$('d3').textContent='ideal: '+p1(100/7);
+  const vacio=!st.t||v.nuevo;
+  const est=vacio||Math.abs(v.dif)<=1?'justo':v.dif>0?'arriba':'abajo';
+  $('ritmo').parentElement.dataset.r=est;$('flecha').setAttribute('d',FLECHA[est]);
+  $('c3').textContent=vacio?'-':est==='justo'?'Justo':p1(Math.abs(v.dif));
+  $('d3').textContent=vacio?'sin datos todavía':est==='justo'?'en el promedio':est==='arriba'?'arriba del promedio':'abajo del promedio';
+  $('r3').textContent=!vacio?'a esta hora: '+p1(v.ideal):'';
   const min=Math.ceil((v.reset-now)/6e4),dd=Math.floor(min/1440),hh=Math.floor(min%1440/60);
-  $('c4').textContent=dd?dd+' d '+hh+' h':hh?hh+' h '+min%60+' min':min+' min';
+  $('c4').innerHTML=[[dd,'d'],[hh,'h'],[min%60,'m']].filter((x,i)=>i===2||dd||(i&&hh)).map(x=>`<span>${x[0]}<small>${x[1]}</small></span>`).join(' ');
   $('d4').textContent=corto[new Date(v.reset).getDay()]+' '+new Date(v.reset).getDate()+', '+hora(v.reset);
   filas(v,now);dibujar(v,now);
 }
@@ -295,18 +305,24 @@ const usado=n=>{
   const now=Date.now(),v=calc(st,now),hoy=t=>key(t)===key(now)&&t>=v.start;
   // Primer valor del día; si se corrige dentro de los 2 minutos, vale la corrección
   let ini=st.ini&&hoy(st.ini.t)?st.ini:!v.nuevo&&hoy(v.at)?{u:v.used,t:v.at}:v.nuevo&&hoy(v.start)?{u:0,t:v.start}:null;
-  if(!ini||now-ini.t<12e4)ini={u:n,t:now};
-  guardar({used:n,at:now,ini,h:{...v.hist,[key(now)]:[n,now]}});
+  // El primer valor del día también es con cuánto cerró ayer: corrige esa columna del gráfico
+  const ayer=sod(now)-1,cierre={};
+  if(!ini||now-ini.t<12e4){ini={u:n,t:now};if(ayer>=v.start)cierre[key(ayer)]=[n,ayer]}
+  guardar({used:n,at:now,ini,h:{...v.hist,...cierre,[key(now)]:[n,now]}});
 };
 $('menos').onclick=()=>usado(calc(st,Date.now()).used-1);
 $('mas').onclick=()=>usado(calc(st,Date.now()).used+1);
-$('usado').oninput=e=>{fallo(false);$('num').dataset.v=e.target.value||'0';$('dato').textContent='Se guarda al salir del campo o con Enter'};
+$('usado').oninput=e=>{tocado=true;fallo(false);$('num').dataset.v=e.target.value||'0';$('dato').textContent='Se guarda al salir del campo o con Enter'};
 $('usado').onfocus=e=>e.target.select();
-$('usado').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
-$('usado').onchange=e=>{const x=e.target.value.replace('%','').replace(',','.').trim(),n=Number(x);
-  if(x&&n>=0&&n<=100)usado(n);else{fallo(true);$('dato').textContent='Escribí un número entre 0 y 100'}};
+// Escribir y salir, o Enter, es una carga nueva aunque el número sea el mismo: actualiza la hora y el ritmo
+let tocado=false;
+$('usado').onkeydown=e=>{if(e.key==='Enter'){tocado=true;e.target.blur()}};
+function cargar(){
+  const x=$('usado').value.replace('%','').replace(',','.').trim(),n=Number(x);
+  if(x&&n>=0&&n<=100)usado(n);else{fallo(true);$('dato').textContent='Escribí un número entre 0 y 100'}
+}
 document.querySelector('.paso div').onclick=()=>$('usado').focus();
-$('usado').onblur=()=>setTimeout(()=>{const m=document.querySelector('.uso').classList.contains('mal'),t=$('dato').textContent;pintar();if(m)$('dato').textContent=t+'. Dejé el valor anterior.'});
+$('usado').onblur=()=>setTimeout(()=>{if(tocado){tocado=false;cargar()}const m=document.querySelector('.uso').classList.contains('mal'),t=$('dato').textContent;pintar();if(m)$('dato').textContent=t+'. Dejé el valor anterior.'});
 $('dias').onchange=e=>guardar({w:{[e.target.closest('li').dataset.k]:+e.target.value}});
 
 // Selector de fecha y hora
