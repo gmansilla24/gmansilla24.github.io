@@ -25,7 +25,7 @@
 --primary:light-dark(#6750a4,#d0bcff);--on-primary:light-dark(#fff,#381e72);--primary-c:light-dark(#eaddff,#4f378b);--on-primary-c:light-dark(#4f378b,#eaddff);
 --secondary-c:light-dark(#e8def8,#4a4458);--on-secondary-c:light-dark(#4a4458,#e8def8);--tertiary-c:light-dark(#ffd8e4,#633b48);--on-tertiary-c:light-dark(#633b48,#ffd8e4);
 --surface:light-dark(#fef7ff,#141218);--low:light-dark(#f7f2fa,#1d1b20);--cont:light-dark(#f3edf7,#211f26);--high:light-dark(#ece6f0,#2b2930);--highest:light-dark(#e6e0e9,#36343b);
---on:light-dark(#1d1b20,#e6e0e9);--on-v:light-dark(#49454f,#cac4d0);--outline:light-dark(#79747e,#938f99);--outline-v:light-dark(#cac4d0,#49454f);--error:light-dark(#b3261e,#f2b8b5)}
+--on:light-dark(#1d1b20,#e6e0e9);--on-v:light-dark(#49454f,#cac4d0);--outline:light-dark(#79747e,#938f99);--outline-v:light-dark(#cac4d0,#49454f);--error:light-dark(#b3261e,#f2b8b5);--resta:color-mix(in srgb,var(--primary) 38%,var(--cont))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--surface);color:var(--on);font:var(--body-l);font-optical-sizing:auto;-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -73,7 +73,7 @@ button:hover::after,.seg label:hover span::after{opacity:.08}button:active::afte
 <section class="top">
   <div class="card" id="hero"><p id="estado" aria-live="polite">&nbsp;</p><p id="detalle">&nbsp;</p></div>
   <div class="card uso">
-    <label for="usado">Límite semanal usado</label>
+    <label for="usado">Usado esta semana</label>
     <div class="paso"><button type="button" id="menos" aria-label="Restar 1%"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M230-450q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h500q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H230Z"/></svg></button><div><span class="num" id="num"><input id="usado" size="1" inputmode="decimal" autocomplete="off" aria-describedby="dato"></span><span>%</span></div><button type="button" id="mas" aria-label="Sumar 1%"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M450-450H230q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h220v-220q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v220h220q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H510v220q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63-8.5-8.62-8.5-21.37v-220Z"/></svg></button></div>
     <p id="dato">&nbsp;</p>
   </div>
@@ -81,7 +81,7 @@ button:hover::after,.seg label:hover span::after{opacity:.08}button:active::afte
 </div>
 
 <style>
-#graf{--resta:color-mix(in srgb,var(--primary) 38%,var(--cont));display:block;margin-top:20px;width:100%;height:clamp(240px,36vw,320px);overflow:visible}
+#graf{display:block;margin-top:20px;width:100%;height:clamp(240px,36vw,320px);overflow:visible}
 #graf text{font:var(--label-m);fill:var(--on-v)}
 #graf .n{fill:var(--on);font:var(--label-l)}#graf .h{fill:var(--primary);font:var(--label-l-e)}#graf .d{fill:var(--on-primary);font:var(--label-l-e)}
 @media(max-width:560px){#graf .n,#graf .h,#graf .d{font-size:13px}}
@@ -94,13 +94,10 @@ button:hover::after,.seg label:hover span::after{opacity:.08}button:active::afte
 .cifras dt{font:var(--label-l);color:var(--on-v)}
 .cifras dt+dd{font:var(--headline-m);color:var(--primary);margin:4px 0 2px}
 .cifras dt+dd+dd{font:var(--body-m);color:var(--on-v);margin:0}
-@media(min-width:600px) and (max-width:799px){.cifras{gap:16px}.cifras div{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:16px}.cifras .ic{grid-row:1/4;margin:0}}
-@media(min-width:800px){.cifras{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}}
+@media(min-width:600px){.cifras{gap:16px}.cifras div{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:16px}.cifras .ic{grid-row:1/4;margin:0}}
 </style>
 <dl class="cifras">
-  <div><dd class="ic"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M260-429v279q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63-8.5-8.62-8.5-21.37v-620q0-12.75 8.63-21.38Q217.25-800 230-800h289q10.5 0 18.75 6.5T548-776l14 62h208q12.75 0 21.38 8.62Q800-696.75 800-684v310q0 12.75-8.62 21.37Q782.75-344 770-344H568q-10.5 0-18.75-6T539-367l-14-62H260Z"/></svg></dd><dt>Límite de hoy</dt><dd id="c1"></dd><dd id="d1"></dd></div>
-  <div><dd class="ic"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M418-340q25 25 63 23.5t55-27.5l180-271q7-11-1.5-19.5T695-636L424-456q-26 18-28.5 54.5T418-340ZM192-160q-18 0-34-8.5T134-193q-26-48-40-100T80-399q0-83 31.5-156T197-682.5q54-54.5 126.5-86T478-800q83 0 156.5 31.5t128 86Q817-628 848.5-555T880-399q0 54-13 106.5T827-193q-9 16-25 24.5t-34 8.5H192Z"/></svg></dd><dt>Ritmo ideal ahora</dt><dd id="c2"></dd><dd id="d2"></dd></div>
-  <div><dd class="ic"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M690-160q-12.75 0-21.37-8.63Q660-177.25 660-190v-220q0-12.75 8.63-21.38Q677.25-440 690-440h80q12.75 0 21.38 8.62Q800-422.75 800-410v220q0 12.75-8.62 21.37Q782.75-160 770-160h-80Zm-250 0q-12.75 0-21.37-8.63Q410-177.25 410-190v-580q0-12.75 8.63-21.38Q427.25-800 440-800h80q12.75 0 21.38 8.62Q550-782.75 550-770v580q0 12.75-8.62 21.37Q532.75-160 520-160h-80Zm-250 0q-12.75 0-21.37-8.63Q160-177.25 160-190v-380q0-12.75 8.63-21.38Q177.25-600 190-600h80q12.75 0 21.38 8.62Q300-582.75 300-570v380q0 12.75-8.62 21.37Q282.75-160 270-160h-80Z"/></svg></dd><dt>Podés usar por día</dt><dd id="c3"></dd><dd id="d3"></dd></div>
+  <div><dd class="ic"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M690-160q-12.75 0-21.37-8.63Q660-177.25 660-190v-220q0-12.75 8.63-21.38Q677.25-440 690-440h80q12.75 0 21.38 8.62Q800-422.75 800-410v220q0 12.75-8.62 21.37Q782.75-160 770-160h-80Zm-250 0q-12.75 0-21.37-8.63Q410-177.25 410-190v-580q0-12.75 8.63-21.38Q427.25-800 440-800h80q12.75 0 21.38 8.62Q550-782.75 550-770v580q0 12.75-8.62 21.37Q532.75-160 520-160h-80Zm-250 0q-12.75 0-21.37-8.63Q160-177.25 160-190v-380q0-12.75 8.63-21.38Q177.25-600 190-600h80q12.75 0 21.38 8.62Q300-582.75 300-570v380q0 12.75-8.62 21.37Q282.75-160 270-160h-80Z"/></svg></dd><dt>Tu promedio diario</dt><dd id="c3"></dd><dd id="d3"></dd></div>
   <div><dd class="ic"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M513-492v-171q0-13-8.5-21.5T483-693q-13 0-21.5 8.5T453-663v183q0 6 2 11t6 10l144 149q9 10 22.5 9.5T650-310q9-9 9-22t-9-22L513-492ZM480-80q-82 0-155-31.5t-127.5-86Q143-252 111.5-325T80-480q0-82 31.5-155t86-127.5Q252-817 325-848.5T480-880q82 0 155 31.5t127.5 86Q817-708 848.5-635T880-480q0 82-31.5 155t-86 127.5Q708-143 635-111.5T480-80Z"/></svg></dd><dt>Se reinicia en</dt><dd id="c4"></dd><dd id="d4"></dd></div>
 </dl>
 
@@ -113,7 +110,8 @@ button:hover::after,.seg label:hover span::after{opacity:.08}button:active::afte
 .dat{text-align:right}.dat strong{display:block;font:var(--headline-m)}.dat span{display:block;font:var(--body-m);color:var(--on-v)}.tope strong{color:var(--primary)}
 .barra{grid-column:1/-1;height:8px;border-radius:4px;background:var(--highest);position:relative;overflow:hidden}
 .barra i{position:absolute;inset:0 auto 0 0;background:var(--outline-v);border-radius:4px}
-.barra i+i{background:var(--primary) padding-box;border:solid var(--cont);border-width:0 4px;border-radius:8px}
+#dias li:first-child .barra i:first-child{background:var(--primary)}
+#dias li .barra i+i{background:var(--resta) padding-box;border:solid var(--cont);border-width:0 4px;border-radius:8px}
 /* Botón segmentado: 40 de alto, 48 de zona táctil */
 .seg{grid-column:1/-1;display:flex;border:0;padding:0;margin:-4px 0}
 .seg label{flex:1;position:relative;cursor:pointer;padding:4px 0}.seg label+label{margin-left:-1px}
@@ -134,7 +132,7 @@ button:hover::after,.seg label:hover span::after{opacity:.08}button:active::afte
   <h2>Plan hasta el reinicio</h2><p>Marcá los días en los que lo vas a usar poco o nada y el resto se reparte solo. «Poco» cuenta como medio día.</p>
   <ol id="dias"></ol>
 </section>
-<section class="card"><h2>Tu semana</h2><p class="ley"><span style="--c:var(--primary)">Usado</span><span style="--c:color-mix(in srgb,var(--primary) 38%,var(--cont))">Para gastar</span><span style="--c:var(--highest)">Días anteriores</span></p><svg id="graf" role="img" aria-label="Límite de cada día"></svg></section>
+<section class="card"><h2>Tu semana</h2><p class="ley"><span style="--c:var(--primary)">Usado</span><span style="--c:var(--resta)">Para gastar</span><span style="--c:var(--highest)">Días anteriores</span></p><svg id="graf" role="img" aria-label="Límite de cada día"></svg></section>
 <section class="card reinicio">
   <div class="campo"><span class="et" id="etr">Próximo reinicio semanal</span><button type="button" id="reset" aria-haspopup="dialog" aria-labelledby="etr resetv"><span id="resetv"></span><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M180-80q-24 0-42-18t-18-42v-620q0-24 18-42t42-18h65v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q310-861.6 310-848v28h340v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q715-861.6 715-848v28h65q24 0 42 18t18 42v620q0 24-18 42t-42 18H180Zm0-60h600v-430H180v430Zm0-490h600v-130H180v130Zm0 0v-130 130Z"/></svg></button></div>
   <p id="guardado" role="status"></p>
@@ -193,7 +191,7 @@ try{const l=JSON.parse(localStorage.getItem(KEY));if(ok(l))st=l}catch(e){}
 function calc(st,now){
   let {used,at,reset}=st,nuevo=false;
   if(now>=reset){reset+=(Math.floor((now-reset)/W)+1)*W;used=0;at=reset-W;nuevo=true}
-  const start=reset-W,ideal=clamp((now-start)/W*100,0,100);
+  const start=reset-W;
   // Los días van de medianoche a medianoche. Cada día completo lleva 100/7; si no alcanza, cede primero
   // el día del reinicio, y si sobra se reparte entre todos. Hoy se mide desde el primer valor cargado hoy.
   const u0=st.ini&&!nuevo&&st.ini.t>=start&&key(st.ini.t)===key(now)?st.ini.u:used,dias=[];
@@ -210,27 +208,25 @@ function calc(st,now){
   if(used>meta&&dias.length>1)cuotas=[0,...repartir(dias.slice(1),100-used)];
   let c=used;
   dias.forEach((d,i)=>{d.de=c;c=i?c+cuotas[i]:Math.max(used,meta);d.hasta=c});
-  return{used,at,reset,nuevo,start,ideal,dias,meta,queda:meta-used};
+  const hist={};for(const[k,x]of Object.entries({...st.h,...(st.at&&{[key(st.at)]:[st.used,st.at]})}))if(x[1]>=start)hist[k]=x;
+  return{used,at,reset,nuevo,start,hist,dias,meta,queda:meta-used};
 }
 
 function pintar(){
   const now=Date.now(),v=calc(st,now),q=v.queda,hoy=v.dias[0],man=v.dias[1];
   const fin=man?'antes de la medianoche':'antes del reinicio, a las '+hora(v.reset),sig=man?man.hasta-man.de:0;
   const pasado=!v.nuevo&&(q<=-.05||v.used>=100);
-  $('estado').textContent=!st.t?'Cargá tu porcentaje':v.nuevo?'Empezó un ciclo nuevo':v.used>=100?'Llegaste al límite semanal':q>=.05?'Te queda '+p1(q)+' para hoy':q>-.05?(hoy.w?'Llegaste al límite de hoy':'Hoy no lo usás'):'Te pasaste '+p1(-q)+' del límite de hoy';
+  $('estado').textContent=!st.t?'Cargá tu porcentaje':v.nuevo?'Empezó un ciclo nuevo':v.used>=100?'Llegaste al límite semanal':q>=.05?'Hoy podés llegar a '+p1(v.meta):q>-.05?(hoy.w?'Llegaste al límite de hoy':'Hoy no lo usás'):'Te pasaste '+p1(-q)+' del límite de hoy';
   $('hero').dataset.e=pasado?'alto':'';
   $('detalle').textContent=!st.t?'Escribí el que muestra Gemini y revisá abajo la fecha del próximo reinicio.':v.nuevo?'Cargá el porcentaje que muestra Gemini.'
     :v.used>=100?'Se restablece el '+cuando(v.reset,now)+' a las '+hora(v.reset)+'.'
-    :q>=.05?'Podés llegar hasta '+p1(v.meta)+' '+fin+'.'
+    :q>=.05?'Te queda '+p1(q)+' para gastar '+fin+'.'
     :man?(pasado?'Se descuenta de los días que faltan. ':'')+'Mañana podés usar '+p1(sig)+'.':'';
   if(document.activeElement!==$('usado'))$('usado').value=v.used.toLocaleString('es-AR',{maximumFractionDigits:1});
   $('num').dataset.v=$('usado').value||'0';
   $('dato').textContent=!st.t?'Todavía sin cargar':v.nuevo?'Todavía sin cargar en este ciclo':'Cargado '+cuando(v.at,now)+' a las '+hora(v.at);
   $('resetv').textContent=largo[new Date(v.reset).getDay()]+' '+new Date(v.reset).getDate()+' '+meses[new Date(v.reset).getMonth()].slice(0,3)+', '+hora(v.reset);
-  $('c1').textContent=p1(v.meta);$('d1').textContent=man?'a la medianoche':'al reinicio';
-  $('c2').textContent=p1(v.ideal);$('d2').textContent='en vivo, '+hora(now);
-  $('d3').textContent=v.nuevo||!v.at?'hasta el reinicio':'tu promedio: '+p1(v.used/Math.max(1,(now-v.start)/D));
-  $('c3').textContent=p1(Math.min(100-v.used,(100-v.used)/((v.reset-now)/D)));
+  $('c3').textContent=p1(v.used/Math.max(1,(now-v.start)/D));$('d3').textContent='ideal: '+p1(100/7);
   const min=Math.ceil((v.reset-now)/6e4),dd=Math.floor(min/1440),hh=Math.floor(min%1440/60);
   $('c4').textContent=dd?dd+' d '+hh+' h':hh?hh+' h '+min%60+' min':min+' min';
   $('d4').textContent=corto[new Date(v.reset).getDay()]+' '+new Date(v.reset).getDate()+', '+hora(v.reset);
@@ -254,11 +250,11 @@ function filas(v,now){
 }
 
 // Una columna por día: gris lo anterior, violeta pleno lo usado, violeta claro lo que queda para gastar.
-// El número de arriba es el límite al cierre de ese día.
+// Arriba va el límite de cada día; en los días que pasaron, lo último que se cargó. Sin dato, gris y sin número.
 function dibujar(v,now){
   const g=$('graf'),w=g.clientWidth,h=g.clientHeight;if(!w)return;
   const ds=[];
-  for(let t=v.start;t<sod(now);){const b=manana(t);ds.push({a:t,tope:(b-v.start)/W*100,tipo:'antes'});t=b}
+  for(let t=v.start;t<sod(now);){const b=manana(t);ds.push({a:t,tope:(b-v.start)/W*100,real:v.hist[key(t)]?.[0],tipo:'antes'});t=b}
   v.dias.forEach((d,i)=>ds.push({a:d.a,de:d.de,tope:i?d.hasta:v.meta,tipo:i?'luego':'hoy'}));
   const paso=w/ds.length,ancho=Math.min(64,paso-(w<500?8:20)),T=28,B=h-48,Y=p=>B-(B-T)*p/100,R=Math.min(8,ancho/4),u=w<500?'':'%';
   const n1=x=>x.toLocaleString('es-AR',{maximumFractionDigits:1})+u;
@@ -266,11 +262,11 @@ function dibujar(v,now){
   let s=`<line x1="0" x2="${w}" y1="${B+1}" y2="${B+1}" stroke="var(--outline-v)"/>`;
   ds.forEach((d,i)=>{
     const c=paso*i+paso/2,x=c-ancho/2,f=new Date(d.a),hoy=d.tipo==='hoy',mas=hoy&&v.used>d.tope+.05;
-    if(d.tipo==='antes')s+=barra(x,0,d.tope,'var(--highest)');
+    if(d.tipo==='antes')s+=d.real==null?barra(x,0,d.tope,'var(--highest)'):barra(x,0,d.real,'var(--primary)');
     else if(hoy)s+=barra(x,0,Math.min(v.used,d.tope),'var(--primary)')+(mas?barra(x,d.tope,v.used,'var(--error)'):barra(x,v.used,d.tope,'var(--resta)'));
     else s+=barra(x,0,d.de,'var(--highest)')+barra(x,d.de,d.tope,'var(--resta)');
-    const alto=mas?v.used:d.tope;
-    s+=`<text x="${c}" y="${Y(alto)-8}" text-anchor="middle" class="${hoy?'h':d.tipo==='antes'?'':'n'}">${n1(d.tope)}</text>`;
+    const alto=mas?v.used:d.real??d.tope;
+    if(d.tipo!=='antes'||d.real!=null)s+=`<text x="${c}" y="${Y(alto)-8}" text-anchor="middle" class="${hoy?'h':d.tipo==='antes'?'':'n'}">${n1(d.real??d.tope)}</text>`;
     if(hoy&&B-Y(Math.min(v.used,d.tope))>28)s+=`<text x="${c}" y="${Y(Math.min(v.used,d.tope))+19}" text-anchor="middle" class="d">${n1(v.used)}</text>`;
     s+=`<text x="${c}" y="${B+21}" text-anchor="middle" class="${hoy?'h':''}">${hoy?'hoy':corto[f.getDay()]}</text><text x="${c}" y="${B+39}" text-anchor="middle" class="${hoy?'h':''}">${f.getDate()}</text>`;
   });
@@ -283,7 +279,7 @@ function guardar(cambio){
   if(v.nuevo)delete w[key(v.start)];
   Object.assign(w,cambio.w);
   for(const k in w)if(k<key(now)||w[k]===1)delete w[k];
-  st={used:v.used,at:v.at,reset:v.reset,...(st.ini&&{ini:st.ini}),...cambio,w,t:now};
+  st={used:v.used,at:v.at,reset:v.reset,...(st.ini&&{ini:st.ini}),h:v.hist,...cambio,w,t:now};
   let ok=true;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){ok=false}
   $('guardado').textContent=ok?'':'Este navegador no deja guardar datos: al cerrar la página se pierden.';
   pintar();
@@ -295,7 +291,7 @@ const usado=n=>{
   // Primer valor del día; si se corrige dentro de los 2 minutos, vale la corrección
   let ini=st.ini&&hoy(st.ini.t)?st.ini:!v.nuevo&&hoy(v.at)?{u:v.used,t:v.at}:v.nuevo&&hoy(v.start)?{u:0,t:v.start}:null;
   if(!ini||now-ini.t<12e4)ini={u:n,t:now};
-  guardar({used:n,at:now,ini});
+  guardar({used:n,at:now,ini,h:{...v.hist,[key(now)]:[n,now]}});
 };
 $('menos').onclick=()=>usado(calc(st,Date.now()).used-1);
 $('mas').onclick=()=>usado(calc(st,Date.now()).used+1);
