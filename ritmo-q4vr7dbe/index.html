@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<title>Ritmo de Gemini</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#fef7ff" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#141218" media="(prefers-color-scheme:dark)">
+<meta name="apple-mobile-web-app-title" content="Ritmo">
+<link rel="icon" href="icono.png"><link rel="apple-touch-icon" href="icono.png">
+<style>
+/* Google Sans Flex, licencia OFL (LICENSE-GoogleSansFlex.txt): peso y tamaño óptico variables */
+@font-face{font-family:"Google Sans Flex";font-weight:1 1000;font-display:swap;src:url(google-sans-flex.woff2) format("woff2")}
+/* Escala tipográfica de Material 3: tamaño/interlineado. Display, headline y title en su versión enfatizada */
+:root{--f:"Google Sans Flex","Google Sans",Roboto,system-ui,sans-serif;
+--display-l:500 57px/64px var(--f);--display-m:500 45px/52px var(--f);--display-s:500 36px/44px var(--f);
+--headline-l:500 32px/40px var(--f);--headline-m:500 28px/36px var(--f);--headline-s:500 24px/32px var(--f);
+--title-l:500 22px/28px var(--f);--title-m:600 16px/24px var(--f);
+--body-l:400 16px/24px var(--f);--body-m:400 14px/20px var(--f);--body-s:400 12px/16px var(--f);
+--label-l:500 14px/20px var(--f);--label-l-e:700 14px/20px var(--f);--label-m:500 12px/16px var(--f)}
+/* Roles de color de Material 3 (esquema base) */
+:root{color-scheme:light dark;
+--primary:light-dark(#6750a4,#d0bcff);--on-primary:light-dark(#fff,#381e72);--primary-c:light-dark(#eaddff,#4f378b);--on-primary-c:light-dark(#4f378b,#eaddff);
+--secondary-c:light-dark(#e8def8,#4a4458);--on-secondary-c:light-dark(#4a4458,#e8def8);--tertiary-c:light-dark(#ffd8e4,#633b48);--on-tertiary-c:light-dark(#633b48,#ffd8e4);
+--surface:light-dark(#fef7ff,#141218);--low:light-dark(#f7f2fa,#1d1b20);--cont:light-dark(#f3edf7,#211f26);--high:light-dark(#ece6f0,#2b2930);--highest:light-dark(#e6e0e9,#36343b);
+--on:light-dark(#1d1b20,#e6e0e9);--on-v:light-dark(#49454f,#cac4d0);--outline:light-dark(#79747e,#938f99);--outline-v:light-dark(#cac4d0,#49454f);--error:light-dark(#b3261e,#f2b8b5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--surface);color:var(--on);font:var(--body-l);font-optical-sizing:auto;-webkit-font-smoothing:antialiased;overflow-x:clip}
+/* Espaciado en grilla de 4 y 8: márgenes 16 o 24, 12 o 16 entre tarjetas, 20 o 24 adentro */
+main{max-width:1040px;margin:auto;padding:0 16px 32px;display:grid;gap:12px}
+h1,h2,p,dl,dd,ol{margin:0;padding:0}h1{font:var(--title-l);padding:18px 0}h2{font:var(--headline-s)}
+button,input{font:inherit;color:inherit}
+.card{background:var(--cont);border-radius:20px;padding:20px}
+:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+@media(min-width:600px){main{padding-inline:24px;gap:16px}.card{padding:24px}}
+/* Capas de estado y onda */
+button,.seg span{position:relative;overflow:hidden}
+button::after,.seg span::after{content:"";position:absolute;inset:0;background:currentColor;opacity:0;transition:opacity .15s;pointer-events:none}
+button:hover::after,.seg label:hover span::after{opacity:.08}button:active::after{opacity:.1}
+.onda{position:absolute;border-radius:50%;background:currentColor;opacity:.12;transform:scale(0);animation:onda .5s cubic-bezier(.2,0,0,1) forwards;pointer-events:none}
+@keyframes onda{70%{opacity:.12}to{transform:scale(1);opacity:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<style>
+.top{display:grid;gap:12px}
+#hero{background:var(--primary-c);color:var(--on-primary-c);transition:background .3s;display:flex;flex-direction:column;justify-content:center}
+#hero[data-e=alto]{background:var(--tertiary-c);color:var(--on-tertiary-c)}
+#estado{font:var(--headline-m);margin-bottom:8px;text-wrap:balance}
+#detalle{max-width:52ch}
+.uso{text-align:center}
+.uso label{font:var(--label-l);color:var(--on-v)}
+.paso{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:340px;margin:16px auto}
+.paso button{width:56px;height:56px;flex:none;border:0;border-radius:16px;background:var(--secondary-c);color:var(--on-secondary-c);cursor:pointer;display:grid;place-items:center;transition:border-radius .2s}
+.paso button:active{border-radius:12px}
+.paso svg{width:24px;height:24px;fill:currentColor}
+.paso div{flex:1;height:56px;display:flex;align-items:center;justify-content:center;font:var(--display-s);border:1px solid var(--outline);border-radius:16px;padding:0 4px;cursor:text}
+.paso div:hover{border-color:var(--on)}
+.num{flex:none;display:inline-block;position:relative}.num::after{content:attr(data-v);visibility:hidden;white-space:pre}
+.paso div:focus-within{border-color:var(--primary);box-shadow:inset 0 0 0 1px var(--primary)}
+.uso.mal .paso div{border-color:var(--error);box-shadow:inset 0 0 0 1px var(--error)}.uso.mal #dato{color:var(--error)}
+#usado{caret-color:var(--primary);position:absolute;inset:0;width:100%;height:44px;border:0;background:none;text-align:right;padding:0;font:inherit}#usado:focus{outline:0}
+#dato{font:var(--body-m);color:var(--on-v)}
+@media(min-width:720px){.top{grid-template-columns:minmax(0,1fr) 344px;gap:16px}#estado{font:var(--headline-l)}}
+</style>
+<div>
+<h1>Ritmo de Gemini</h1>
+<section class="top">
+  <div class="card" id="hero"><p id="estado" aria-live="polite">&nbsp;</p><p id="detalle">&nbsp;</p></div>
+  <div class="card uso">
+    <label for="usado">Límite semanal usado</label>
+    <div class="paso"><button type="button" id="menos" aria-label="Restar 1%"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M230-450q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h500q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H230Z"/></svg></button><div><span class="num" id="num"><input id="usado" size="1" inputmode="decimal" autocomplete="off" aria-describedby="dato"></span><span>%</span></div><button type="button" id="mas" aria-label="Sumar 1%"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M450-450H230q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h220v-220q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v220h220q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H510v220q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63-8.5-8.62-8.5-21.37v-220Z"/></svg></button></div>
+    <p id="dato">&nbsp;</p>
+  </div>
+</section>
+</div>
+
+<style>
+#graf{display:block;margin-top:20px;width:100%;height:clamp(240px,40vw,360px);overflow:visible}
+#graf text{font:var(--label-m);fill:var(--on-v)}
+#graf .n{fill:var(--on);font:var(--label-l-e)}
+.cifras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cifras div{background:var(--cont);border-radius:20px;padding:20px}
+.cifras .ic{width:40px;height:40px;border-radius:12px;background:var(--secondary-c);color:var(--on-secondary-c);display:grid;place-items:center;margin-bottom:16px}
+.cifras svg{width:24px;height:24px;fill:currentColor}
+.cifras dt{font:var(--label-l);color:var(--on-v)}
+.cifras dt+dd{font:var(--headline-m);color:var(--primary);margin:4px 0 2px}
+.cifras dt+dd+dd{font:var(--body-m);color:var(--on-v);margin:0}
+@media(min-width:600px) and (max-width:799px){.cifras{gap:16px}.cifras div{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:16px}.cifras .ic{grid-row:1/4;margin:0}}
+@media(min-width:800px){.cifras{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}}
+</style>
+<dl class="cifras">
+  <div><dd class="ic"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M260-429v279q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63-8.5-8.62-8.5-21.37v-620q0-12.75 8.63-21.38Q217.25-800 230-800h289q10.5 0 18.75 6.5T548-776l14 62h208q12.75 0 21.38 8.62Q800-696.75 800-684v310q0 12.75-8.62 21.37Q782.75-344 770-344H568q-10.5 0-18.75-6T539-367l-14-62H260Z"/></svg></dd><dt>Límite de hoy</dt><dd id="c1"></dd><dd id="d1"></dd></div>
+  <div><dd class="ic"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M418-340q25 25 63 23.5t55-27.5l180-271q7-11-1.5-19.5T695-636L424-456q-26 18-28.5 54.5T418-340ZM192-160q-18 0-34-8.5T134-193q-26-48-40-100T80-399q0-83 31.5-156T197-682.5q54-54.5 126.5-86T478-800q83 0 156.5 31.5t128 86Q817-628 848.5-555T880-399q0 54-13 106.5T827-193q-9 16-25 24.5t-34 8.5H192Z"/></svg></dd><dt>Ritmo ideal ahora</dt><dd id="c2"></dd><dd id="d2"></dd></div>
+  <div><dd class="ic"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M690-160q-12.75 0-21.37-8.63Q660-177.25 660-190v-220q0-12.75 8.63-21.38Q677.25-440 690-440h80q12.75 0 21.38 8.62Q800-422.75 800-410v220q0 12.75-8.62 21.37Q782.75-160 770-160h-80Zm-250 0q-12.75 0-21.37-8.63Q410-177.25 410-190v-580q0-12.75 8.63-21.38Q427.25-800 440-800h80q12.75 0 21.38 8.62Q550-782.75 550-770v580q0 12.75-8.62 21.37Q532.75-160 520-160h-80Zm-250 0q-12.75 0-21.37-8.63Q160-177.25 160-190v-380q0-12.75 8.63-21.38Q177.25-600 190-600h80q12.75 0 21.38 8.62Q300-582.75 300-570v380q0 12.75-8.62 21.37Q282.75-160 270-160h-80Z"/></svg></dd><dt>Promedio por día</dt><dd id="c3"></dd><dd>hasta el reinicio</dd></div>
+  <div><dd class="ic"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M513-492v-171q0-13-8.5-21.5T483-693q-13 0-21.5 8.5T453-663v183q0 6 2 11t6 10l144 149q9 10 22.5 9.5T650-310q9-9 9-22t-9-22L513-492ZM480-80q-82 0-155-31.5t-127.5-86Q143-252 111.5-325T80-480q0-82 31.5-155t86-127.5Q252-817 325-848.5T480-880q82 0 155 31.5t127.5 86Q817-708 848.5-635T880-480q0 82-31.5 155t-86 127.5Q708-143 635-111.5T480-80Z"/></svg></dd><dt>Se reinicia en</dt><dd id="c4"></dd><dd id="d4"></dd></div>
+</dl>
+
+<style>
+.plan p{color:var(--on-v);max-width:60ch;margin:8px 0 12px;font:var(--body-m)}
+#dias{list-style:none}
+#dias li{display:grid;grid-template-columns:minmax(0,1fr) 80px 80px;gap:16px 12px;align-items:center;padding:20px 0}
+#dias li+li{border-top:1px solid var(--outline-v)}#dias li:last-child{padding-bottom:0}
+#dias b{font:var(--title-m);display:block}#dias small:empty{display:none}#dias small{font:var(--body-m);color:var(--on-v);display:block}
+.dat{text-align:right}.dat strong{display:block;font:var(--headline-m)}.dat span{display:block;font:var(--body-m);color:var(--on-v)}.tope strong{color:var(--primary)}
+.barra{grid-column:1/-1;height:8px;border-radius:4px;background:var(--highest);position:relative;overflow:hidden}
+.barra i{position:absolute;inset:0 auto 0 0;background:var(--outline-v);border-radius:4px}
+.barra i+i{background:var(--primary) padding-box;border:solid var(--cont);border-width:0 4px;border-radius:8px}
+/* Botón segmentado: 40 de alto, 48 de zona táctil */
+.seg{grid-column:1/-1;display:flex;border:0;padding:0;margin:-4px 0}
+.seg label{flex:1;position:relative;cursor:pointer;padding:4px 0}.seg label+label{margin-left:-1px}
+.seg input{position:absolute;inset:0;z-index:1;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;justify-content:center;gap:8px;height:40px;border:1px solid var(--outline);color:var(--on);font:var(--label-l);transition:background .2s}
+.seg label:first-child span{border-radius:20px 0 0 20px}.seg label:last-child span{border-radius:0 20px 20px 0}
+.seg svg{display:none;width:18px;height:18px;fill:currentColor;flex:none}
+.seg input:checked+span{background:var(--secondary-c);color:var(--on-secondary-c)}.seg input:checked+span svg{display:block}
+.seg input:focus-visible+span{outline:3px solid var(--primary);outline-offset:2px}
+@media(min-width:720px){#dias li{grid-template-columns:minmax(0,1fr) 80px 80px 288px;column-gap:24px}.seg{grid-area:1/4}.barra{grid-row:2}}
+.campo{position:relative;max-width:360px;margin-top:8px}
+.campo span.et{position:absolute;z-index:1;left:16px;top:-8px;padding:0 4px;background:var(--cont);font:var(--body-s);color:var(--on-v)}
+#reset{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;height:56px;padding:0 16px 0 20px;border:1px solid var(--outline);border-radius:16px;background:none;font:var(--body-l);text-align:left;cursor:pointer}
+#reset svg{width:24px;height:24px;fill:var(--on-v);flex:none}
+.reinicio p{font:var(--body-m);color:var(--on-v);margin-top:16px;max-width:60ch}.reinicio p:empty{display:none}
+</style>
+<section class="card plan">
+  <h2>Plan hasta el reinicio</h2><p>Marcá los días en los que lo vas a usar poco o nada y el resto se reparte solo. «Poco» cuenta como medio día.</p>
+  <ol id="dias"></ol>
+</section>
+<section class="card"><h2>Uso de la semana</h2><svg id="graf" role="img" aria-label="Uso de la semana comparado con el ritmo ideal"></svg></section>
+<section class="card reinicio">
+  <div class="campo"><span class="et" id="etr">Próximo reinicio semanal</span><button type="button" id="reset" aria-haspopup="dialog" aria-labelledby="etr resetv"><span id="resetv"></span><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M180-80q-24 0-42-18t-18-42v-620q0-24 18-42t42-18h65v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q310-861.6 310-848v28h340v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q715-861.6 715-848v28h65q24 0 42 18t18 42v620q0 24-18 42t-42 18H180Zm0-60h600v-430H180v430Zm0-490h600v-130H180v130Zm0 0v-130 130Z"/></svg></button></div>
+  <p id="guardado" role="status"></p>
+</section>
+</main>
+
+<style>
+dialog{width:min(360px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;border:0;padding:0;border-radius:28px;background:var(--high);color:var(--on);box-shadow:0 4px 8px 3px #00000026,0 1px 3px #0000004d}
+dialog::backdrop{background:#00000052}
+.dh{padding:16px 24px 12px;border-bottom:1px solid var(--outline-v)}
+.dh p:first-child{font:var(--label-l);color:var(--on-v);margin-bottom:16px}.dh p+p{font:var(--headline-l)}
+.mes{display:flex;align-items:center;padding:4px 12px 0 24px}.mes b{flex:1;font:var(--label-l);color:var(--on-v)}
+.ib{width:48px;height:48px;border:0;border-radius:24px;background:none;color:var(--on-v);display:grid;place-items:center;cursor:pointer}.ib svg{width:24px;height:24px;fill:currentColor}
+.ib:disabled{opacity:.38;cursor:default}
+.sem,#cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding:0 12px;justify-items:center}
+.sem span{height:40px;display:grid;place-items:center;font:var(--body-l)}
+#cal button{width:40px;height:40px;border:0;border-radius:20px;background:none;font:var(--body-l);cursor:pointer;padding:0}
+#cal .hoy{box-shadow:inset 0 0 0 1px var(--primary);color:var(--primary)}
+#cal button:disabled{opacity:.38;cursor:default}#cal button:disabled::after{display:none}
+#cal [aria-pressed=true]{background:var(--primary);color:var(--on-primary)}
+.hs{display:grid;grid-template-columns:96px 24px 96px;justify-content:center;padding:16px 24px 0;text-align:center}
+.hs input{width:96px;height:72px;border:0;border-radius:8px;background:var(--highest);text-align:center;font:var(--display-m);padding:0}
+.hs input:focus{outline:2px solid var(--primary);outline-offset:-2px;background:var(--primary-c);color:var(--on-primary-c)}
+.hs b{font:var(--display-l);line-height:68px}.hs label{font:var(--body-s);color:var(--on-v);margin-top:7px}
+#error{font:var(--body-s);color:var(--error);text-align:center;padding:8px 24px 0}#error:empty{display:none}
+.acc{display:flex;justify-content:flex-end;gap:8px;padding:16px 12px 12px}
+.acc button{height:40px;padding:0 16px;border:0;border-radius:20px;background:none;color:var(--primary);font:var(--label-l);cursor:pointer}
+</style>
+<dialog id="dlg" aria-labelledby="dt">
+  <div class="dh"><p id="dt">Próximo reinicio semanal</p><p id="dsel"></p></div>
+  <div class="mes"><b id="dmes" aria-live="polite"></b><button type="button" class="ib" id="ant" aria-label="Mes anterior"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="m406-481 177 177q9 9 8.5 21t-9.5 21q-9 9-21.5 9t-21.5-9L341-460q-5-5-7-10t-2-11q0-6 2-11t7-10l199-199q9-9 21.5-9t21.5 9q9 9 9 21.5t-9 21.5L406-481Z"/></svg></button><button type="button" class="ib" id="sig" aria-label="Mes siguiente"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M530-481 353-658q-9-9-8.5-21t9.5-21q9-9 21.5-9t21.5 9l198 198q5 5 7 10t2 11q0 6-2 11t-7 10L396-261q-9 9-21 8.5t-21-9.5q-9-9-9-21.5t9-21.5l176-176Z"/></svg></button></div>
+  <div class="sem" aria-hidden="true"><span>D</span><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span></div>
+  <div id="cal"></div>
+  <div class="hs"><input id="dh" inputmode="numeric" maxlength="2" autocomplete="off"><b>:</b><input id="dm" inputmode="numeric" maxlength="2" autocomplete="off"><label for="dh">Hora</label><i></i><label for="dm">Minutos</label></div>
+  <p id="error" role="alert"></p>
+  <div class="acc"><button type="button" id="dno">Cancelar</button><button type="button" id="dsi">Aceptar</button></div>
+</dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i),H=36e5,D=24*H,W=7*D,KEY='ritmo-gemini';
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const p1=x=>x.toLocaleString('es-AR',{maximumFractionDigits:1})+'%';
+const pad=n=>String(n).padStart(2,'0');
+const key=t=>{const d=new Date(t);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const hora=t=>{const d=new Date(t);return pad(d.getHours())+':'+pad(d.getMinutes())};
+const sod=t=>new Date(t).setHours(0,0,0,0);
+const manana=t=>{const d=new Date(sod(t));d.setDate(d.getDate()+1);return +d};
+const corto=['dom','lun','mar','mié','jue','vie','sáb'],meses='enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split(' '),largo=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+const cuando=(t,now)=>key(t)===key(now)?'hoy':key(t)===key(sod(now)-H)?'ayer':corto[new Date(t).getDay()]+' '+new Date(t).getDate();
+
+let st={used:0,at:0,reset:+new Date('2026-12-22T12:58:00-03:00'),w:{},t:0};
+const ok=s=>s&&[s.used,s.at,s.reset,s.t].every(Number.isFinite)&&s.w&&typeof s.w==='object';
+try{const l=JSON.parse(localStorage.getItem(KEY));if(ok(l))st=l}catch(e){}
+
+function calc(st,now){
+  let {used,at,reset}=st,nuevo=false;
+  if(now>=reset){reset+=(Math.floor((now-reset)/W)+1)*W;used=0;at=reset-W;nuevo=true}
+  const start=reset-W,ideal=clamp((now-start)/W*100,0,100);
+  // Los días van de medianoche a medianoche. Cada día completo lleva 100/7; si no alcanza, cede primero
+  // el día del reinicio, y si sobra se reparte entre todos. Hoy se mide desde el primer valor cargado hoy.
+  const u0=st.ini&&!nuevo&&st.ini.t>=start&&key(st.ini.t)===key(now)?st.ini.u:used,dias=[];
+  for(let t=Math.max(sod(now),start);t<reset;){const b=Math.min(manana(t),reset),k=key(t);dias.push({a:t,b,k,w:nuevo&&k===key(start)?1:st.w[k]??1});t=b}
+  const repartir=(ds,resto)=>{
+    const p=ds.map(d=>100/7*(d.b-d.a)/D*d.w),T=p.reduce((x,y)=>x+y,0),f=p.length-1;
+    if(!T)return p;
+    if(resto>=T||!f)return p.map(x=>x*resto/T);
+    const u=Math.max(0,p[f]-(T-resto)),o=T-p[f];
+    return p.map((x,i)=>i===f?(o?u:resto):o?x*(resto-u)/o:0);
+  };
+  let cuotas=repartir(dias,100-u0);
+  const meta=u0+cuotas[0];
+  if(used>meta&&dias.length>1)cuotas=[0,...repartir(dias.slice(1),100-used)];
+  let c=used;
+  dias.forEach((d,i)=>{d.de=c;c=i?c+cuotas[i]:Math.max(used,meta);d.hasta=c});
+  return{used,at,reset,nuevo,start,ideal,dias,meta,queda:meta-used};
+}
+
+function pintar(){
+  const now=Date.now(),v=calc(st,now),q=v.queda,hoy=v.dias[0],man=v.dias[1];
+  const fin=man?'antes de la medianoche':'antes del reinicio, a las '+hora(v.reset),sig=man?man.hasta-man.de:0;
+  const pasado=!v.nuevo&&(q<=-.05||v.used>=100);
+  $('estado').textContent=!st.t?'Cargá tu porcentaje':v.nuevo?'Empezó un ciclo nuevo':v.used>=100?'Llegaste al límite semanal':q>=.05?'Te queda '+p1(q)+' para hoy':q>-.05?(hoy.w?'Llegaste al límite de hoy':'Hoy no lo usás'):'Te pasaste '+p1(-q)+' del límite de hoy';
+  $('hero').dataset.e=pasado?'alto':'';
+  $('detalle').textContent=!st.t?'Escribí el que muestra Gemini y revisá abajo la fecha del próximo reinicio.':v.nuevo?'Cargá el porcentaje que muestra Gemini.'
+    :v.used>=100?'Se restablece el '+cuando(v.reset,now)+' a las '+hora(v.reset)+'.'
+    :q>=.05?'Podés llegar hasta '+p1(v.meta)+' '+fin+'.'
+    :man?(pasado?'Se descuenta de los días que faltan. ':'')+'Mañana podés usar '+p1(sig)+'.':'';
+  if(document.activeElement!==$('usado'))$('usado').value=v.used.toLocaleString('es-AR',{maximumFractionDigits:1});
+  $('num').dataset.v=$('usado').value||'0';
+  $('dato').textContent=!st.t?'Todavía sin cargar':v.nuevo?'Todavía sin cargar en este ciclo':'Cargado '+cuando(v.at,now)+' a las '+hora(v.at);
+  $('resetv').textContent=largo[new Date(v.reset).getDay()]+' '+new Date(v.reset).getDate()+' '+meses[new Date(v.reset).getMonth()].slice(0,3)+', '+hora(v.reset);
+  $('c1').textContent=p1(v.meta);$('d1').textContent=man?'a la medianoche':'al reinicio';
+  $('c2').textContent=p1(v.ideal);$('d2').textContent='en vivo, '+hora(now);
+  $('c3').textContent=p1(Math.min(100-v.used,(100-v.used)/((v.reset-now)/D)));
+  const min=Math.ceil((v.reset-now)/6e4),dd=Math.floor(min/1440),hh=Math.floor(min%1440/60);
+  $('c4').textContent=dd?dd+' d '+hh+' h':hh?hh+' h '+min%60+' min':min+' min';
+  $('d4').textContent=corto[new Date(v.reset).getDay()]+' '+new Date(v.reset).getDate()+', '+hora(v.reset);
+  filas(v,now);dibujar(v,now);
+}
+
+let firma='';
+function filas(v,now){
+  const f=v.dias.map(d=>d.k).join();
+  if(f!==firma){firma=f;
+    $('dias').innerHTML=v.dias.map(d=>`<li data-k="${d.k}"><div><b></b><small></small></div><div class="dat gasto"><strong></strong><span>para gastar</span></div><div class="dat tope"><strong></strong><span>tu límite</span></div><div class="barra"><i></i><i></i></div><fieldset class="seg" aria-label="Uso previsto">${[[1,'Normal'],[.5,'Poco'],[0,'Nada']].map(([w,n])=>`<label><input type="radio" name="w${d.k}" id="w${d.k}-${w*2}" value="${w}"><span><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="m378-332 363-363q9-9 21.5-9t21.5 9q9 9 9 21.5t-9 21.5L399-267q-9 9-21 9t-21-9L175-449q-9-9-8.5-21.5T176-492q9-9 21.5-9t21.5 9l159 160Z"/></svg>${n}</span></label>`).join('')}</fieldset></li>`).join('');
+  }
+  v.dias.forEach((d,i)=>{
+    const li=$('dias').children[i],x=new Date(d.a),ult=i===v.dias.length-1,[b1,b2]=li.querySelectorAll('.barra i');
+    li.querySelector('b').textContent=largo[x.getDay()]+' '+x.getDate();
+    li.querySelector('small').textContent=[i?'':'Hoy',ult?(i?'Hasta':'hasta')+' las '+hora(d.b):''].filter(Boolean).join(', ');
+    li.querySelector('.gasto strong').textContent=p1(d.hasta-d.de);li.querySelector('.tope strong').textContent=p1(i?d.hasta:v.meta);
+    b1.style.width=d.de+'%';b2.hidden=d.hasta-d.de<.05;b2.style.left=`min(${d.de}%,100% - 14px)`;b2.style.width=`max(${d.hasta-d.de}%,14px)`;
+    li.querySelector(`input[value="${d.w}"]`).checked=true;
+  });
+}
+
+function dibujar(v,now){
+  const g=$('graf'),w=g.clientWidth,h=g.clientHeight;if(!w)return;
+  const L=2,R=w-8,T=28,B=h-26,X=t=>L+(R-L)*(t-v.start)/W,Y=p=>B-(B-T)*p/100;
+  g.setAttribute('viewBox',`0 0 ${w} ${h}`);
+  let s='';
+  for(let t=v.start;t<v.reset;){const b=Math.min(manana(t),v.reset),hoy=key(t)===key(now);
+    if(t>v.start)s+=`<line x1="${X(t)}" x2="${X(t)}" y1="${T}" y2="${B}" stroke="var(--highest)"/>`;
+    if(X(b)-X(t)>22)s+=`<text x="${(X(t)+X(b))/2}" y="${B+19}" text-anchor="middle"${hoy?' class="n"':''}>${hoy?'hoy':corto[new Date(t).getDay()]}</text>`;
+    t=b}
+  s+=`<line x1="${L}" x2="${R}" y1="${T}" y2="${T}" stroke="var(--outline-v)"/><text x="${L}" y="${T-9}">Límite 100%</text>`;
+  s+=`<rect x="${L}" y="${Y(v.used)}" width="${Math.max(0,X(now)-L)}" height="${B-Y(v.used)}" fill="var(--primary)" opacity=".2"/><line x1="${L}" x2="${X(now)}" y1="${Y(v.used)}" y2="${Y(v.used)}" stroke="var(--primary)" stroke-width="2"/>`;
+  s+=`<line x1="${L}" x2="${R}" y1="${B}" y2="${T}" stroke="var(--outline)" stroke-width="2" stroke-dasharray="3 5"/>`;
+  s+=`<text x="${X(v.start+W*.74)+10}" y="${Y(74)+20}">Ritmo ideal</text>`;
+  if(X(now)>110)s+=`<text class="n" x="${L+8}" y="${Y(v.used)-9}">${p1(v.used)} usado</text>`;
+  const pts=[[X(now),Y(v.used)],...v.dias.map(d=>[X(d.b),Y(d.hasta)])];
+  if(v.used<100)s+=`<polyline points="${pts.join(' ')}" fill="none" stroke="var(--primary)" stroke-width="3" stroke-linejoin="round"/>`+v.dias.map((d,i)=>`<circle cx="${pts[i+1][0]}" cy="${pts[i+1][1]}" r="4.5" fill="var(--primary)"/><text class="n" ${d.b<v.reset&&pts[i+1][1]-9<T+13?`x="${pts[i+1][0]+5}" y="${pts[i+1][1]+19}"`:`x="${pts[i+1][0]-7}" y="${pts[i+1][1]-9}" text-anchor="end"`}>${d.hasta>99.5&&d.b<v.reset?'':Math.round(d.hasta)}</text>`).join('');
+  s+=`<circle cx="${X(now)}" cy="${Y(v.used)}" r="8" fill="var(--cont)" stroke="var(--primary)" stroke-width="3"/>`;
+  g.innerHTML=s;
+}
+
+function guardar(cambio){
+  const now=Date.now(),v=calc(st,now),w={...st.w};
+  if(v.nuevo)delete w[key(v.start)];
+  Object.assign(w,cambio.w);
+  for(const k in w)if(k<key(now)||w[k]===1)delete w[k];
+  st={used:v.used,at:v.at,reset:v.reset,...(st.ini&&{ini:st.ini}),...cambio,w,t:now};
+  let ok=true;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){ok=false}
+  $('guardado').textContent=ok?'':'Este navegador no deja guardar datos: al cerrar la página se pierden.';
+  pintar();
+}
+const fallo=x=>document.querySelector('.uso').classList.toggle('mal',x);
+const usado=n=>{
+  fallo(false);n=clamp(Math.round(n*10)/10,0,100);
+  const now=Date.now(),v=calc(st,now),hoy=t=>key(t)===key(now)&&t>=v.start;
+  // Primer valor del día; si se corrige dentro de los 2 minutos, vale la corrección
+  let ini=st.ini&&hoy(st.ini.t)?st.ini:!v.nuevo&&hoy(v.at)?{u:v.used,t:v.at}:v.nuevo&&hoy(v.start)?{u:0,t:v.start}:null;
+  if(!ini||now-ini.t<12e4)ini={u:n,t:now};
+  guardar({used:n,at:now,ini});
+};
+$('menos').onclick=()=>usado(calc(st,Date.now()).used-1);
+$('mas').onclick=()=>usado(calc(st,Date.now()).used+1);
+$('usado').oninput=e=>{fallo(false);$('num').dataset.v=e.target.value||'0';$('dato').textContent='Se guarda al salir del campo o con Enter'};
+$('usado').onfocus=e=>e.target.select();
+$('usado').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
+$('usado').onchange=e=>{const x=e.target.value.replace('%','').replace(',','.').trim(),n=Number(x);
+  if(x&&n>=0&&n<=100)usado(n);else{fallo(true);$('dato').textContent='Escribí un número entre 0 y 100'}};
+document.querySelector('.paso div').onclick=()=>$('usado').focus();
+$('usado').onblur=()=>setTimeout(()=>{const m=document.querySelector('.uso').classList.contains('mal'),t=$('dato').textContent;pintar();if(m)$('dato').textContent=t+'. Dejé el valor anterior.'});
+$('dias').onchange=e=>guardar({w:{[e.target.closest('li').dataset.k]:+e.target.value}});
+
+// Selector de fecha y hora
+let sel,vis;
+const p2=x=>pad(x.replace(/\D/g,'')||0);
+function abrir(){
+  const d=new Date(calc(st,Date.now()).reset);sel=sod(d);vis=new Date(d.getFullYear(),d.getMonth(),1);
+  $('dh').value=pad(d.getHours());$('dm').value=pad(d.getMinutes());$('error').textContent='';
+  mes();$('dlg').showModal();$('cal').querySelector('[aria-pressed=true]')?.focus();
+}
+function mes(){
+  const now=Date.now(),a=sod(now),z=sod(now+W),y=vis.getFullYear(),m=vis.getMonth(),n=new Date(y,m+1,0).getDate(),x=new Date(sel);
+  $('dsel').textContent=corto[x.getDay()]+', '+x.getDate()+' '+meses[x.getMonth()].slice(0,3);
+  $('dmes').textContent=meses[m][0].toUpperCase()+meses[m].slice(1)+' de '+y;
+  $('ant').disabled=+vis<=a;$('sig').disabled=+new Date(y,m+1,1)>z;
+  $('cal').innerHTML=Array.from({length:n},(_,i)=>{const t=+new Date(y,m,i+1);
+    return`<button type="button" data-t="${t}" aria-label="${i+1} de ${meses[m]}" aria-pressed="${t===sel}" ${t===a?'class="hoy"':''} ${t<a||t>z?'disabled':''} ${i?'':`style="grid-column:${vis.getDay()+1}"`}>${i+1}</button>`}).join('');
+}
+const elegir=t=>{sel=t;vis=new Date(new Date(t).getFullYear(),new Date(t).getMonth(),1);$('error').textContent='';mes();$('cal').querySelector('[aria-pressed=true]').focus()};
+$('reset').onclick=abrir;
+$('ant').onclick=()=>{vis.setMonth(vis.getMonth()-1);mes()};
+$('sig').onclick=()=>{vis.setMonth(vis.getMonth()+1);mes()};
+$('cal').onclick=e=>{const b=e.target.closest('button');if(b)elegir(+b.dataset.t)};
+$('cal').onkeydown=e=>{const n={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[e.key];if(!n)return;e.preventDefault();
+  const d=new Date(+e.target.dataset.t);d.setDate(d.getDate()+n);if(+d>=sod(Date.now())&&+d<=sod(Date.now()+W))elegir(+d)};
+for(const i of['dh','dm']){$(i).onfocus=e=>e.target.select();$(i).onblur=e=>e.target.value=p2(e.target.value);$(i).onkeydown=e=>{if(e.key==='Enter')aceptar()}}
+$('dh').oninput=e=>{if(/^\d\d$/.test(e.target.value))$('dm').focus()};
+function aceptar(){
+  const h=+p2($('dh').value),mi=+p2($('dm').value),now=Date.now(),t=new Date(sel).setHours(h,mi,0,0);
+  const mal=h>23||mi>59?'Revisá la hora: va de 00:00 a 23:59.':t<=now?'Esa hora ya pasó. Poné el próximo reinicio.':t-now>W?'El reinicio no puede estar a más de 7 días.':'';
+  $('error').textContent=mal;if(!mal){guardar({reset:t});$('dlg').close()}
+}
+$('dsi').onclick=aceptar;$('dno').onclick=()=>$('dlg').close();
+$('dlg').onclick=e=>{if(e.target===$('dlg')){const q=$('dlg').getBoundingClientRect();if(e.clientX<q.left||e.clientX>q.right||e.clientY<q.top||e.clientY>q.bottom)$('dlg').close()}};
+
+// Onda al tocar
+addEventListener('pointerdown',e=>{
+  const c=e.target.closest?.('button,.seg label');if(!c||c.disabled)return;
+  const el=c.matches('label')?c.querySelector('span'):c,q=el.getBoundingClientRect(),o=document.createElement('i');
+  const R=Math.hypot(Math.max(e.clientX-q.left,q.right-e.clientX),Math.max(e.clientY-q.top,q.bottom-e.clientY));
+  o.className='onda';o.style.cssText=`width:${2*R}px;height:${2*R}px;left:${e.clientX-q.left-R}px;top:${e.clientY-q.top-R}px`;
+  el.append(o);setTimeout(()=>o.remove(),600);
+});
+
+pintar();
+const ro=new ResizeObserver(()=>{const n=Date.now();dibujar(calc(st,n),n)});ro.observe($('graf'));
+(function tic(){setTimeout(()=>{if(document.activeElement!==$('usado')){fallo(false);pintar()}tic()},60050-Date.now()%60000)})();
+document.addEventListener('visibilitychange',()=>document.hidden||pintar());
+
+// Si la página está abierta en otra pestaña, toma el cambio
+addEventListener('storage',e=>{if(e.key===KEY)try{const l=JSON.parse(e.newValue);if(ok(l)){st=l;pintar()}}catch(x){}});
+}
+</script>
+</body>
+</html>
