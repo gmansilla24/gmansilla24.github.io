@@ -89,21 +89,22 @@ button:hover::after,.seg label:hover span::after{opacity:.08}button:active::afte
 @media(max-width:560px){#graf .n,#graf .h,#graf .d{font-size:13px}}
 .ley{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:8px;font:var(--body-m);color:var(--on-v)}
 .ley span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:8px;vertical-align:-1px;background:var(--c)}
-.cifras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cifras{display:grid;gap:12px}
 .cifras div{background:var(--cont);border-radius:20px;padding:20px}
 .cifras .ic{width:40px;height:40px;border-radius:12px;background:var(--secondary-c);color:var(--on-secondary-c);display:grid;place-items:center;margin-bottom:16px}
 .cifras [data-r=arriba] .ic{background:var(--error-c);color:var(--on-error-c)}.cifras [data-r=arriba] dt+dd{color:var(--error)}
 .cifras [data-r=abajo] .ic{background:var(--verde-c);color:var(--on-verde-c)}.cifras [data-r=abajo] dt+dd{color:var(--verde)}
+.cifras #v3{font:var(--label-l);color:var(--on);margin-top:8px}.cifras #v3:empty{display:none}
 #c4{white-space:nowrap}#c4 small{font:var(--title-m);margin-left:2px}
-@media(max-width:380px){.cifras #c4{font:var(--headline-s);line-height:36px}.cifras #c4 small{font-size:14px}}
 .cifras svg{width:24px;height:24px;fill:currentColor}
 .cifras dt{font:var(--label-l);color:var(--on-v)}
 .cifras dt+dd{font:var(--headline-m);color:var(--primary);margin:4px 0 2px}
 .cifras dt+dd~dd{font:var(--body-m);color:var(--on-v);margin:0}
-@media(min-width:600px){.cifras{gap:16px}.cifras div{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:16px;align-content:start;grid-template-rows:repeat(4,auto)}.cifras .ic{grid-row:1/5;margin:0}}
+.cifras div{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:16px;align-content:start;grid-template-rows:repeat(5,auto)}.cifras .ic{grid-row:1/6;margin:0}
+@media(min-width:600px){.cifras{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
 </style>
 <dl class="cifras">
-  <div><dd class="ic" id="ritmo"><svg viewBox="0 -960 960 960" aria-hidden="true"><path id="flecha"/></svg></dd><dt>Tu ritmo</dt><dd id="c3"></dd><dd id="d3"></dd><dd id="r3"></dd></div>
+  <div><dd class="ic" id="ritmo"><svg viewBox="0 -960 960 960" aria-hidden="true"><path id="flecha"/></svg></dd><dt>Tu ritmo</dt><dd id="c3"></dd><dd id="d3"></dd><dd id="r3"></dd><dd id="v3"></dd></div>
   <div><dd class="ic"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M513-492v-171q0-13-8.5-21.5T483-693q-13 0-21.5 8.5T453-663v183q0 6 2 11t6 10l144 149q9 10 22.5 9.5T650-310q9-9 9-22t-9-22L513-492ZM480-80q-82 0-155-31.5t-127.5-86Q143-252 111.5-325T80-480q0-82 31.5-155t86-127.5Q252-817 325-848.5T480-880q82 0 155 31.5t127.5 86Q817-708 848.5-635T880-480q0 82-31.5 155t-86 127.5Q708-143 635-111.5T480-80Z"/></svg></dd><dt>Se reinicia en</dt><dd id="c4"></dd><dd id="d4"></dd></div>
 </dl>
 
@@ -209,15 +210,17 @@ function calc(st,now){
   };
   let cuotas=repartir(dias,100-u0);
   const meta=u0+cuotas[0];
-  // Ritmo: lo último cargado contra lo ideal a la hora actual. Cambia con cada carga y con el reloj
-  const ideal=(now-start)/W*100,dif=used-ideal;
+  // Ritmo: cuánto toca por día completo según el plan, contra el promedio de 100/7. Sale de las mismas cuotas
+  const pasa=used>meta&&dias.length>1,rs=pasa?dias.slice(1):dias,base=rs.reduce((x,d)=>x+(d.b-d.a)/D*d.w,0),toca=base?(100-(pasa?used:u0))/base:0;
   // Hasta dónde se puede estirar hoy guardándoles a los demás días su cuota ideal. 0 si no supera al límite.
   const max=100-dias.slice(1).reduce((x,d)=>x+100/7*(d.b-d.a)/D*d.w,0),estira=dias[1]&&dias[0].w&&max>meta+.5?max:0;
+  // Cerrar hoy en "max" deja a los demás días justo en el promedio. "maniana" es lo que tocaría por día si hoy se para acá
+  const resto=dias.slice(1).reduce((x,d)=>x+(d.b-d.a)/D*d.w,0),maniana=resto?(100-used)/resto:0;
   if(used>meta&&dias.length>1)cuotas=[0,...repartir(dias.slice(1),100-used)];
   let c=used;
   dias.forEach((d,i)=>{d.de=c;c=i?c+cuotas[i]:Math.max(used,meta);d.hasta=c});
   const hist={};for(const[k,x]of Object.entries({...st.h,...(st.at&&{[key(st.at)]:[st.used,st.at]})}))if(x[1]>=start)hist[k]=x;
-  return{used,at,reset,nuevo,start,hist,dias,meta,estira,dif,ideal,queda:meta-used};
+  return{used,at,reset,nuevo,start,hist,dias,meta,estira,toca,inicio:u0,max,maniana,queda:meta-used};
 }
 
 function pintar(){
@@ -236,12 +239,15 @@ function pintar(){
   $('num').dataset.v=$('usado').value||'0';
   $('dato').textContent=!st.t?'Todavía sin cargar':v.nuevo?'Todavía sin cargar en este ciclo':'Cargado '+cuando(v.at,now)+' a las '+hora(v.at);
   $('resetv').textContent=largo[new Date(v.reset).getDay()]+' '+new Date(v.reset).getDate()+' '+meses[new Date(v.reset).getMonth()].slice(0,3)+', '+hora(v.reset);
-  const vacio=!st.t||v.nuevo;
-  const est=vacio||Math.abs(v.dif)<=1?'justo':v.dif>0?'arriba':'abajo';
+  const vacio=!st.t||v.nuevo,prom=100/7,est=vacio?'justo':v.used>=100?'arriba':Math.abs(v.toca-prom)<=.5?'justo':v.toca<prom?'arriba':'abajo';
+  const parte=man?1:(hoy.b-hoy.a)/D; // el último día no es completo: se muestra lo que toca hoy
   $('ritmo').parentElement.dataset.r=est;$('flecha').setAttribute('d',FLECHA[est]);
-  $('c3').textContent=vacio?'-':est==='justo'?'Justo':p1(Math.abs(v.dif));
-  $('d3').textContent=vacio?'sin datos todavía':est==='justo'?'en el promedio':est==='arriba'?'arriba del promedio':'abajo del promedio';
-  $('r3').textContent=!vacio?'a esta hora: '+p1(v.ideal):'';
+  $('c3').textContent=vacio?'-':v.used>=100?'Sin cuota':{arriba:'Venís pasado',justo:'Venís justo',abajo:'Tenés margen'}[est];
+  $('d3').textContent=vacio?'sin datos todavía':v.used>=100?'hasta el reinicio':'te tocan '+p1(v.toca*parte)+(man?' por día':' hoy');
+  $('r3').textContent=vacio||v.used>=100?'':'promedio: '+p1(prom*parte);
+  $('v3').textContent=est!=='arriba'||!man||!v.maniana||v.used>=100?'':Math.abs(v.maniana-prom)<.1?'Si parás acá, mañana volvés al promedio.':v.max>v.used
+    ?'Para volver al promedio, hoy usá '+p1(v.max-v.used)+(v.used>v.inicio+.05?' más':'')+' y cerrá en '+p1(v.max)+'.'
+    :'Hoy ya no llegás al promedio. Si parás acá, mañana te tocan '+p1(v.maniana)+'.';
   const min=Math.ceil((v.reset-now)/6e4),dd=Math.floor(min/1440),hh=Math.floor(min%1440/60);
   $('c4').innerHTML=[[dd,'d'],[hh,'h'],[min%60,'m']].filter((x,i)=>i===2||dd||(i&&hh)).map(x=>`<span>${x[0]}<small>${x[1]}</small></span>`).join(' ');
   $('d4').textContent=corto[new Date(v.reset).getDay()]+' '+new Date(v.reset).getDate()+', '+hora(v.reset);
