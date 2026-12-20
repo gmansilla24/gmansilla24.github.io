@@ -54,7 +54,6 @@ button:hover::after,.seg label:hover span::after{opacity:.08}button:active::afte
 #hero[data-e=alto]{background:var(--tertiary-c);color:var(--on-tertiary-c)}
 #estado{font:var(--headline-m);margin-bottom:8px;text-wrap:balance}
 #detalle{max-width:52ch}
-#estirar{max-width:52ch;margin-top:12px;font:var(--body-m)}#estirar:empty{display:none}
 .uso{text-align:center}
 .uso label{font:var(--label-l);color:var(--on-v)}
 .paso{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:340px;margin:16px auto}
@@ -73,7 +72,7 @@ button:hover::after,.seg label:hover span::after{opacity:.08}button:active::afte
 <div>
 <h1>Ritmo de Gemini</h1>
 <section class="top">
-  <div class="card" id="hero"><p id="estado" aria-live="polite">&nbsp;</p><p id="detalle">&nbsp;</p><p id="estirar"></p></div>
+  <div class="card" id="hero"><p id="estado" aria-live="polite">&nbsp;</p><p id="detalle">&nbsp;</p></div>
   <div class="card uso">
     <label for="usado">Usado esta semana</label>
     <div class="paso"><button type="button" id="menos" aria-label="Restar 1%"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M230-450q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h500q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H230Z"/></svg></button><div><span class="num" id="num"><input id="usado" size="1" inputmode="decimal" autocomplete="off" aria-describedby="dato"></span><span>%</span></div><button type="button" id="mas" aria-label="Sumar 1%"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M450-450H230q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h220v-220q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v220h220q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H510v220q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63-8.5-8.62-8.5-21.37v-220Z"/></svg></button></div>
@@ -134,6 +133,8 @@ button:hover::after,.seg label:hover span::after{opacity:.08}button:active::afte
 #reset{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;height:56px;padding:0 16px 0 20px;border:1px solid var(--outline);border-radius:16px;background:none;font:var(--body-l);text-align:left;cursor:pointer}
 #reset svg{width:24px;height:24px;fill:var(--on-v);flex:none}
 .reinicio p{font:var(--body-m);color:var(--on-v);margin-top:16px;max-width:60ch}.reinicio p:empty{display:none}
+.nube p{font:var(--body-m);color:var(--on-v);margin:8px 0 16px;max-width:60ch}.nube p.mal{color:var(--error)}
+.nube button{height:40px;padding:0 24px;border:0;border-radius:20px;background:var(--secondary-c);color:var(--on-secondary-c);font:var(--label-l);cursor:pointer}
 </style>
 <section class="card plan">
   <h2>Plan hasta el reinicio</h2><p>Marcá los días en los que lo vas a usar poco o nada y el resto se reparte solo. «Poco» cuenta como medio día.</p>
@@ -144,6 +145,7 @@ button:hover::after,.seg label:hover span::after{opacity:.08}button:active::afte
   <div class="campo"><span class="et" id="etr">Próximo reinicio semanal</span><button type="button" id="reset" aria-haspopup="dialog" aria-labelledby="etr resetv"><span id="resetv"></span><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M180-80q-24 0-42-18t-18-42v-620q0-24 18-42t42-18h65v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q310-861.6 310-848v28h340v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q715-861.6 715-848v28h65q24 0 42 18t18 42v620q0 24-18 42t-42 18H180Zm0-60h600v-430H180v430Zm0-490h600v-130H180v130Zm0 0v-130 130Z"/></svg></button></div>
   <p id="guardado" role="status"></p>
 </section>
+<section class="card nube"><h2>Entre dispositivos</h2><p id="nube" role="status"></p><button type="button" id="conectar"></button></section>
 </main>
 
 <style>
@@ -164,7 +166,10 @@ dialog::backdrop{background:#00000052}
 .hs input{width:96px;height:72px;border:0;border-radius:8px;background:var(--highest);text-align:center;font:var(--display-m);padding:0}
 .hs input:focus{outline:2px solid var(--primary);outline-offset:-2px;background:var(--primary-c);color:var(--on-primary-c)}
 .hs b{font:var(--display-l);line-height:68px}.hs label{font:var(--body-s);color:var(--on-v);margin-top:7px}
-#error{font:var(--body-s);color:var(--error);text-align:center;padding:8px 24px 0}#error:empty{display:none}
+#error,#errorn{font:var(--body-s);color:var(--error);text-align:center;padding:8px 24px 0}#error:empty,#errorn:empty{display:none}
+.dn{padding:24px 24px 0}.dn h2{margin-bottom:16px}.dn ol{padding-left:20px;font:var(--body-m);color:var(--on-v);display:grid;gap:8px}.dn a{color:var(--primary)}
+.dn label{display:block;font:var(--body-s);color:var(--on-v);margin:20px 0 4px}.dn input{width:100%;height:56px;border:1px solid var(--outline);border-radius:16px;background:none;padding:0 16px}.dn input:focus{outline:2px solid var(--primary);outline-offset:-2px}
+#errorn{text-align:left}.acc button:disabled{opacity:.38;cursor:default}
 .acc{display:flex;justify-content:flex-end;gap:8px;padding:16px 12px 12px}
 .acc button{height:40px;padding:0 16px;border:0;border-radius:20px;background:none;color:var(--primary);font:var(--label-l);cursor:pointer}
 </style>
@@ -177,10 +182,18 @@ dialog::backdrop{background:#00000052}
   <p id="error" role="alert"></p>
   <div class="acc"><button type="button" id="dno">Cancelar</button><button type="button" id="dsi">Aceptar</button></div>
 </dialog>
+<dialog id="dn" aria-labelledby="nt"><form id="fn">
+  <div class="dn"><h2 id="nt">Conectar este dispositivo</h2>
+  <ol><li><a href="https://github.com/settings/tokens/new?scopes=gist&amp;description=Ritmo" target="_blank" rel="noreferrer">Creá una clave en GitHub</a> solo con el permiso «gist».</li><li>Pegala acá. En los otros dispositivos usá la misma.</li></ol>
+  <label for="clave">Clave</label><input id="clave" type="password" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+  <p id="errorn" role="alert"></p>
+  <div class="acc"><button type="button" id="nno">Cancelar</button><button id="nsi">Conectar</button></div>
+</form></dialog>
 
 <script>
 {
 const $=i=>document.getElementById(i),H=36e5,D=24*H,W=7*D,KEY='ritmo-gemini';
+const CERCA=1; // a cuántos puntos del promedio de hoy se empieza a ir «justo»
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
 const p1=x=>x.toLocaleString('es-AR',{maximumFractionDigits:1})+'%';
 const pad=n=>String(n).padStart(2,'0');
@@ -191,9 +204,33 @@ const manana=t=>{const d=new Date(sod(t));d.setDate(d.getDate()+1);return +d};
 const corto=['dom','lun','mar','mié','jue','vie','sáb'],meses='enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split(' '),largo=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
 const cuando=(t,now)=>key(t)===key(now)?'hoy':key(t)===key(sod(now)-H)?'ayer':corto[new Date(t).getDay()]+' '+new Date(t).getDate();
 
-let st={used:0,at:0,reset:+new Date('2026-12-22T12:58:00-03:00'),w:{},t:0};
+// used y at: último valor y su hora. f y h: primera y última carga de cada día, [valor, hora]. w: días marcados «Poco» o «Nada».
+// t: último cambio. tp: último cambio del plan (días marcados o fecha de reinicio)
+let st={used:0,at:0,reset:+new Date('2026-12-22T12:58:00-03:00'),w:{},t:0,tp:0,f:{},h:{}};
 const ok=s=>s&&[s.used,s.at,s.reset,s.t].every(Number.isFinite)&&s.w&&typeof s.w==='object';
-try{const l=JSON.parse(localStorage.getItem(KEY));if(ok(l))st=l}catch(e){}
+const limpio=s=>{
+  const par=o=>Object.fromEntries(Object.entries(o||{}).filter(([,x])=>Array.isArray(x)&&x.length===2&&x.every(Number.isFinite)));
+  const f=par(s.f),h=par(s.h);
+  // La versión anterior guardaba el cierre de ayer como si fuera una carga a las 23:59:59.999, y la primera carga del día en "ini"
+  for(const k in h)if(h[k][1]===manana(h[k][1])-1)delete h[k];
+  if(!s.f&&s.ini)f[key(s.ini.t)]=[s.ini.u,s.ini.t];
+  if(s.at)f[key(s.at)]??=[s.used,s.at];
+  return{used:s.used,at:s.at,reset:s.reset,w:Object.fromEntries(Object.entries(s.w).filter(([,x])=>x===0||x===.5)),t:s.t,tp:s.tp??s.t,f,h};
+};
+const leerLocal=x=>{try{const l=JSON.parse(x);return ok(l)?limpio(l):null}catch(e){return null}};
+try{st=leerLocal(localStorage.getItem(KEY))||st}catch(e){}
+
+// Cuánto había usado en un momento dado: se estima en línea recta entre la carga anterior y la siguiente.
+// Así el resultado no depende de la hora en la que se cargue. El uso no baja: un valor menor es una corrección.
+const cargas=(st,start)=>{
+  const l=[[0,start],...Object.values(st.f),...Object.values(st.h),[st.used,st.at]].filter(x=>x[1]>=start).sort((a,b)=>a[1]-b[1]).map(x=>[...x]);
+  for(let i=l.length-1;i--;)l[i][0]=Math.min(l[i][0],l[i+1][0]);
+  return l;
+};
+const usoEn=(l,t)=>{
+  const i=l.findIndex(x=>x[1]>=t);if(i<1)return i?l.at(-1)[0]:l[0][0];
+  const[a,b]=[l[i-1],l[i]];return a[0]+(b[0]-a[0])*(t-a[1])/(b[1]-a[1]);
+};
 
 const FLECHA={arriba:'M450-686 223-459q-9 9-21 9t-21-9q-9-9-9-21t9-21l278-278q5-5 10-7t11-2q6 0 11 2t10 7l278 278q9 9 9 21t-9 21q-9 9-21 9t-21-9L510-686v496q0 13-8.5 21.5T480-160q-13 0-21.5-8.5T450-190v-496Z',abajo:'M450-274v-496q0-13 8.5-21.5T480-800q13 0 21.5 8.5T510-770v496l227-227q9-9 21-9t21 9q9 9 9 21t-9 21L501-181q-5 5-10 7t-11 2q-6 0-11-2t-10-7L181-459q-9-9-9-21t9-21q9-9 21-9t21 9l227 227Z',justo:'m378-332 363-363q9-9 21.5-9t21.5 9q9 9 9 21.5t-9 21.5L399-267q-9 9-21 9t-21-9L175-449q-9-9-8.5-21.5T176-492q9-9 21.5-9t21.5 9l159 160Z'};
 function calc(st,now){
@@ -201,8 +238,8 @@ function calc(st,now){
   if(now>=reset){reset+=(Math.floor((now-reset)/W)+1)*W;used=0;at=reset-W;nuevo=true}
   const start=reset-W;
   // Los días van de medianoche a medianoche. La cuota ideal es 100/7 por día completo, y el día del reinicio
-  // lleva su proporción de horas. Si sobra o falta, todos suben o bajan en la misma proporción. Hoy se mide desde el primer valor cargado hoy.
-  const u0=st.ini&&!nuevo&&st.ini.t>=start&&key(st.ini.t)===key(now)?Math.min(st.ini.u,used):used,dias=[]; // el uso no baja: un valor menor es una corrección
+  // lleva su proporción de horas. Si sobra o falta, todos suben o bajan en la misma proporción. Hoy se mide desde lo que había usado a la medianoche.
+  const carga=nuevo?[[0,start]]:cargas(st,start),u0=Math.min(usoEn(carga,Math.max(sod(now),start)),used),dias=[];
   for(let t=Math.max(sod(now),start);t<reset;){const b=Math.min(manana(t),reset),k=key(t);dias.push({a:t,b,k,w:nuevo&&k===key(start)?1:st.w[k]??1});t=b}
   const repartir=(ds,resto)=>{
     const p=ds.map(d=>100/7*(d.b-d.a)/D*d.w),T=p.reduce((x,y)=>x+y,0);
@@ -210,44 +247,41 @@ function calc(st,now){
   };
   let cuotas=repartir(dias,100-u0);
   const meta=u0+cuotas[0];
-  // Ritmo: cuánto toca por día completo según el plan, contra el promedio de 100/7. Sale de las mismas cuotas
-  const pasa=used>meta&&dias.length>1,rs=pasa?dias.slice(1):dias,base=rs.reduce((x,d)=>x+(d.b-d.a)/D*d.w,0),toca=base?(100-(pasa?used:u0))/base:0;
+  // Ritmo: el último valor cargado contra el promedio acumulado al cierre de hoy, con 100% repartido parejo en los 7 días.
+  // Es un número fijo para todo el día: no depende de la hora. "vuelve" es el primer día en que el promedio alcanza a ese valor
+  const prom=d=>(d.b-start)/W*100,parejo=prom(dias[0]),vuelve=dias.find((d,i)=>i&&prom(d)>=used)?.a;
   // Hasta dónde se puede estirar hoy guardándoles a los demás días su cuota ideal. 0 si no supera al límite.
   const max=100-dias.slice(1).reduce((x,d)=>x+100/7*(d.b-d.a)/D*d.w,0),estira=dias[1]&&dias[0].w&&max>meta+.5?max:0;
-  // Cerrar hoy en "max" deja a los demás días justo en el promedio. "maniana" es lo que tocaría por día si hoy se para acá
-  const resto=dias.slice(1).reduce((x,d)=>x+(d.b-d.a)/D*d.w,0),maniana=resto?(100-used)/resto:0;
   if(used>meta&&dias.length>1)cuotas=[0,...repartir(dias.slice(1),100-used)];
   let c=used;
   dias.forEach((d,i)=>{d.de=c;c=i?c+cuotas[i]:Math.max(used,meta);d.hasta=c});
-  const hist={};for(const[k,x]of Object.entries({...st.h,...(st.at&&{[key(st.at)]:[st.used,st.at]})}))if(x[1]>=start)hist[k]=x;
-  return{used,at,reset,nuevo,start,hist,dias,meta,estira,toca,inicio:u0,max,maniana,queda:meta-used};
+  const deEste=o=>Object.fromEntries(Object.entries(o).filter(([,x])=>x[1]>=start)),f=deEste(st.f),h=deEste(st.h);
+  // Con cuánto cerró un día que pasó. Sin cargas ese día ni al siguiente, no hay dato
+  const cierre=(a,b)=>f[key(a)]||h[key(a)]||f[key(b)]||h[key(b)]?usoEn(carga,b):null;
+  return{used,at,reset,nuevo,start,f,h,cierre,dias,meta,estira,parejo,vuelve,queda:meta-used};
 }
 
 function pintar(){
   const now=Date.now(),v=calc(st,now),q=v.queda,hoy=v.dias[0],man=v.dias[1];
-  const fin=man?'antes de la medianoche':'antes del reinicio, a las '+hora(v.reset),sig=man?man.hasta-man.de:0;
+  const sig=man?man.hasta-man.de:0;
   const margen=q<=-.05&&v.used<=v.estira+.05,pasado=!v.nuevo&&!margen&&(q<=-.05||v.used>=100);
   $('estado').textContent=!st.t?'Cargá tu porcentaje':v.nuevo?'Empezó un ciclo nuevo':v.used>=100?'Llegaste al límite semanal':q>=.05?'Hoy podés llegar a '+p1(v.meta):q>-.05?(hoy.w?'Llegaste al límite de hoy':'Hoy no lo usás'):margen?'Pasaste tu límite, pero tenés margen':'Te pasaste '+p1(-q)+' del límite de hoy';
   $('hero').dataset.e=pasado?'alto':'';
   $('detalle').textContent=!st.t?'Escribí el que muestra Gemini y revisá abajo la fecha del próximo reinicio.':v.nuevo?'Cargá el porcentaje que muestra Gemini.'
     :v.used>=100?'Se restablece el '+cuando(v.reset,now)+' a las '+hora(v.reset)+'.'
-    :q>=.05?'Te queda '+p1(q)+' para gastar '+fin+'.'
+    :q>=.05?man?'Te queda '+p1(q)+' para hoy.':'Te queda '+p1(q)+' para gastar antes del reinicio, a las '+hora(v.reset)+'.'
     :margen?'Vas '+p1(-q)+' arriba del límite de hoy. Mañana podés usar '+p1(sig)+'.'
     :man?(pasado?'Se descuenta de los días que faltan. ':'')+'Mañana podés usar '+p1(sig)+'.':'';
-  $('estirar').textContent=st.t&&!v.nuevo&&v.estira>v.used+.05?'Si lo necesitás, podés estirarte hasta '+p1(v.estira)+' sin que los otros días bajen del promedio.':'';
   if(document.activeElement!==$('usado'))$('usado').value=v.used.toLocaleString('es-AR',{maximumFractionDigits:1});
   $('num').dataset.v=$('usado').value||'0';
   $('dato').textContent=!st.t?'Todavía sin cargar':v.nuevo?'Todavía sin cargar en este ciclo':'Cargado '+cuando(v.at,now)+' a las '+hora(v.at);
   $('resetv').textContent=largo[new Date(v.reset).getDay()]+' '+new Date(v.reset).getDate()+' '+meses[new Date(v.reset).getMonth()].slice(0,3)+', '+hora(v.reset);
-  const vacio=!st.t||v.nuevo,prom=100/7,est=vacio?'justo':v.used>=100?'arriba':Math.abs(v.toca-prom)<=.5?'justo':v.toca<prom?'arriba':'abajo';
-  const parte=man?1:(hoy.b-hoy.a)/D; // el último día no es completo: se muestra lo que toca hoy
+  const vacio=!st.t||v.nuevo,dif=v.used-v.parejo,est=vacio?'justo':v.used>=100?'arriba':dif>.5?'arriba':dif>=-CERCA?'justo':'abajo'; // medio punto de tolerancia: Gemini redondea
   $('ritmo').parentElement.dataset.r=est;$('flecha').setAttribute('d',FLECHA[est]);
   $('c3').textContent=vacio?'-':v.used>=100?'Sin cuota':{arriba:'Venís pasado',justo:'Venís justo',abajo:'Tenés margen'}[est];
-  $('d3').textContent=vacio?'sin datos todavía':v.used>=100?'hasta el reinicio':'te tocan '+p1(v.toca*parte)+(man?' por día':' hoy');
-  $('r3').textContent=vacio||v.used>=100?'':'promedio: '+p1(prom*parte);
-  $('v3').textContent=est!=='arriba'||!man||!v.maniana||v.used>=100?'':Math.abs(v.maniana-prom)<.1?'Si parás acá, mañana volvés al promedio.':v.max>v.used
-    ?'Para volver al promedio, hoy usá '+p1(v.max-v.used)+(v.used>v.inicio+.05?' más':'')+' y cerrá en '+p1(v.max)+'.'
-    :'Hoy ya no llegás al promedio. Si parás acá, mañana te tocan '+p1(v.maniana)+'.';
+  $('d3').textContent=vacio?'sin datos todavía':v.used>=100?'hasta el reinicio':'llevás '+p1(v.used);
+  $('r3').textContent=vacio||v.used>=100?'':'el promedio para hoy es '+p1(v.parejo);
+  $('v3').textContent=est==='arriba'&&v.used<100&&v.vuelve?'Si no lo usás más, volvés a estar dentro del promedio '+(v.vuelve===manana(now)?'mañana':'el '+cuando(v.vuelve,now))+'.':'';
   const min=Math.ceil((v.reset-now)/6e4),dd=Math.floor(min/1440),hh=Math.floor(min%1440/60);
   $('c4').innerHTML=[[dd,'d'],[hh,'h'],[min%60,'m']].filter((x,i)=>i===2||dd||(i&&hh)).map(x=>`<span>${x[0]}<small>${x[1]}</small></span>`).join(' ');
   $('d4').textContent=corto[new Date(v.reset).getDay()]+' '+new Date(v.reset).getDate()+', '+hora(v.reset);
@@ -271,11 +305,11 @@ function filas(v,now){
 }
 
 // Una columna por día: gris lo anterior, violeta pleno lo usado, violeta claro lo que queda para gastar.
-// Arriba va el límite de cada día; en los días que pasaron, lo último que se cargó. Sin dato, gris y sin número.
+// Arriba va el límite de cada día; en los días que pasaron, con cuánto cerraron. Sin dato, gris y sin número.
 function dibujar(v,now){
   const g=$('graf'),w=g.clientWidth,h=g.clientHeight;if(!w)return;
   const ds=[];
-  for(let t=v.start;t<sod(now);){const b=manana(t);ds.push({a:t,tope:(b-v.start)/W*100,real:v.hist[key(t)]?.[0],tipo:'antes'});t=b}
+  for(let t=v.start;t<sod(now);){const b=manana(t);ds.push({a:t,tope:(b-v.start)/W*100,real:v.cierre(t,b),tipo:'antes'});t=b}
   v.dias.forEach((d,i)=>ds.push({a:d.a,de:d.de,tope:i?d.hasta:v.meta,tipo:i?'luego':'hoy'}));
   const paso=w/ds.length,ancho=Math.min(64,paso-(w<500?8:20)),T=28,B=h-48,Y=p=>B-(B-T)*p/100,R=Math.min(8,ancho/4),u=w<500?'':'%';
   const n1=x=>x.toLocaleString('es-AR',{maximumFractionDigits:1})+u;
@@ -300,21 +334,19 @@ function guardar(cambio){
   if(v.nuevo)delete w[key(v.start)];
   Object.assign(w,cambio.w);
   for(const k in w)if(k<key(now)||w[k]===1)delete w[k];
-  st={used:v.used,at:v.at,reset:v.reset,...(st.ini&&{ini:st.ini}),h:v.hist,...cambio,w,t:now};
+  st={used:v.used,at:v.at,reset:v.reset,f:v.f,h:v.h,...cambio,w,t:now,tp:cambio.w||cambio.reset?now:st.tp};
+  persistir();pintar();subir();
+}
+function persistir(){
   let ok=true;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){ok=false}
   $('guardado').textContent=ok?'':'Este navegador no deja guardar datos: al cerrar la página se pierden.';
-  pintar();
 }
 const fallo=x=>document.querySelector('.uso').classList.toggle('mal',x);
 const usado=n=>{
   fallo(false);n=clamp(Math.round(n*10)/10,0,100);
-  const now=Date.now(),v=calc(st,now),hoy=t=>key(t)===key(now)&&t>=v.start;
-  // Primer valor del día; si se corrige dentro de los 2 minutos, vale la corrección
-  let ini=st.ini&&hoy(st.ini.t)?st.ini:!v.nuevo&&hoy(v.at)?{u:v.used,t:v.at}:v.nuevo&&hoy(v.start)?{u:0,t:v.start}:null;
-  // El primer valor del día también es con cuánto cerró ayer: corrige esa columna del gráfico
-  const ayer=sod(now)-1,cierre={};
-  if(!ini||now-ini.t<12e4){ini={u:n,t:now};if(ayer>=v.start)cierre[key(ayer)]=[n,ayer]}
-  guardar({used:n,at:now,ini,h:{...v.hist,...cierre,[key(now)]:[n,now]}});
+  const now=Date.now(),v=calc(st,now),k=key(now),pri=v.f[k];
+  // Primera carga del día; si se corrige dentro de los 2 minutos, vale la corrección
+  guardar({used:n,at:now,h:{...v.h,[k]:[n,now]},f:{...v.f,[k]:!pri||now-pri[1]<12e4?[n,now]:pri}});
 };
 $('menos').onclick=()=>usado(calc(st,Date.now()).used-1);
 $('mas').onclick=()=>usado(calc(st,Date.now()).used+1);
@@ -364,6 +396,67 @@ function aceptar(){
 $('dsi').onclick=aceptar;$('dno').onclick=()=>$('dlg').close();
 $('dlg').onclick=e=>{if(e.target===$('dlg')){const q=$('dlg').getBoundingClientRect();if(e.clientX<q.left||e.clientX>q.right||e.clientY<q.top||e.clientY>q.bottom)$('dlg').close()}};
 
+// Entre dispositivos: el estado vive en un gist secreto de GitHub. La clave se pega una vez en cada dispositivo y queda
+// solo en ese navegador. Nunca va en este archivo, porque el repositorio es público.
+const NK='ritmo-gemini-nube',AR='ritmo-gemini.json';
+const leerNube=()=>{try{const n=JSON.parse(localStorage.getItem(NK));return n&&n.clave?n:null}catch(e){return null}};
+const guardarNube=()=>{try{nube?localStorage.setItem(NK,JSON.stringify(nube)):localStorage.removeItem(NK)}catch(e){}};
+let nube=leerNube(),ocupado=false,otra=false,pend=0,visto=0,falla='';
+const pedir=(n,ruta,met='GET',cuerpo,mas)=>fetch('https://api.github.com'+ruta,{method:met,cache:'no-store',headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+n.clave,...(cuerpo&&{'Content-Type':'application/json'})},body:cuerpo&&JSON.stringify(cuerpo),...mas}).then(r=>{if(!r.ok)throw Object.assign(Error('GitHub '+r.status),{s:r.status});return r.json()});
+const archivo=()=>({files:{[AR]:{content:JSON.stringify(st)}}});
+// De los dos lados gana lo más nuevo: por separado, el valor cargado y el plan
+function unir(a,b){
+  const[v,o]=a.at>=b.at?[a,b]:[b,a],p=a.tp>=b.tp?a:b,h={...o.h};
+  for(const k in v.h)if(!h[k]||v.h[k][1]>=h[k][1])h[k]=v.h[k];
+  return{used:v.used,at:v.at,reset:v.at>=p.reset?p.reset+(Math.floor((v.at-p.reset)/W)+1)*W:p.reset,w:p.w,t:Math.max(a.t,b.t),tp:p.tp,f:{...o.f,...v.f},h};
+}
+async function traer(n){
+  if(!n.id){
+    const g=(await pedir(n,'/gists?per_page=100')).filter(g=>g.files[AR]).sort((a,b)=>a.created_at<b.created_at?-1:1)[0];
+    n.id=g?g.id:(await pedir(n,'/gists','POST',{description:'Ritmo de Gemini',public:false,...archivo()})).id;
+  }
+  return leerLocal((await pedir(n,'/gists/'+n.id)).files[AR]?.content);
+}
+async function sincronizar(n=nube){
+  if(!n)return;
+  if(ocupado){otra=true;return}
+  ocupado=true;clearTimeout(pend);pend=0;
+  try{
+    let r;try{r=await traer(n)}catch(e){if(e.s!==404||!n.id)throw e;n.id='';r=await traer(n)} // si se borró el gist, se busca o se crea otro
+    if(r){
+      const antes=JSON.stringify(st);st=unir(st,r);
+      if(JSON.stringify(st)!==antes){persistir();pintar()}
+    }
+    if(!r||st.at>r.at||st.tp>r.tp)await pedir(n,'/gists/'+n.id,'PATCH',archivo());
+    visto=Date.now();falla='';
+    if(n===nube)guardarNube();
+  }catch(e){
+    falla=e.s===401?'GitHub no reconoce la clave: puede estar mal copiada o vencida.':e.s===403||e.s===404?'La clave no tiene el permiso «gist», o GitHub pidió esperar un rato.':e.s?'GitHub no responde bien en este momento.':'Sin conexión con GitHub. Lo que cargues queda en este dispositivo y se sube cuando vuelva.';
+  }
+  ocupado=false;estadoNube();
+  if(otra){otra=false;return sincronizar(n)}
+}
+// Espera un momento por si se toca varias veces el + o el -. Si la página se oculta antes, sube en el acto
+function subir(){if(nube){clearTimeout(pend);pend=setTimeout(()=>sincronizar(),700)}}
+function apurar(){if(pend&&nube?.id){clearTimeout(pend);pend=0;pedir(nube,'/gists/'+nube.id,'PATCH',archivo(),{keepalive:true}).catch(()=>{})}}
+function estadoNube(){
+  $('nube').textContent=!nube?'Conectá la compu y el celular para ver en los dos el último valor que cargaste.':falla||(visto?'Conectado. Sincronizado '+cuando(visto,Date.now())+' a las '+hora(visto)+'.':'Conectando...');
+  $('nube').classList.toggle('mal',!!nube&&!!falla);$('conectar').textContent=nube?'Desconectar':'Conectar';
+}
+$('conectar').onclick=()=>{
+  if(nube){nube=null;falla='';visto=0;guardarNube();estadoNube();return}
+  $('clave').value='';$('errorn').textContent='';$('dn').showModal();
+};
+$('fn').onsubmit=async e=>{
+  e.preventDefault();const clave=$('clave').value.trim();
+  if(!clave){$('errorn').textContent='Pegá la clave.';return}
+  $('nsi').disabled=true;$('errorn').textContent='';const n={clave,id:''};
+  await sincronizar(n);$('nsi').disabled=false;
+  if(falla){$('errorn').textContent=falla;falla='';return}
+  nube=n;guardarNube();estadoNube();$('clave').value='';$('dn').close();
+};
+$('nno').onclick=()=>$('dn').close();
+
 // Onda al tocar
 addEventListener('pointerdown',e=>{
   const c=e.target.closest?.('button,.seg label');if(!c||c.disabled)return;
@@ -373,13 +466,14 @@ addEventListener('pointerdown',e=>{
   el.append(o);setTimeout(()=>o.remove(),600);
 });
 
-pintar();
+pintar();estadoNube();sincronizar();
 const ro=new ResizeObserver(()=>{const n=Date.now();dibujar(calc(st,n),n)});ro.observe($('graf'));
-(function tic(){setTimeout(()=>{if(document.activeElement!==$('usado')){fallo(false);pintar()}tic()},60050-Date.now()%60000)})();
-document.addEventListener('visibilitychange',()=>document.hidden||pintar());
+(function tic(){setTimeout(()=>{if(document.activeElement!==$('usado')){fallo(false);pintar()}if(!document.hidden)sincronizar();tic()},60050-Date.now()%60000)})();
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return apurar();pintar();sincronizar()});
+addEventListener('online',()=>sincronizar());
 
 // Si la página está abierta en otra pestaña, toma el cambio
-addEventListener('storage',e=>{if(e.key===KEY)try{const l=JSON.parse(e.newValue);if(ok(l)){st=l;pintar()}}catch(x){}});
+addEventListener('storage',e=>{const l=e.key===KEY&&leerLocal(e.newValue);if(l){st=l;pintar()}if(e.key===NK){nube=leerNube();estadoNube()}});
 }
 </script>
 </body>
