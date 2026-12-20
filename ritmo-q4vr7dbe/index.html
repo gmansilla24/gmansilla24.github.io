@@ -102,7 +102,7 @@ button:hover::after{opacity:.08}button:active::after{opacity:.1}
 @media(min-width:600px){.cifras{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
 </style>
 <dl class="cifras">
-  <div><dd class="ic" id="ritmo"><svg viewBox="0 -960 960 960" aria-hidden="true"><path id="flecha"/></svg></dd><dt>Tu ritmo</dt><dd id="c3"></dd><dd id="d3"></dd><dd id="r3"></dd></div>
+  <div><dd class="ic" id="ritmo"><svg viewBox="0 -960 960 960" aria-hidden="true"><path id="flecha"/></svg></dd><dt>Tu ritmo</dt><dd id="c3"></dd><dd id="d3"></dd></div>
   <div><dd class="ic"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M513-492v-171q0-13-8.5-21.5T483-693q-13 0-21.5 8.5T453-663v183q0 6 2 11t6 10l144 149q9 10 22.5 9.5T650-310q9-9 9-22t-9-22L513-492ZM480-80q-82 0-155-31.5t-127.5-86Q143-252 111.5-325T80-480q0-82 31.5-155t86-127.5Q252-817 325-848.5T480-880q82 0 155 31.5t127.5 86Q817-708 848.5-635T880-480q0 82-31.5 155t-86 127.5Q708-143 635-111.5T480-80Z"/></svg></dd><dt>Se reinicia en</dt><dd id="c4"></dd><dd id="d4"></dd></div>
 </dl>
 
@@ -210,7 +210,7 @@ dialog::backdrop{background:#00000052}
 <script>
 {
 const $=i=>document.getElementById(i),H=36e5,D=24*H,W=7*D,KEY='ritmo-gemini';
-const CERCA=1; // a cuántos puntos del promedio de hoy se empieza a ir «justo»
+const CERCA=1; // a cuántos puntos del límite de hoy se empieza a ir «justo»
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
 const p1=x=>x.toLocaleString('es-AR',{maximumFractionDigits:1})+'%';
 const pad=n=>String(n).padStart(2,'0');
@@ -268,9 +268,6 @@ function calc(st,now){
   };
   let cuotas=repartir(dias,100-u0);
   const meta=u0+cuotas[0];
-  // Ritmo: el último valor cargado contra el promedio acumulado al cierre de hoy, con 100% repartido parejo en los 7 días.
-  // Es un número fijo para todo el día: no depende de la hora.
-  const prom=d=>(d.b-start)/W*100,parejo=prom(dias[0]);
   // Hasta dónde se puede estirar hoy guardándoles a los demás días su cuota ideal. 0 si no supera al límite.
   const max=100-dias.slice(1).reduce((x,d)=>x+100/7*(d.b-d.a)/D,0),estira=dias[1]&&max>meta+.5?max:0;
   if(used>meta&&dias.length>1)cuotas=[0,...repartir(dias.slice(1),100-used)];
@@ -279,7 +276,7 @@ function calc(st,now){
   const deEste=o=>Object.fromEntries(Object.entries(o).filter(([,x])=>x[1]>=start)),f=deEste(st.f),h=deEste(st.h);
   // Con cuánto cerró un día que pasó. Sin cargas ese día ni al siguiente, no hay dato
   const cierre=(a,b)=>f[key(a)]||h[key(a)]||f[key(b)]||h[key(b)]?usoEn(carga,b):null;
-  return{used,at,reset,nuevo,start,f,h,cierre,dias,meta,estira,parejo,queda:meta-used};
+  return{used,at,reset,nuevo,start,f,h,cierre,dias,meta,estira,queda:meta-used};
 }
 
 function pintar(){
@@ -297,12 +294,11 @@ function pintar(){
   $('num').dataset.v=$('usado').value||'0';
   $('dato').textContent=!st.t?'Todavía sin cargar':v.nuevo?'Todavía sin cargar en este ciclo':'Cargado '+cuando(v.at,now)+' a las '+hora(v.at);
   $('resetv').textContent=largo[new Date(v.reset).getDay()]+' '+new Date(v.reset).getDate()+' '+meses[new Date(v.reset).getMonth()].slice(0,3)+', '+hora(v.reset);
-  const vacio=!st.t||v.nuevo,dif=v.used-v.parejo,est=vacio?'justo':v.used>=100?'arriba':dif>.5?'arriba':dif>=-CERCA?'justo':'abajo'; // medio punto de tolerancia: Gemini redondea
-  // La tarjeta grande dice qué hacer. Esta solo ubica el uso frente al promedio: va en rojo únicamente si además se pasó el límite de hoy
+  const vacio=!st.t||v.nuevo,dif=-q,est=vacio?'justo':v.used>=100?'arriba':dif>=.05?'arriba':dif>=-CERCA?'justo':'abajo';
+  // La tarjeta grande dice qué hacer. Esta mide la distancia a ese mismo límite. Va en rojo en los mismos casos que la grande
   $('ritmo').parentElement.dataset.r=est==='arriba'&&!pasado?'':est;$('flecha').setAttribute('d',FLECHA[est]);
   $('c3').textContent=vacio?'-':v.used>=100?'Sin cuota':est==='justo'?'Justo':p1(Math.abs(dif))+(dif>0?' arriba':' abajo');
-  $('d3').textContent=vacio?'sin datos todavía':v.used>=100?'hasta el reinicio':(est==='justo'?'en el':'del')+' promedio para hoy ('+p1(v.parejo)+')';
-  $('r3').textContent=est==='arriba'&&!pasado&&!vacio?'Tu límite de hoy ya lo tiene en cuenta.':'';
+  $('d3').textContent=vacio?'sin datos todavía':v.used>=100?'hasta el reinicio':(est==='justo'?'en':'de')+' tu límite de hoy ('+p1(v.meta)+')';
   const min=Math.ceil((v.reset-now)/6e4),dd=Math.floor(min/1440),hh=Math.floor(min%1440/60);
   $('c4').innerHTML=[[dd,'d'],[hh,'h'],[min%60,'m']].filter((x,i)=>i===2||dd||(i&&hh)).map(x=>`<span>${x[0]}<small>${x[1]}</small></span>`).join(' ');
   $('d4').textContent=corto[new Date(v.reset).getDay()]+' '+new Date(v.reset).getDate()+', '+hora(v.reset);
@@ -420,12 +416,15 @@ const guardarNube=()=>{try{nube?localStorage.setItem(NK,JSON.stringify(nube)):lo
 let nube=leerNube(),ocupado=false,otra=false,pend=0,visto=0,falla='',malaClave=false;
 const pedir=(n,ruta,met='GET',cuerpo,mas)=>fetch('https://api.github.com'+ruta,{method:met,cache:'no-store',headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+n.clave,...(cuerpo&&{'Content-Type':'application/json'})},body:cuerpo&&JSON.stringify(cuerpo),...mas}).then(r=>{if(!r.ok)throw Object.assign(Error('GitHub '+r.status),{s:r.status});return r.json()});
 const archivo=()=>({files:{[AR]:{content:JSON.stringify(st)}}});
-// De los dos lados gana lo más nuevo: por separado, el valor cargado y la fecha de reinicio
+// Gana lo más nuevo: por separado, el valor cargado y la fecha de reinicio. Las cargas de cada día se suman.
+// El resultado es el mismo sin importar el orden, para que todos los dispositivos calculen el mismo límite
 function unir(a,b){
-  const[v,o]=a.at>=b.at?[a,b]:[b,a],p=a.tp>=b.tp?a:b,h={...o.h};
+  const[v,o]=a.at>=b.at?[a,b]:[b,a],p=a.tp===b.tp?(a.reset>=b.reset?a:b):a.tp>b.tp?a:b,h={...o.h},f={...o.f};
   for(const k in v.h)if(!h[k]||v.h[k][1]>=h[k][1])h[k]=v.h[k];
-  return{used:v.used,at:v.at,reset:v.at>=p.reset?p.reset+(Math.floor((v.at-p.reset)/W)+1)*W:p.reset,w:{},t:Math.max(a.t,b.t),tp:p.tp,f:{...o.f,...v.f},h};
+  for(const k in v.f)if(!f[k]||a.at!==b.at||v.f[k][1]<=f[k][1])f[k]=v.f[k];
+  return{used:v.used,at:v.at,reset:v.at>=p.reset?p.reset+(Math.floor((v.at-p.reset)/W)+1)*W:p.reset,w:{},t:Math.max(a.t,b.t),tp:p.tp,f,h};
 }
+const huella=s=>JSON.stringify([s.used,s.at,s.reset,s.tp,...[s.f,s.h].map(o=>Object.entries(o).sort())]);
 async function traer(n){
   if(!n.id){
     const g=(await pedir(n,'/gists?per_page=100')).filter(g=>g.files[AR]).sort((a,b)=>a.created_at<b.created_at?-1:1)[0];
@@ -440,10 +439,10 @@ async function sincronizar(n=nube){
   try{
     let r;try{r=await traer(n)}catch(e){if(e.s!==404||!n.id)throw e;n.id='';r=await traer(n)} // si se borró el gist, se busca o se crea otro
     if(r){
-      const antes=JSON.stringify(st);st=unir(st,r);
-      if(JSON.stringify(st)!==antes){persistir();pintar()}
+      const antes=huella(st);st=unir(st,r);
+      if(huella(st)!==antes){persistir();pintar()}
     }
-    if(!r||st.at>r.at||st.tp>r.tp)await pedir(n,'/gists/'+n.id,'PATCH',archivo());
+    if(!r||huella(st)!==huella(r))await pedir(n,'/gists/'+n.id,'PATCH',archivo());
     visto=Date.now();falla='';malaClave=false;
     if(n===nube)guardarNube();
   }catch(e){
