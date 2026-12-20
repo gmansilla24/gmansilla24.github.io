@@ -53,7 +53,7 @@ button:hover::after{opacity:.08}button:active::after{opacity:.1}
 #hero{background:var(--primary-c);color:var(--on-primary-c);transition:background .3s;display:flex;flex-direction:column;justify-content:center}
 #hero[data-e=alto]{background:var(--tertiary-c);color:var(--on-tertiary-c)}
 #estado{font:var(--headline-m);margin-bottom:8px;text-wrap:balance}
-#detalle{max-width:52ch}
+#detalle{max-width:52ch}#detalle:empty{display:none}#estado:has(+#detalle:empty){margin-bottom:0}
 .uso{text-align:center}
 .uso label{font:var(--label-l);color:var(--on-v)}
 .paso{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:340px;margin:16px auto}
@@ -283,22 +283,21 @@ function pintar(){
   const now=Date.now(),v=calc(st,now),q=v.queda,hoy=v.dias[0],man=v.dias[1];
   const sig=man?man.hasta-man.de:0;
   const margen=q<=-.05&&v.used<=v.estira+.05,pasado=!v.nuevo&&!margen&&(q<=-.05||v.used>=100);
-  $('estado').textContent=!st.t?'Cargá tu porcentaje':v.nuevo?'Empezó un ciclo nuevo':v.used>=100?'Llegaste al límite semanal':q>=.05?'Hoy podés llegar a '+p1(v.meta):q>-.05?'Llegaste al límite de hoy':'Te pasaste '+p1(-q)+' del límite de hoy';
+  $('estado').textContent=!st.t?'Cargá tu porcentaje':v.nuevo?'Empezó un ciclo nuevo':v.used>=100?'Llegaste al límite semanal':q>=.05?'Hoy podés llegar a '+p1(v.meta):q>-.05?'Llegaste al límite de hoy':'Te pasaste del límite de hoy';
   $('hero').dataset.e=pasado?'alto':'';
   $('detalle').textContent=!st.t?'Escribí el que muestra Gemini y revisá abajo la fecha del próximo reinicio.':v.nuevo?'Cargá el porcentaje que muestra Gemini.'
     :v.used>=100?'Se restablece el '+cuando(v.reset,now)+' a las '+hora(v.reset)+'.'
-    :q>=.05?man?'Te queda '+p1(q)+' para hoy.':'Te queda '+p1(q)+' para gastar antes del reinicio, a las '+hora(v.reset)+'.'
-    :margen?'Venías con margen, así que mañana podés usar '+p1(sig)+'.'
-    :man?(pasado?'Se descuenta de los días que faltan. ':'')+'Mañana podés usar '+p1(sig)+'.':'';
+    :q>=.05?''
+    :(margen?'Era '+p1(v.meta)+', pero venías con margen. ':pasado?'Era '+p1(v.meta)+'. ':'')+(man?'Mañana podés usar '+p1(sig)+'.':'');
   if(document.activeElement!==$('usado'))$('usado').value=v.used.toLocaleString('es-AR',{maximumFractionDigits:1});
   $('num').dataset.v=$('usado').value||'0';
   $('dato').textContent=!st.t?'Todavía sin cargar':v.nuevo?'Todavía sin cargar en este ciclo':'Cargado '+cuando(v.at,now)+' a las '+hora(v.at);
   $('resetv').textContent=largo[new Date(v.reset).getDay()]+' '+new Date(v.reset).getDate()+' '+meses[new Date(v.reset).getMonth()].slice(0,3)+', '+hora(v.reset);
   const vacio=!st.t||v.nuevo,dif=-q,est=vacio?'justo':v.used>=100?'arriba':dif>=.05?'arriba':dif>=-CERCA?'justo':'abajo';
-  // La tarjeta grande dice qué hacer. Esta mide la distancia a ese mismo límite. Va en rojo en los mismos casos que la grande
+  // La tarjeta grande dice el límite y esta, la distancia. Ningún número va en las dos. Va en rojo en los mismos casos que la grande
   $('ritmo').parentElement.dataset.r=est==='arriba'&&!pasado?'':est;$('flecha').setAttribute('d',FLECHA[est]);
   $('c3').textContent=vacio?'-':v.used>=100?'Sin cuota':est==='justo'?'Justo':p1(Math.abs(dif))+(dif>0?' arriba':' abajo');
-  $('d3').textContent=vacio?'sin datos todavía':v.used>=100?'hasta el reinicio':(est==='justo'?'en':'de')+' tu límite de hoy ('+p1(v.meta)+')';
+  $('d3').textContent=vacio?'sin datos todavía':v.used>=100?'hasta el reinicio':(est==='justo'?'en':'de')+' tu límite de hoy';
   const min=Math.ceil((v.reset-now)/6e4),dd=Math.floor(min/1440),hh=Math.floor(min%1440/60);
   $('c4').innerHTML=[[dd,'d'],[hh,'h'],[min%60,'m']].filter((x,i)=>i===2||dd||(i&&hh)).map(x=>`<span>${x[0]}<small>${x[1]}</small></span>`).join(' ');
   $('d4').textContent=corto[new Date(v.reset).getDay()]+' '+new Date(v.reset).getDate()+', '+hora(v.reset);
